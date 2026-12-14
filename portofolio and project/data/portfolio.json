@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-14T10:20:00.000Z",
+  "profile": {
+    "name": "Amar",
+    "brand": "Amar.dev",
+    "role": "Informatics Student & Web Developer",
+    "university": "Universitas Diponegoro (UNDIP)",
+    "location": "Semarang, Indonesia",
+    "headline": "Building clean web applications, organizing coursework, and shipping practical software projects.",
+    "about": "I am an Informatics undergraduate focused on web engineering, algorithms, and database systems. This space serves as my public portfolio, university coursework archive, and gateway to Marbook — my personal course database.",
+    "email": "amar@example.com",
+    "githubUrl": "https://github.com/",
+    "linkedinUrl": "",
+    "marbookUrl": "",
+    "availability": "Open to Collaboration & Projects",
+    "skills": [
+      "HTML5 & CSS3",
+      "JavaScript (ES6+)",
+      "Node.js",
+      "Responsive Design",
+      "SQL & Databases",
+      "Algorithms & Data Structures",
+      "Git & GitHub"
+    ]
+  },
+  "projects": [
+    {
+      "id": "proj-marbook",
+      "title": "Marbook — Course Database & Exercises",
+      "category": "Full-Stack Web",
+      "year": "2026",
+      "status": "Completed",
+      "featured": true,
+      "summary": "A Facebook-inspired personal course database and assignment manager featuring role-based access (Owner vs Read-Only Viewer), Drive-D local file storage via Node.js, preview/download support, and private visitor activity logs.",
+      "tech": ["HTML5", "CSS3", "Vanilla JS", "Node.js", "IndexedDB"],
+      "repoUrl": "",
+      "demoUrl": "../facebook_latihan.html",
+      "highlights": [
+        "Role-based access control separating Owner full CRUD from Read-Only Viewer downloads.",
+        "Dual-mode storage: physical Drive-D storage via Node.js server and browser IndexedDB fallback.",
+        "In-app preview modal for PDFs, images, and source code plus JSON backup/restore."
+      ]
+    },
+    {
+      "id": "proj-amarweb",
+      "title": "AmarWeb — Responsive Layout System",
+      "category": "Frontend UI",
+      "year": "2026",
+      "status": "Completed",
+      "featured": false,
+      "summary": "Multi-breakpoint responsive web layout built with Flexbox and CSS media queries, adapting seamlessly across desktop, tablet (<=1024px), and smartphone (<=768px) viewports.",
+      "tech": ["HTML5", "CSS3", "Flexbox", "Responsive Design"],
+      "repoUrl": "",
+      "demoUrl": "../skodev.html",
+      "highlights": [
+        "Adaptive 6-column to 3-column to 1-column card grid.",
+        "Accessible header navigation that collapses cleanly on mobile screens."
+      ]
+    }
+  ],
+  "coursework": [
+    {
+      "id": "cw-web-layout",
+      "title": "Responsive Portfolio & Course Hub",
+      "course": "Web Programming",
+      "semester": "Semester 3",
+      "type": "Lab Project",
+      "status": "Completed",
+      "date": "2026-12-14",
+      "notes": "Designed and built a dark-tech personal portfolio integrated with coursework archiving and Marbook portal routing.",
+      "externalUrl": "",
+      "attachmentId": ""
+    },
+    {
+      "id": "cw-fb-login",
+      "title": "Facebook-Inspired Auth Layout & Storage Vault",
+      "course": "Web Programming",
+      "semester": "Semester 3",
+      "type": "Assignment",
+      "status": "Completed",
+      "date": "2026-11-27",
+      "notes": "Implemented the Marbook login landing page, responsive card layout, and persistent task/file storage.",
+      "externalUrl": "../facebook_latihan.html",
+      "attachmentId": ""
+    },
+    {
+      "id": "cw-algo-sort",
+      "title": "Algorithm Complexity Notes (Quick Sort & Trees)",
+      "course": "Algorithms & Data Structures",
+      "semester": "Semester 3",
+      "type": "Study Notes",
+      "status": "In Progress",
+      "date": "2026-11-25",
+      "notes": "Summary notes covering average/worst-case time complexity and auxiliary space trade-offs.",
+      "externalUrl": "",
+      "attachmentId": ""
+    }
+  ],
+  "files": []
+}

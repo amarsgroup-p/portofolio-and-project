@@ -1,0 +1,183 @@
+
+/* =========================
+   1. CSS DASAR
+========================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+}
+
+body {
+    width: 95%;
+    margin: 20px auto;
+    font-family: Arial, sans-serif;
+}
+
+
+/* =========================
+   2. HEADER DAN NAVIGASI
+========================= */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #333;
+    color: white;
+    padding: 15px 20px;
+    margin-bottom: 20px;
+}
+
+.brand h2 {
+    margin: 0;
+}
+
+nav {
+    display: flex;
+    gap: 15px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 8px;
+}
+
+
+/* =========================
+   3. MAIN DAN ASIDE
+========================= */
+
+.content-layout {
+    display: flex;
+    gap: 20px;
+}
+
+main {
+    flex: 3;
+    min-width: 0;
+    font-size: 1rem;
+    background: #eeeeee;
+    padding: 20px;
+}
+
+aside {
+    flex: 1;
+    min-width: 0;
+    font-size: 0.9rem;
+    background: #dddddd;
+    padding: 20px;
+}
+
+
+/* =========================
+   4. GAMBAR RESPONSIVE
+========================= */
+
+.main-image {
+    width: 600px;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 15px 0;
+}
+
+
+/* =========================
+   5. CARDS
+========================= */
+
+.cards-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.card {
+    flex: 0 0 calc((100% - 60px) / 6);
+    background: pink;
+    padding: 20px 5px;
+    text-align: center;
+}
+
+
+/* =========================
+   6. FOOTER
+========================= */
+
+footer {
+    background: #333;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: 20px;
+}
+
+
+/* =========================
+   7. TABLET
+   Maksimal 1024px
+========================= */
+
+@media (max-width: 1024px) {
+
+    /* Main dan Aside menjadi ke bawah */
+    .content-layout {
+        flex-direction: column;
+    }
+
+    /* 3 Cards setiap baris */
+    .card {
+        flex-basis: calc((100% - 24px) / 3);
+    }
+
+}
+
+
+/* =========================
+   8. SMARTPHONE
+   Maksimal 768px
+========================= */
+
+@media (max-width: 768px) {
+
+    /* Ukuran font lebih besar */
+    html {
+        font-size: 18px;
+    }
+
+    /* Navigasi menjadi vertikal */
+    .header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+    }
+
+    nav {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    nav a {
+        display: block;
+        padding: 12px;
+        text-align: center;
+        background: #555;
+    }
+
+    /* Main dan Aside tetap tersusun ke bawah */
+    .content-layout {
+        flex-direction: column;
+    }
+
+    /* 1 Card setiap baris */
+    .card {
+        flex-basis: 100%;
+        background: yellow;
+    }
+
+}

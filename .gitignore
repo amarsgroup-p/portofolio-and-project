@@ -1,0 +1,6 @@
+# Do not commit local secrets, sessions, or uploaded course files to GitHub
+.env
+storage/
+.test-storage-tmp/
+node_modules/
+*.log

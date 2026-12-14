@@ -14,39 +14,66 @@
     const OWNER_PASS_SHA256 = 'fa5320d12ee13d549f72906114b056fe436a73c4b701bf0ecbed8790592b2578';
 
     let IS_SERVER_MODE = false;
+    let IS_SUPABASE_MODE = false;
     let backendDetectPromise = null;
+
+    function getSupabaseClient() {
+        return window.marbookSupabase || null;
+    }
+
+    function getMarbookConfig() {
+        return window.MARBOOK_CONFIG || {
+            ownerUsername: 'amar',
+            ownerEmail: '',
+            ownerUid: '',
+            bucket: 'marbook-files'
+        };
+    }
+
+    function isSupabaseAvailable() {
+        const sb = getSupabaseClient();
+        const cfg = getMarbookConfig();
+        return Boolean(sb && cfg && cfg.ownerEmail && cfg.ownerUid && cfg.bucket);
+    }
+
+    function isOwnerLoginInput(username) {
+        const cfg = getMarbookConfig();
+        const lower = String(username || '').trim().toLowerCase();
+        return (
+            lower === String(cfg.ownerUsername || OWNER_USERNAME).toLowerCase() ||
+            (cfg.ownerEmail && lower === String(cfg.ownerEmail).toLowerCase())
+        );
+    }
 
     async function ensureBackendDetected() {
         if (backendDetectPromise) return backendDetectPromise;
         backendDetectPromise = (async () => {
-            if (window.location.protocol !== 'http:' && window.location.protocol !== 'https:') {
-                IS_SERVER_MODE = false;
-                return false;
-            }
-            const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-            const timer = controller ? window.setTimeout(() => controller.abort(), 2000) : null;
-            try {
-                const res = await fetch('/api/health', {
-                    cache: 'no-store',
-                    signal: controller ? controller.signal : undefined
-                });
-                const ct = res.headers.get('content-type') || '';
-                if (!res.ok || !ct.includes('application/json')) {
-                    IS_SERVER_MODE = false;
-                    return false;
+            if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+                const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+                const timer = controller ? window.setTimeout(() => controller.abort(), 2000) : null;
+                try {
+                    const res = await fetch('/api/health', {
+                        cache: 'no-store',
+                        signal: controller ? controller.signal : undefined
+                    });
+                    const ct = res.headers.get('content-type') || '';
+                    if (res.ok && ct.includes('application/json')) {
+                        const data = await res.json();
+                        if (data && data.ok === true && data.disk) {
+                            IS_SERVER_MODE = true;
+                            IS_SUPABASE_MODE = false;
+                            state.diskInfo = data.disk;
+                            return true;
+                        }
+                    }
+                } catch (err) {
+                    // Static server (e.g. Live Server, Vercel, GitHub Pages)
+                } finally {
+                    if (timer) window.clearTimeout(timer);
                 }
-                const data = await res.json();
-                if (data && data.ok === true && data.disk) {
-                    IS_SERVER_MODE = true;
-                    state.diskInfo = data.disk;
-                    return true;
-                }
-            } catch (err) {
-                // Static server (e.g. Live Server :5500, GitHub Pages) or offline
-            } finally {
-                if (timer) window.clearTimeout(timer);
             }
             IS_SERVER_MODE = false;
+            IS_SUPABASE_MODE = isSupabaseAvailable();
             return false;
         })();
         return backendDetectPromise;
@@ -136,6 +163,117 @@
             throw new Error((data && data.error) || `Upload failed (${res.status})`);
         }
         return data.file;
+    }
+
+    // =====================================================
+    // Supabase Helpers (Cloud Postgres + Storage + Auth)
+    // =====================================================
+
+    function sbCourseFromRow(row) {
+        return {
+            id: row.id,
+            name: row.name,
+            code: row.code || '',
+            color: row.color || '#1a77f1',
+            createdAt: row.created_at || new Date().toISOString()
+        };
+    }
+
+    function sbCourseToRow(c) {
+        return {
+            id: c.id,
+            name: c.name,
+            code: c.code || '',
+            color: c.color || '#1a77f1',
+            created_at: c.createdAt || new Date().toISOString()
+        };
+    }
+
+    function sbTaskFromRow(row) {
+        return {
+            id: row.id,
+            title: row.title,
+            courseId: row.course_id || '',
+            dueDate: row.due_date || '',
+            priority: row.priority || 'medium',
+            status: row.status || 'todo',
+            notes: row.notes || '',
+            attachmentIds: Array.isArray(row.attachment_ids) ? row.attachment_ids : [],
+            createdAt: row.created_at || new Date().toISOString(),
+            updatedAt: row.updated_at || row.created_at || new Date().toISOString()
+        };
+    }
+
+    function sbTaskToRow(a) {
+        return {
+            id: a.id,
+            title: a.title,
+            course_id: a.courseId || null,
+            due_date: a.dueDate || '',
+            priority: a.priority || 'medium',
+            status: a.status || 'todo',
+            notes: a.notes || '',
+            attachment_ids: Array.isArray(a.attachmentIds) ? a.attachmentIds : [],
+            created_at: a.createdAt || new Date().toISOString(),
+            updated_at: a.updatedAt || new Date().toISOString()
+        };
+    }
+
+    function sbFileFromRow(row) {
+        return {
+            id: row.id,
+            name: row.name,
+            storagePath: row.storage_path,
+            type: row.type || guessMimeType(row.name),
+            size: Number(row.size) || 0,
+            courseId: row.course_id || '',
+            assignmentId: row.assignment_id || null,
+            description: row.description || '',
+            createdAt: row.created_at || new Date().toISOString()
+        };
+    }
+
+    function sbSafeStorageKey(fileId, courseId, filename) {
+        const cleanName = String(filename || 'file')
+            .replace(/[^a-zA-Z0-9._-]/g, '_')
+            .slice(0, 100);
+        const folder = courseId ? String(courseId).replace(/[^a-zA-Z0-9_-]/g, '_') : 'general';
+        return `${folder}/${fileId}-${cleanName}`;
+    }
+
+    async function sbUploadFileRecord(fileOrBlob, filename, mimeType, size, courseId, assignmentId, description, forcedId) {
+        const sb = getSupabaseClient();
+        const cfg = getMarbookConfig();
+        const fileId = forcedId || generateId('file');
+        const type = mimeType || guessMimeType(filename);
+        const storagePath = sbSafeStorageKey(fileId, courseId, filename);
+
+        const { error: uploadErr } = await sb.storage
+            .from(cfg.bucket)
+            .upload(storagePath, fileOrBlob, {
+                contentType: type,
+                upsert: true
+            });
+        if (uploadErr) throw new Error('Storage upload failed: ' + uploadErr.message);
+
+        const row = {
+            id: fileId,
+            name: filename,
+            storage_path: storagePath,
+            type,
+            size: Number(size) || fileOrBlob.size || 0,
+            course_id: courseId || null,
+            assignment_id: assignmentId || null,
+            description: description || '',
+            created_at: new Date().toISOString()
+        };
+
+        const { data, error: dbErr } = await sb.from('files').insert(row).select().single();
+        if (dbErr) {
+            await sb.storage.from(cfg.bucket).remove([storagePath]).catch(() => {});
+            throw new Error('Failed to save file metadata: ' + dbErr.message);
+        }
+        return sbFileFromRow(data || row);
     }
 
     // =====================================================
@@ -453,6 +591,21 @@
             }
             return await res.blob();
         }
+        if (IS_SUPABASE_MODE && fileRecord.storagePath) {
+            const sb = getSupabaseClient();
+            const cfg = getMarbookConfig();
+            const { data, error } = await sb.storage.from(cfg.bucket).download(fileRecord.storagePath);
+            if (!error && data) {
+                return data;
+            }
+            const pub = sb.storage.from(cfg.bucket).getPublicUrl(fileRecord.storagePath);
+            const pubUrl = pub && pub.data && pub.data.publicUrl;
+            if (pubUrl) {
+                const res = await fetch(pubUrl);
+                if (res.ok) return await res.blob();
+            }
+            throw new Error((error && error.message) || 'Failed to download file from Supabase Storage.');
+        }
         return getLocalFileBlob(fileRecord);
     }
 
@@ -590,6 +743,13 @@
                 // Ignore logout network errors
             }
         }
+        if (IS_SUPABASE_MODE && getSupabaseClient()) {
+            try {
+                await getSupabaseClient().auth.signOut();
+            } catch (err) {
+                // Ignore Supabase signOut error
+            }
+        }
         clearSession();
         state.logs = [];
         state.activeTab = 'feed';
@@ -631,6 +791,42 @@
                 state.assignments = data.assignments || [];
                 state.files = data.files || [];
                 state.diskInfo = data.disk || null;
+                if (isOwner()) {
+                    await loadLogsFromStore();
+                } else {
+                    state.logs = [];
+                }
+                return;
+            }
+
+            if (IS_SUPABASE_MODE) {
+                const sb = getSupabaseClient();
+                const [coursesRes, tasksRes, filesRes] = await Promise.all([
+                    sb.from('courses').select('*').order('created_at', { ascending: true }),
+                    sb.from('assignments').select('*').order('created_at', { ascending: false }),
+                    sb.from('files').select('*').order('created_at', { ascending: false })
+                ]);
+                if (coursesRes.error) throw new Error(coursesRes.error.message);
+                if (tasksRes.error) throw new Error(tasksRes.error.message);
+                if (filesRes.error) throw new Error(filesRes.error.message);
+
+                let courses = (coursesRes.data || []).map(sbCourseFromRow);
+                if (isOwner() && courses.length === 0 && !localStorage.getItem(INIT_KEY)) {
+                    const now = new Date().toISOString();
+                    const seedRows = DEFAULT_COURSES.map((c) => sbCourseToRow({ ...c, createdAt: now }));
+                    const { data: inserted, error: seedErr } = await sb
+                        .from('courses')
+                        .upsert(seedRows, { onConflict: 'id' })
+                        .select();
+                    if (!seedErr) {
+                        courses = (inserted || seedRows).map(sbCourseFromRow);
+                        localStorage.setItem(INIT_KEY, '1');
+                    }
+                }
+
+                state.courses = courses;
+                state.assignments = (tasksRes.data || []).map(sbTaskFromRow);
+                state.files = (filesRes.data || []).map(sbFileFromRow);
                 if (isOwner()) {
                     await loadLogsFromStore();
                 } else {
@@ -724,6 +920,9 @@
             } else {
                 storageBadge.textContent = 'Saved on Drive D (server storage)';
             }
+        } else if (IS_SUPABASE_MODE) {
+            storageBadge.classList.remove('browser-mode');
+            storageBadge.textContent = `Saved on Supabase Cloud (${getMarbookConfig().bucket})`;
         } else {
             storageBadge.classList.add('browser-mode');
             if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
@@ -1461,6 +1660,48 @@
                     }
                 });
                 state.assignments.push(res.assignment);
+            } else if (IS_SUPABASE_MODE) {
+                const sb = getSupabaseClient();
+                const dueIso = dueValue ? new Date(dueValue).toISOString() : '';
+                const baseAssignment = {
+                    id: assignmentId,
+                    title,
+                    courseId: courseId || '',
+                    dueDate: dueIso,
+                    priority,
+                    status,
+                    notes,
+                    attachmentIds: [],
+                    createdAt: now,
+                    updatedAt: now
+                };
+                const { error: taskErr } = await sb.from('assignments').insert(sbTaskToRow(baseAssignment));
+                if (taskErr) throw new Error(taskErr.message);
+
+                for (const browserFile of state.pendingTaskFiles) {
+                    const savedFile = await sbUploadFileRecord(
+                        browserFile,
+                        browserFile.name,
+                        browserFile.type,
+                        browserFile.size,
+                        courseId,
+                        assignmentId,
+                        'Attached to: ' + title
+                    );
+                    state.files.push(savedFile);
+                    attachmentIds.push(savedFile.id);
+                }
+
+                if (attachmentIds.length > 0) {
+                    const { error: updErr } = await sb
+                        .from('assignments')
+                        .update({ attachment_ids: attachmentIds, updated_at: new Date().toISOString() })
+                        .eq('id', assignmentId);
+                    if (updErr) throw new Error(updErr.message);
+                }
+
+                baseAssignment.attachmentIds = attachmentIds;
+                state.assignments.push(baseAssignment);
             } else {
                 for (const browserFile of state.pendingTaskFiles) {
                     const fileRec = await readBrowserFileRecord(
@@ -1521,6 +1762,20 @@
                     state.files.push(savedFile);
                     count++;
                 }
+            } else if (IS_SUPABASE_MODE) {
+                for (const browserFile of state.pendingStandaloneFiles) {
+                    const savedFile = await sbUploadFileRecord(
+                        browserFile,
+                        browserFile.name,
+                        browserFile.type,
+                        browserFile.size,
+                        courseId,
+                        null,
+                        description
+                    );
+                    state.files.push(savedFile);
+                    count++;
+                }
             } else {
                 for (const browserFile of state.pendingStandaloneFiles) {
                     const fileRec = await readBrowserFileRecord(browserFile, courseId, null, description);
@@ -1552,6 +1807,15 @@
                     json: { status: newStatus }
                 });
                 Object.assign(task, res.assignment);
+            } else if (IS_SUPABASE_MODE) {
+                const updatedAt = new Date().toISOString();
+                const { error } = await getSupabaseClient()
+                    .from('assignments')
+                    .update({ status: newStatus, updated_at: updatedAt })
+                    .eq('id', taskId);
+                if (error) throw new Error(error.message);
+                task.status = newStatus;
+                task.updatedAt = updatedAt;
             } else {
                 task.status = newStatus;
                 task.updatedAt = new Date().toISOString();
@@ -1582,6 +1846,21 @@
                     const f = getFileById(fid);
                     if (f) f.assignmentId = null;
                 }
+            } else if (IS_SUPABASE_MODE) {
+                const sb = getSupabaseClient();
+                if (hasFiles) {
+                    const { error: unlinkErr } = await sb
+                        .from('files')
+                        .update({ assignment_id: null })
+                        .eq('assignment_id', taskId);
+                    if (unlinkErr) throw new Error(unlinkErr.message);
+                    for (const fid of task.attachmentIds || []) {
+                        const f = getFileById(fid);
+                        if (f) f.assignmentId = null;
+                    }
+                }
+                const { error: delErr } = await sb.from('assignments').delete().eq('id', taskId);
+                if (delErr) throw new Error(delErr.message);
             } else {
                 for (const fileId of task.attachmentIds || []) {
                     const f = getFileById(fileId);
@@ -1702,6 +1981,57 @@
                     const f = getFileById(fid);
                     if (f) f.assignmentId = null;
                 }
+            } else if (IS_SUPABASE_MODE) {
+                const sb = getSupabaseClient();
+                const removedIds = Array.from(state.editTaskRemovedAttachmentIds);
+                if (removedIds.length > 0) {
+                    const { error: unlinkErr } = await sb
+                        .from('files')
+                        .update({ assignment_id: null })
+                        .in('id', removedIds);
+                    if (unlinkErr) throw new Error(unlinkErr.message);
+                    for (const fid of removedIds) {
+                        const f = getFileById(fid);
+                        if (f) f.assignmentId = null;
+                    }
+                }
+                for (const browserFile of state.editTaskNewFiles) {
+                    const savedFile = await sbUploadFileRecord(
+                        browserFile,
+                        browserFile.name,
+                        browserFile.type,
+                        browserFile.size,
+                        courseId,
+                        task.id,
+                        'Attached to: ' + title
+                    );
+                    state.files.push(savedFile);
+                    remainingIds.push(savedFile.id);
+                }
+                const updatedAt = new Date().toISOString();
+                const { error: updErr } = await sb
+                    .from('assignments')
+                    .update({
+                        title,
+                        course_id: courseId || null,
+                        due_date: dueIso,
+                        priority,
+                        status,
+                        notes,
+                        attachment_ids: remainingIds,
+                        updated_at: updatedAt
+                    })
+                    .eq('id', task.id);
+                if (updErr) throw new Error(updErr.message);
+
+                task.title = title;
+                task.courseId = courseId;
+                task.dueDate = dueIso;
+                task.priority = priority;
+                task.status = status;
+                task.notes = notes;
+                task.attachmentIds = remainingIds;
+                task.updatedAt = updatedAt;
             } else {
                 for (const fid of state.editTaskRemovedAttachmentIds) {
                     const fileRec = getFileById(fid);
@@ -1755,6 +2085,25 @@
                         a.attachmentIds = a.attachmentIds.filter((id) => id !== fileId);
                     }
                 });
+            } else if (IS_SUPABASE_MODE) {
+                const sb = getSupabaseClient();
+                const cfg = getMarbookConfig();
+                for (const task of state.assignments) {
+                    if ((task.attachmentIds || []).includes(fileId)) {
+                        const nextIds = task.attachmentIds.filter((id) => id !== fileId);
+                        const { error: updErr } = await sb
+                            .from('assignments')
+                            .update({ attachment_ids: nextIds, updated_at: new Date().toISOString() })
+                            .eq('id', task.id);
+                        if (updErr) throw new Error(updErr.message);
+                        task.attachmentIds = nextIds;
+                    }
+                }
+                if (fileRec.storagePath) {
+                    await sb.storage.from(cfg.bucket).remove([fileRec.storagePath]);
+                }
+                const { error: delErr } = await sb.from('files').delete().eq('id', fileId);
+                if (delErr) throw new Error(delErr.message);
             } else {
                 for (const task of state.assignments) {
                     if ((task.attachmentIds || []).includes(fileId)) {
@@ -1805,6 +2154,19 @@
                     json: { name, courseId, description }
                 });
                 Object.assign(fileRec, res.file);
+            } else if (IS_SUPABASE_MODE) {
+                const { error } = await getSupabaseClient()
+                    .from('files')
+                    .update({
+                        name,
+                        course_id: courseId || null,
+                        description
+                    })
+                    .eq('id', fileId);
+                if (error) throw new Error(error.message);
+                fileRec.name = name;
+                fileRec.courseId = courseId;
+                fileRec.description = description;
             } else {
                 fileRec.name = name;
                 fileRec.courseId = courseId;
@@ -1951,6 +2313,32 @@
                     });
                     state.courses.push(res.course);
                 }
+            } else if (IS_SUPABASE_MODE) {
+                const sb = getSupabaseClient();
+                if (id) {
+                    const { error } = await sb
+                        .from('courses')
+                        .update({ name, code, color })
+                        .eq('id', id);
+                    if (error) throw new Error(error.message);
+                    const existing = getCourseById(id);
+                    if (existing) {
+                        existing.name = name;
+                        existing.code = code;
+                        existing.color = color;
+                    }
+                } else {
+                    const course = {
+                        id: generateId('course'),
+                        name,
+                        code,
+                        color,
+                        createdAt: new Date().toISOString()
+                    };
+                    const { error } = await sb.from('courses').insert(sbCourseToRow(course));
+                    if (error) throw new Error(error.message);
+                    state.courses.push(course);
+                }
             } else {
                 if (id) {
                     const existing = getCourseById(id);
@@ -1998,6 +2386,26 @@
                 state.files.forEach((f) => {
                     if (f.courseId === courseId) f.courseId = '';
                 });
+            } else if (IS_SUPABASE_MODE) {
+                const sb = getSupabaseClient();
+                const { error: tErr } = await sb
+                    .from('assignments')
+                    .update({ course_id: null })
+                    .eq('course_id', courseId);
+                if (tErr) throw new Error(tErr.message);
+                const { error: fErr } = await sb
+                    .from('files')
+                    .update({ course_id: null })
+                    .eq('course_id', courseId);
+                if (fErr) throw new Error(fErr.message);
+                const { error: cErr } = await sb.from('courses').delete().eq('id', courseId);
+                if (cErr) throw new Error(cErr.message);
+                state.assignments.forEach((a) => {
+                    if (a.courseId === courseId) a.courseId = '';
+                });
+                state.files.forEach((f) => {
+                    if (f.courseId === courseId) f.courseId = '';
+                });
             } else {
                 for (const a of state.assignments) {
                     if (a.courseId === courseId) {
@@ -2035,6 +2443,36 @@
             let payload;
             if (IS_SERVER_MODE) {
                 payload = await apiRequest('/api/backup/export');
+            } else if (IS_SUPABASE_MODE) {
+                const serializedFiles = [];
+                for (const f of state.files) {
+                    let dataBase64 = '';
+                    try {
+                        const blob = await fetchFileBlob(f, false);
+                        dataBase64 = arrayBufferToBase64(await blob.arrayBuffer());
+                    } catch (err) {
+                        // skip unreadable blob
+                    }
+                    serializedFiles.push({
+                        id: f.id,
+                        name: f.name,
+                        type: f.type,
+                        size: f.size,
+                        courseId: f.courseId || '',
+                        assignmentId: f.assignmentId || null,
+                        description: f.description || '',
+                        dataBase64,
+                        createdAt: f.createdAt
+                    });
+                }
+                payload = {
+                    app: 'Marbook',
+                    version: 1,
+                    exportedAt: new Date().toISOString(),
+                    courses: state.courses,
+                    assignments: state.assignments,
+                    files: serializedFiles
+                };
             } else {
                 const serializedFiles = state.files.map((f) => {
                     let dataBase64 = '';
@@ -2097,6 +2535,54 @@
                     method: 'POST',
                     json: { mode, payload }
                 });
+            } else if (IS_SUPABASE_MODE) {
+                const sb = getSupabaseClient();
+                const cfg = getMarbookConfig();
+                if (mode === 'replace') {
+                    const storagePaths = state.files.map((f) => f.storagePath).filter(Boolean);
+                    if (storagePaths.length) {
+                        await sb.storage.from(cfg.bucket).remove(storagePaths);
+                    }
+                    await sb.from('files').delete().neq('id', '');
+                    await sb.from('assignments').delete().neq('id', '');
+                    await sb.from('courses').delete().neq('id', '');
+                }
+                if (payload.courses.length) {
+                    const cRows = payload.courses.filter((c) => c && c.id).map(sbCourseToRow);
+                    if (cRows.length) {
+                        const { error } = await sb.from('courses').upsert(cRows, { onConflict: 'id' });
+                        if (error) throw new Error(error.message);
+                    }
+                }
+                if (payload.assignments.length) {
+                    const aRows = payload.assignments.filter((a) => a && a.id).map((a) => sbTaskToRow({ ...a, attachmentIds: [] }));
+                    if (aRows.length) {
+                        const { error } = await sb.from('assignments').upsert(aRows, { onConflict: 'id' });
+                        if (error) throw new Error(error.message);
+                    }
+                }
+                for (const f of payload.files) {
+                    if (!f || !f.id) continue;
+                    const buffer = f.dataBase64 ? base64ToArrayBuffer(f.dataBase64) : new ArrayBuffer(0);
+                    const blob = new Blob([buffer], { type: f.type || guessMimeType(f.name) });
+                    await sb.from('files').delete().eq('id', f.id);
+                    await sbUploadFileRecord(
+                        blob,
+                        f.name,
+                        f.type || guessMimeType(f.name),
+                        buffer.byteLength,
+                        f.courseId || '',
+                        f.assignmentId || null,
+                        f.description || '',
+                        f.id
+                    );
+                }
+                for (const a of payload.assignments) {
+                    if (a && a.id && Array.isArray(a.attachmentIds) && a.attachmentIds.length) {
+                        await sb.from('assignments').update({ attachment_ids: a.attachmentIds }).eq('id', a.id);
+                    }
+                }
+                localStorage.setItem(INIT_KEY, '1');
             } else {
                 if (mode === 'replace') {
                     await Promise.all([dbClear('courses'), dbClear('assignments'), dbClear('files')]);
@@ -2145,6 +2631,71 @@
         try {
             if (IS_SERVER_MODE) {
                 await apiRequest('/api/demo', { method: 'POST' });
+                await loadDataFromStore();
+            } else if (IS_SUPABASE_MODE) {
+                const sb = getSupabaseClient();
+                if (state.courses.length === 0) {
+                    const now = new Date().toISOString();
+                    const seedRows = DEFAULT_COURSES.map((c) => sbCourseToRow({ ...c, createdAt: now }));
+                    await sb.from('courses').upsert(seedRows, { onConflict: 'id' });
+                    state.courses = seedRows.map(sbCourseFromRow);
+                }
+
+                const webCourse = state.courses.find((c) => c.id === 'course-web') || state.courses[0];
+                const algoCourse = state.courses.find((c) => c.id === 'course-algo') || state.courses[0];
+                const nowMs = Date.now();
+                const taskId1 = generateId('task');
+
+                const sampleTask1 = {
+                    id: taskId1,
+                    title: 'Lab 2: Responsive CSS Layout',
+                    courseId: webCourse ? webCourse.id : '',
+                    dueDate: new Date(nowMs + 2 * 24 * 3600 * 1000).toISOString(),
+                    priority: 'high',
+                    status: 'in-progress',
+                    notes: 'Finish responsive media queries and test mobile card width.',
+                    attachmentIds: [],
+                    createdAt: new Date(nowMs - 3600 * 1000).toISOString(),
+                    updatedAt: new Date(nowMs - 3600 * 1000).toISOString()
+                };
+                const { error: tErr } = await sb.from('assignments').insert(sbTaskToRow(sampleTask1));
+                if (tErr) throw new Error(tErr.message);
+
+                const f1Text =
+                    '# Flexbox & Grid Notes\n\n' +
+                    '- display: flex aligns children along the main axis.\n' +
+                    '- @media (max-width: 800px) switches to column layout.\n' +
+                    '- Keep cards rounded with subtle box-shadow.\n';
+                const f1Blob = new Blob([f1Text], { type: 'text/markdown' });
+                const f1Rec = await sbUploadFileRecord(
+                    f1Blob,
+                    'flexbox-notes.md',
+                    'text/markdown',
+                    f1Blob.size,
+                    webCourse ? webCourse.id : '',
+                    taskId1,
+                    'Attached to: Lab 2: Responsive CSS Layout'
+                );
+
+                await sb.from('assignments').update({ attachment_ids: [f1Rec.id] }).eq('id', taskId1);
+
+                const f2Text =
+                    'Quick Sort Complexity Summary:\n' +
+                    '- Average: O(n log n)\n' +
+                    '- Worst: O(n^2)\n' +
+                    '- Space: O(log n) auxiliary stack\n';
+                const f2Blob = new Blob([f2Text], { type: 'text/plain' });
+                await sbUploadFileRecord(
+                    f2Blob,
+                    'quicksort-summary.txt',
+                    'text/plain',
+                    f2Blob.size,
+                    algoCourse ? algoCourse.id : '',
+                    null,
+                    'Week 4 Algorithm Cheat Sheet'
+                );
+
+                localStorage.setItem(INIT_KEY, '1');
                 await loadDataFromStore();
             } else {
                 if (state.courses.length === 0) {
@@ -2239,6 +2790,20 @@
         try {
             if (IS_SERVER_MODE) {
                 await apiRequest('/api/clear', { method: 'POST' });
+            } else if (IS_SUPABASE_MODE) {
+                const sb = getSupabaseClient();
+                const cfg = getMarbookConfig();
+                const storagePaths = state.files.map((f) => f.storagePath).filter(Boolean);
+                if (storagePaths.length) {
+                    await sb.storage.from(cfg.bucket).remove(storagePaths);
+                }
+                const { error: fErr } = await sb.from('files').delete().neq('id', '');
+                if (fErr) throw new Error(fErr.message);
+                const { error: tErr } = await sb.from('assignments').delete().neq('id', '');
+                if (tErr) throw new Error(tErr.message);
+                const { error: cErr } = await sb.from('courses').delete().neq('id', '');
+                if (cErr) throw new Error(cErr.message);
+                localStorage.setItem(INIT_KEY, '1');
             } else {
                 await Promise.all([dbClear('courses'), dbClear('assignments'), dbClear('files')]);
                 localStorage.setItem(INIT_KEY, '1');
@@ -2297,6 +2862,70 @@
                     });
                     state.diskInfo = res.disk || null;
                     await enterWorkspace(res.user, res.token);
+                    return;
+                }
+
+                if (IS_SUPABASE_MODE) {
+                    const sb = getSupabaseClient();
+                    const cfg = getMarbookConfig();
+                    if (isOwnerLoginInput(username)) {
+                        if (!password) {
+                            errorEl.textContent = 'Please enter your owner password.';
+                            errorEl.classList.remove('hidden');
+                            passwordInput.focus();
+                            return;
+                        }
+                        const { data, error } = await sb.auth.signInWithPassword({
+                            email: cfg.ownerEmail,
+                            password
+                        });
+                        if (error || !data || !data.user || data.user.id !== cfg.ownerUid) {
+                            if (data && data.user && data.user.id !== cfg.ownerUid) {
+                                await sb.auth.signOut().catch(() => {});
+                            }
+                            recordLocalActivity('login_failed', {
+                                username: cfg.ownerUsername || OWNER_USERNAME,
+                                role: 'owner',
+                                detail: 'Failed Supabase owner login attempt'
+                            });
+                            errorEl.textContent = (error && error.message) || 'Invalid credentials for owner account.';
+                            errorEl.classList.remove('hidden');
+                            passwordInput.focus();
+                            return;
+                        }
+                        const profiles = loadStoredProfiles();
+                        const existing = profiles[OWNER_USERNAME];
+                        const ownerProfile = {
+                            username: cfg.ownerUsername || OWNER_USERNAME,
+                            displayName: (existing && existing.displayName) || 'Amar',
+                            bio: (existing && existing.bio) || 'Course Database & Exercises',
+                            role: 'owner'
+                        };
+                        recordLocalActivity('login', {
+                            username: ownerProfile.username,
+                            displayName: ownerProfile.displayName,
+                            role: 'owner',
+                            detail: 'Owner logged in via Supabase Auth'
+                        });
+                        await enterWorkspace(ownerProfile, null);
+                    } else {
+                        await sb.auth.signOut().catch(() => {});
+                        const profiles = loadStoredProfiles();
+                        const existing = profiles[username.toLowerCase()];
+                        const viewerProfile = {
+                            username,
+                            displayName: (existing && existing.displayName) || username,
+                            bio: 'Viewer (Read-Only)',
+                            role: 'viewer'
+                        };
+                        recordLocalActivity('login', {
+                            username: viewerProfile.username,
+                            displayName: viewerProfile.displayName,
+                            role: 'viewer',
+                            detail: 'Viewer logged in (Supabase read-only)'
+                        });
+                        await enterWorkspace(viewerProfile, null);
+                    }
                     return;
                 }
 
@@ -2367,7 +2996,7 @@
             const username = document.getElementById('signup-username').value.trim();
             if (!username) return;
 
-            if (username.toLowerCase() === OWNER_USERNAME) {
+            if (isOwnerLoginInput(username)) {
                 errorEl.textContent = 'Username "amar" is reserved for the owner. Please use another username for viewer access.';
                 errorEl.classList.remove('hidden');
                 return;
@@ -2390,12 +3019,15 @@
                     e.target.reset();
                     await enterWorkspace(res.user, res.token);
                 } else {
+                    if (IS_SUPABASE_MODE && getSupabaseClient()) {
+                        await getSupabaseClient().auth.signOut().catch(() => {});
+                    }
                     const profile = { username, displayName, bio, role: 'viewer' };
                     recordLocalActivity('signup', {
                         username: profile.username,
                         displayName: profile.displayName,
                         role: 'viewer',
-                        detail: 'New viewer signed up (browser mode)'
+                        detail: IS_SUPABASE_MODE ? 'New viewer signed up (Supabase read-only)' : 'New viewer signed up (browser mode)'
                     });
                     closeModal('signup-modal');
                     e.target.reset();
@@ -2770,6 +3402,39 @@
                 } catch (err) {
                     clearSession();
                 }
+            }
+            return;
+        }
+
+        if (IS_SUPABASE_MODE) {
+            const sb = getSupabaseClient();
+            const cfg = getMarbookConfig();
+            try {
+                const { data } = await sb.auth.getSession();
+                const supaSession = data && data.session;
+                if (supaSession && supaSession.user && supaSession.user.id === cfg.ownerUid) {
+                    const profiles = loadStoredProfiles();
+                    const existing = profiles[OWNER_USERNAME];
+                    await enterWorkspace({
+                        username: cfg.ownerUsername || OWNER_USERNAME,
+                        displayName: (existing && existing.displayName) || 'Amar',
+                        bio: (existing && existing.bio) || 'Course Database & Exercises',
+                        role: 'owner'
+                    }, null);
+                    return;
+                }
+            } catch (err) {
+                // ignore session probe errors
+            }
+
+            const existingSession = loadLocalSession();
+            if (existingSession && existingSession.role === 'viewer') {
+                await enterWorkspace(existingSession, null);
+            } else {
+                if (existingSession && existingSession.role === 'owner') {
+                    clearSession();
+                }
+                recordLocalActivity('visit', { detail: 'Opened Marbook page (Supabase mode)' });
             }
             return;
         }

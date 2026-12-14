@@ -61,6 +61,7 @@ const STATIC_FILES = {
     '/marbook': { file: 'facebook_latihan.html', type: 'text/html; charset=utf-8' },
     '/facebook_latihan.html': { file: 'facebook_latihan.html', type: 'text/html; charset=utf-8' },
     '/facebook.css': { file: 'facebook.css', type: 'text/css; charset=utf-8' },
+    '/supabase-client.js': { file: 'supabase-client.js', type: 'application/javascript; charset=utf-8' },
     '/marbook.js': { file: 'marbook.js', type: 'application/javascript; charset=utf-8' },
     '/skodev.html': { file: 'skodev.html', type: 'text/html; charset=utf-8' },
     '/style.css': { file: 'style.css', type: 'text/css; charset=utf-8' },

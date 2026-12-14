@@ -1,37 +1,38 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Amar.dev — Portfolio, Coursework &amp; Marbook Portal</title>
-    <meta name="description" content="Personal developer portfolio, university coursework archive, software projects, and Marbook portal by Amar (Informatics, UNDIP).">
-    <meta property="og:title" content="Amar.dev — Portfolio &amp; Coursework Archive">
-    <meta property="og:description" content="Explore Amar's software projects, university coursework, and access Marbook.">
+    <title>Amar.dev — Portofolio, Tugas Kuliah &amp; Portal Marbook</title>
+    <meta name="description" content="Portofolio pribadi, arsip tugas kuliah, showcase project, dan akses Marbook milik Amar (Informatika UNDIP).">
+    <meta property="og:title" content="Amar.dev — Portofolio &amp; Arsip Tugas Kuliah">
+    <meta property="og:description" content="Lihat project, tugas kuliah, dan akses ke Marbook milik Amar.">
     <meta property="og:type" content="website">
     <meta name="theme-color" content="#070b14">
     <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
     <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
+    <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
     <div class="bg-grid" aria-hidden="true"></div>
     <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
     <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
 
-    <!-- Top Navigation -->
+    <!-- Navigasi Atas -->
     <header class="site-header">
         <div class="container nav-inner">
-            <a href="#overview" class="brand" aria-label="Amar.dev Home">
+            <a href="#overview" class="brand" aria-label="Beranda Amar.dev">
                 <span class="brand-dot" aria-hidden="true"></span>
                 <span id="nav-brand-text" class="mono">Amar.dev</span>
             </a>
 
-            <nav id="site-nav" class="site-nav" aria-label="Primary Navigation">
-                <a href="#overview" class="nav-link">Overview</a>
-                <a href="#about" class="nav-link">About</a>
-                <a href="#projects" class="nav-link">Projects</a>
-                <a href="#coursework" class="nav-link">Coursework</a>
-                <a href="#marbook" class="nav-link">Marbook</a>
-                <a href="#contact" class="nav-link">Contact</a>
+            <nav id="site-nav" class="site-nav" aria-label="Navigasi Utama">
+                <a href="#overview" class="nav-link active" data-section="overview">Beranda</a>
+                <a href="#about" class="nav-link" data-section="about">Tentang</a>
+                <a href="#projects" class="nav-link" data-section="projects">Project</a>
+                <a href="#coursework" class="nav-link" data-section="coursework">Tugas</a>
+                <a href="#marbook" class="nav-link" data-section="marbook">Marbook</a>
+                <a href="#contact" class="nav-link" data-section="contact">Kontak</a>
             </nav>
 
             <div class="nav-actions">
@@ -40,7 +41,7 @@
                         <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
                         <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
                     </svg>
-                    <span id="owner-btn-label">Owner Studio</span>
+                    <span id="owner-btn-label">Mode Owner</span>
                 </button>
                 <a href="#marbook" id="btn-open-marbook-nav" class="btn btn-primary btn-sm">
                     <span>Marbook</span>
@@ -50,7 +51,7 @@
                         <line x1="10" y1="14" x2="21" y2="3"></line>
                     </svg>
                 </a>
-                <button type="button" id="btn-mobile-menu" class="mobile-menu-btn" aria-label="Toggle navigation" aria-expanded="false">
+                <button type="button" id="btn-mobile-menu" class="mobile-menu-btn" aria-label="Buka menu navigasi" aria-expanded="false">
                     <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                         <line x1="3" y1="6" x2="21" y2="6"></line>
                         <line x1="3" y1="12" x2="21" y2="12"></line>
@@ -62,171 +63,168 @@
     </header>
 
     <main>
-        <!-- Hero Section -->
+        <!-- Bagian Hero -->
         <section id="overview" class="hero-section">
             <div class="container hero-grid">
                 <div class="hero-copy">
-                    <div class="status-pill">
+                    <div class="status-pill hero-anim" style="--delay: 0ms">
                         <span class="pulse-dot" aria-hidden="true"></span>
-                        <span id="hero-availability">Open to Collaboration &amp; Projects</span>
+                        <span id="hero-availability">Terbuka untuk Project &amp; Kolaborasi</span>
                     </div>
 
-                    <h1 class="hero-title">
-                        Hi, I'm <span id="hero-name" class="gradient-text">Amar</span>.<br>
-                        <span id="hero-role" class="hero-role-sub">Informatics Student &amp; Web Developer</span>
+                    <h1 class="hero-title hero-anim" style="--delay: 80ms">
+                        Halo, saya <span id="hero-name" class="gradient-text">Amar</span>.
+                        <span id="hero-role" class="hero-role-sub">Mahasiswa Informatika &amp; Web Developer</span>
                     </h1>
 
-                    <p id="hero-headline" class="hero-subtitle">
-                        Building clean web applications, organizing coursework, and shipping practical software projects.
+                    <p id="hero-headline" class="hero-subtitle hero-anim" style="--delay: 150ms">
+                        Membangun web modern, mengarsipkan tugas kuliah, dan terhubung ke Marbook.
                     </p>
 
-                    <div class="hero-cta">
-                        <a href="#projects" class="btn btn-primary">Explore Projects</a>
+                    <div class="hero-cta hero-anim" style="--delay: 220ms">
+                        <a href="#projects" class="btn btn-primary">Lihat Project</a>
                         <button type="button" id="btn-open-marbook-hero" class="btn btn-accent">
-                            <span>Enter Marbook Vault</span>
+                            <span>Masuk Marbook</span>
                             <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                                 <line x1="5" y1="12" x2="19" y2="12"></line>
                                 <polyline points="12 5 19 12 12 19"></polyline>
                             </svg>
                         </button>
-                        <a href="#coursework" class="btn btn-ghost">Coursework Archive</a>
+                        <a href="#coursework" class="btn btn-ghost">Tugas Kuliah</a>
                     </div>
 
-                    <div class="hero-stats">
+                    <div class="hero-stats hero-anim" style="--delay: 300ms">
                         <div class="stat-tile">
                             <span id="stat-projects-count" class="stat-num mono">0</span>
-                            <span class="stat-lbl">Projects</span>
+                            <span class="stat-lbl">Project</span>
                         </div>
                         <div class="stat-tile">
                             <span id="stat-coursework-count" class="stat-num mono">0</span>
-                            <span class="stat-lbl">Coursework</span>
+                            <span class="stat-lbl">Tugas</span>
                         </div>
                         <div class="stat-tile">
                             <span id="stat-files-count" class="stat-num mono">0</span>
-                            <span class="stat-lbl">Attachments</span>
+                            <span class="stat-lbl">Lampiran</span>
                         </div>
                         <div class="stat-tile">
-                            <span id="stat-mode-label" class="stat-num stat-mode mono">Static</span>
-                            <span class="stat-lbl">Storage Mode</span>
+                            <span id="stat-mode-label" class="stat-num stat-mode mono">Statis</span>
+                            <span class="stat-lbl">Penyimpanan</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- Minimalist Dark Tech Terminal Profile Card -->
-                <div class="terminal-card" aria-label="Developer System Overview">
+                <!-- Kartu Terminal Minimalis -->
+                <div class="terminal-card hero-anim" style="--delay: 180ms" aria-label="Ringkasan Sistem">
                     <div class="terminal-bar">
                         <div class="terminal-dots" aria-hidden="true">
                             <span class="dot red"></span>
                             <span class="dot amber"></span>
                             <span class="dot green"></span>
                         </div>
-                        <span class="terminal-title mono">amar@undip:~/portfolio</span>
-                        <span class="terminal-tag mono">LIVE</span>
+                        <span class="terminal-title mono">amar@undip:~/portofolio</span>
+                        <span class="terminal-tag mono">AKTIF</span>
                     </div>
                     <div class="terminal-body mono">
-                        <div class="term-line"><span class="prompt">$</span> cat profile.json</div>
+                        <div class="term-line"><span class="prompt">$</span> cat profil.json</div>
                         <pre class="term-json" id="terminal-profile-json">{
-  "name": "Amar",
-  "university": "Universitas Diponegoro (UNDIP)",
-  "location": "Semarang, Indonesia",
-  "marbook_portal": "connected"
+  "nama": "Amar",
+  "kampus": "UNDIP",
+  "marbook": "terhubung"
 }</pre>
-                        <div class="term-line"><span class="prompt">$</span> ls ./stack</div>
+                        <div class="term-line"><span class="prompt">$</span> ls ./keahlian <span class="term-cursor" aria-hidden="true"></span></div>
                         <div id="terminal-skills-list" class="term-chips"></div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- About & Tech Stack -->
+        <!-- Tentang & Keahlian -->
         <section id="about" class="section">
             <div class="container">
-                <div class="section-head">
+                <div class="section-head reveal">
                     <div>
-                        <span class="eyebrow mono">// 01. ABOUT</span>
-                        <h2>Background &amp; Capabilities</h2>
+                        <span class="eyebrow mono">// 01. TENTANG</span>
+                        <h2>Profil &amp; Keahlian</h2>
                     </div>
                 </div>
 
                 <div class="about-grid">
-                    <div class="tech-card about-card">
-                        <h3>About Me</h3>
+                    <div class="tech-card about-card reveal">
                         <p id="about-bio" class="muted-text"></p>
                         <div class="about-meta-row">
                             <div class="meta-item">
-                                <span class="meta-label mono">UNIVERSITY</span>
+                                <span class="meta-label mono">UNIVERSITAS</span>
                                 <span id="about-university" class="meta-value">Universitas Diponegoro (UNDIP)</span>
                             </div>
                             <div class="meta-item">
-                                <span class="meta-label mono">LOCATION</span>
+                                <span class="meta-label mono">LOKASI</span>
                                 <span id="about-location" class="meta-value">Semarang, Indonesia</span>
                             </div>
                         </div>
                     </div>
 
-                    <div class="tech-card skills-card">
-                        <h3>Core Tech Stack</h3>
-                        <p class="muted-text">Tools and technologies I use across coursework labs and full-stack builds.</p>
+                    <div class="tech-card skills-card reveal">
+                        <h3>Teknologi Utama</h3>
                         <div id="skills-grid" class="skills-grid"></div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Projects Showcase -->
+        <!-- Etalase Project -->
         <section id="projects" class="section">
             <div class="container">
-                <div class="section-head">
+                <div class="section-head reveal">
                     <div>
-                        <span class="eyebrow mono">// 02. PROJECTS</span>
-                        <h2>Featured &amp; Academic Projects</h2>
+                        <span class="eyebrow mono">// 02. PROJECT</span>
+                        <h2>Karya &amp; Project</h2>
                     </div>
-                    <button type="button" id="btn-add-project-inline" class="btn btn-primary btn-sm hidden">+ Add Project</button>
+                    <button type="button" id="btn-add-project-inline" class="btn btn-primary btn-sm hidden">+ Tambah Project</button>
                 </div>
 
-                <div class="filter-bar">
+                <div class="filter-bar reveal">
                     <div class="search-field">
                         <svg class="icon-sm search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                             <circle cx="11" cy="11" r="8"></circle>
                             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                         </svg>
-                        <input type="search" id="project-search" placeholder="Search projects or tech stack..." aria-label="Search projects">
+                        <input type="search" id="project-search" placeholder="Cari project atau teknologi..." aria-label="Cari project">
                     </div>
-                    <div id="project-filters" class="pill-group" role="group" aria-label="Filter projects by category"></div>
+                    <div id="project-filters" class="pill-group" role="group" aria-label="Filter kategori project"></div>
                 </div>
 
                 <div id="projects-grid" class="projects-grid"></div>
             </div>
         </section>
 
-        <!-- Coursework & Assignments Archive -->
+        <!-- Arsip Tugas Kuliah -->
         <section id="coursework" class="section">
             <div class="container">
-                <div class="section-head">
+                <div class="section-head reveal">
                     <div>
-                        <span class="eyebrow mono">// 03. COURSEWORK</span>
-                        <h2>University Assignments &amp; Notes</h2>
+                        <span class="eyebrow mono">// 03. TUGAS KULIAH</span>
+                        <h2>Arsip Tugas &amp; Catatan</h2>
                     </div>
-                    <button type="button" id="btn-add-cw-inline" class="btn btn-primary btn-sm hidden">+ Add Coursework</button>
+                    <button type="button" id="btn-add-cw-inline" class="btn btn-primary btn-sm hidden">+ Tambah Tugas</button>
                 </div>
 
-                <div class="filter-bar cw-filter-bar">
+                <div class="filter-bar cw-filter-bar reveal">
                     <div class="search-field">
                         <svg class="icon-sm search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                             <circle cx="11" cy="11" r="8"></circle>
                             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                         </svg>
-                        <input type="search" id="cw-search" placeholder="Search assignments, courses, notes..." aria-label="Search coursework">
+                        <input type="search" id="cw-search" placeholder="Cari tugas atau mata kuliah..." aria-label="Cari tugas">
                     </div>
                     <div class="select-filters">
-                        <select id="cw-course-filter" class="dark-select" aria-label="Filter by course">
-                            <option value="all">All Courses</option>
+                        <select id="cw-course-filter" class="dark-select" aria-label="Filter mata kuliah">
+                            <option value="all">Semua Matkul</option>
                         </select>
-                        <select id="cw-semester-filter" class="dark-select" aria-label="Filter by semester">
-                            <option value="all">All Semesters</option>
+                        <select id="cw-semester-filter" class="dark-select" aria-label="Filter semester">
+                            <option value="all">Semua Semester</option>
                         </select>
-                        <select id="cw-type-filter" class="dark-select" aria-label="Filter by type">
-                            <option value="all">All Types</option>
+                        <select id="cw-type-filter" class="dark-select" aria-label="Filter tipe">
+                            <option value="all">Semua Tipe</option>
                         </select>
                     </div>
                 </div>
@@ -235,53 +233,51 @@
             </div>
         </section>
 
-        <!-- Marbook Portal Section -->
+        <!-- Portal Akses Marbook -->
         <section id="marbook" class="section">
             <div class="container">
-                <div class="tech-card portal-card">
+                <div class="tech-card portal-card reveal">
                     <div class="portal-content">
-                        <span class="eyebrow mono">// 04. MARBOOK PORTAL</span>
-                        <h2>Access Marbook Course Vault</h2>
+                        <span class="eyebrow mono">// 04. MARBOOK</span>
+                        <h2>Akses Brankas Marbook</h2>
                         <p class="muted-text">
-                            Enter <strong>Marbook</strong> — Amar's Facebook-inspired course database and exercise hub.
-                            Visitors can log in with any username for read-only viewing and downloads, while owner access (<code>amar</code>) unlocks full file uploads and management.
+                            Buka <strong>Marbook</strong> untuk melihat database tugas dan file kuliah lengkap.
                         </p>
-                        <div id="marbook-portal-status" class="portal-meta mono">Checking Marbook connection...</div>
+                        <div id="marbook-portal-status" class="portal-meta mono">Memeriksa koneksi Marbook...</div>
                         <div class="portal-actions">
                             <button type="button" id="btn-launch-marbook-portal" class="btn btn-primary">
-                                <span>Launch Marbook</span>
+                                <span>Buka Marbook</span>
                                 <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                                     <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
                                     <polyline points="15 3 21 3 21 9"></polyline>
                                     <line x1="10" y1="14" x2="21" y2="3"></line>
                                 </svg>
                             </button>
-                            <button type="button" id="btn-config-marbook-url" class="btn btn-ghost hidden">Configure Marbook URL</button>
+                            <button type="button" id="btn-config-marbook-url" class="btn btn-ghost hidden">Atur URL Marbook</button>
                         </div>
                     </div>
 
                     <div class="portal-access-box">
                         <div class="access-row">
                             <span class="access-badge owner mono">OWNER</span>
-                            <span>Full upload, task tracking &amp; visitor logs (<code>amar</code>)</span>
+                            <span>Upload &amp; kelola penuh (<code>amar</code>)</span>
                         </div>
                         <div class="access-row">
-                            <span class="access-badge viewer mono">VIEWER</span>
-                            <span>Enter any username to preview &amp; download shared files</span>
+                            <span class="access-badge viewer mono">PENGUNJUNG</span>
+                            <span>Masuk pakai nama apa saja untuk lihat &amp; unduh file</span>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Contact Section -->
+        <!-- Kontak -->
         <section id="contact" class="section section-compact">
             <div class="container">
-                <div class="tech-card contact-card">
+                <div class="tech-card contact-card reveal">
                     <div>
-                        <span class="eyebrow mono">// 05. CONTACT &amp; LINKS</span>
-                        <h2>Connect With Me</h2>
-                        <p class="muted-text">Feel free to reach out for collaboration, coursework discussion, or web projects.</p>
+                        <span class="eyebrow mono">// 05. KONTAK</span>
+                        <h2>Terhubung Dengan Saya</h2>
                     </div>
                     <div id="contact-links" class="contact-links"></div>
                 </div>
@@ -291,319 +287,325 @@
 
     <footer class="site-footer">
         <div class="container footer-inner">
-            <p class="mono">&copy; 2026 <span id="footer-brand">Amar.dev</span> — Built for Projects, Coursework &amp; Marbook.</p>
+            <p class="mono">&copy; 2026 <span id="footer-brand">Amar.dev</span></p>
             <div class="footer-actions">
-                <button type="button" id="btn-footer-studio" class="link-btn">Owner Studio</button>
-                <button type="button" id="btn-footer-publish" class="link-btn hidden">Export for Publish</button>
+                <button type="button" id="btn-footer-studio" class="link-btn">Mode Owner</button>
+                <button type="button" id="btn-footer-publish" class="link-btn hidden">Export Publish</button>
             </div>
         </div>
     </footer>
 
-    <!-- Project Detail Modal -->
+    <!-- Tombol Kembali ke Atas -->
+    <button type="button" id="btn-back-to-top" class="back-to-top hidden" aria-label="Kembali ke atas">
+        <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+    </button>
+
+    <!-- Modal Detail Project -->
     <div id="project-detail-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="detail-modal-title">
         <div class="modal-backdrop" data-close-modal="project-detail-modal"></div>
         <div class="modal-dialog tech-card">
             <div class="modal-header">
                 <div>
                     <span id="detail-modal-category" class="eyebrow mono"></span>
-                    <h3 id="detail-modal-title">Project Title</h3>
+                    <h3 id="detail-modal-title">Detail Project</h3>
                 </div>
-                <button type="button" class="modal-close" data-close-modal="project-detail-modal" aria-label="Close">&times;</button>
+                <button type="button" class="modal-close" data-close-modal="project-detail-modal" aria-label="Tutup">&times;</button>
             </div>
             <div id="detail-modal-body" class="modal-body-stack"></div>
             <div id="detail-modal-actions" class="modal-actions"></div>
         </div>
     </div>
 
-    <!-- File Preview Modal -->
+    <!-- Modal Preview File -->
     <div id="preview-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="preview-modal-title">
         <div class="modal-backdrop" data-close-modal="preview-modal"></div>
         <div class="modal-dialog modal-lg tech-card">
             <div class="modal-header">
                 <div>
-                    <h3 id="preview-modal-title">File Preview</h3>
+                    <h3 id="preview-modal-title">Pratinjau File</h3>
                     <p id="preview-modal-meta" class="muted-xs mono"></p>
                 </div>
-                <button type="button" class="modal-close" data-close-modal="preview-modal" aria-label="Close">&times;</button>
+                <button type="button" class="modal-close" data-close-modal="preview-modal" aria-label="Tutup">&times;</button>
             </div>
             <div id="preview-body" class="preview-body"></div>
             <div class="modal-actions">
-                <button type="button" class="btn btn-ghost" data-close-modal="preview-modal">Close</button>
-                <button type="button" id="preview-download-btn" class="btn btn-primary">Download File</button>
+                <button type="button" class="btn btn-ghost" data-close-modal="preview-modal">Tutup</button>
+                <button type="button" id="preview-download-btn" class="btn btn-primary">Unduh File</button>
             </div>
         </div>
     </div>
 
-    <!-- Marbook Portal Fallback Modal (when published statically without local/configured URL) -->
+    <!-- Modal Gateway Marbook -->
     <div id="marbook-portal-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="marbook-modal-heading">
         <div class="modal-backdrop" data-close-modal="marbook-portal-modal"></div>
         <div class="modal-dialog tech-card">
             <div class="modal-header">
                 <div>
-                    <span class="eyebrow mono">MARBOOK GATEWAY</span>
-                    <h3 id="marbook-modal-heading">Marbook Access Configuration</h3>
+                    <span class="eyebrow mono">PORTAL MARBOOK</span>
+                    <h3 id="marbook-modal-heading">Pengaturan Akses Marbook</h3>
                 </div>
-                <button type="button" class="modal-close" data-close-modal="marbook-portal-modal" aria-label="Close">&times;</button>
+                <button type="button" class="modal-close" data-close-modal="marbook-portal-modal" aria-label="Tutup">&times;</button>
             </div>
             <div class="modal-body-stack">
                 <p class="muted-text">
-                    Marbook runs as a dedicated Node.js application (<code>server.js</code>) or local file (<code>facebook_latihan.html</code>).
-                    Currently no external Marbook URL is configured on this static deployment.
+                    URL Marbook eksternal belum diatur di mode statis ini.
                 </p>
                 <div class="info-callout mono">
-                    <p><strong>Local PC:</strong> Run <code>start_marbook.bat</code> and open <code>http://localhost:3000</code></p>
-                    <p><strong>Published Site:</strong> Set your live Marbook URL (e.g. Cloudflare Tunnel / Railway / Render) in Owner Studio &rarr; Profile.</p>
+                    <p><strong>Lokal:</strong> Jalankan <code>start_marbook.bat</code> lalu buka <code>http://localhost:3000</code></p>
+                    <p><strong>Online:</strong> Isi URL Marbook di Mode Owner &rarr; Profil.</p>
                 </div>
                 <div class="field-group">
-                    <label for="quick-marbook-url">Test or Open Custom Marbook URL</label>
-                    <input type="url" id="quick-marbook-url" placeholder="https://marbook.yourdomain.com">
+                    <label for="quick-marbook-url">Buka URL Marbook</label>
+                    <input type="url" id="quick-marbook-url" placeholder="https://marbook.domainanda.com">
                 </div>
             </div>
             <div class="modal-actions">
-                <button type="button" class="btn btn-ghost" data-close-modal="marbook-portal-modal">Close</button>
-                <button type="button" id="btn-open-quick-marbook" class="btn btn-primary">Open URL</button>
+                <button type="button" class="btn btn-ghost" data-close-modal="marbook-portal-modal">Tutup</button>
+                <button type="button" id="btn-open-quick-marbook" class="btn btn-primary">Buka URL</button>
             </div>
         </div>
     </div>
 
-    <!-- Owner Login Modal -->
+    <!-- Modal Login Owner -->
     <div id="owner-login-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="owner-login-heading">
         <div class="modal-backdrop" data-close-modal="owner-login-modal"></div>
         <div class="modal-dialog tech-card">
             <div class="modal-header">
                 <div>
-                    <span class="eyebrow mono">AUTHENTICATION</span>
-                    <h3 id="owner-login-heading">Owner Studio Login</h3>
+                    <span class="eyebrow mono">OTENTIKASI</span>
+                    <h3 id="owner-login-heading">Login Mode Owner</h3>
                 </div>
-                <button type="button" class="modal-close" data-close-modal="owner-login-modal" aria-label="Close">&times;</button>
+                <button type="button" class="modal-close" data-close-modal="owner-login-modal" aria-label="Tutup">&times;</button>
             </div>
             <form id="owner-login-form" class="modal-form">
-                <p class="muted-text">Sign in with your owner credentials (<code>amar</code>) to edit projects, store coursework, upload files, or export for publishing.</p>
+                <p class="muted-text">Masuk sebagai <code>amar</code> untuk kelola project, tugas kuliah, dan export publish.</p>
                 <div class="field-group">
                     <label for="owner-username">Username</label>
                     <input type="text" id="owner-username" value="amar" autocomplete="username" required>
                 </div>
                 <div class="field-group">
                     <label for="owner-password">Password</label>
-                    <input type="password" id="owner-password" placeholder="Enter owner password" autocomplete="current-password" required>
+                    <input type="password" id="owner-password" placeholder="Masukkan password owner" autocomplete="current-password" required>
                 </div>
                 <p id="owner-login-error" class="form-error hidden" role="alert"></p>
                 <div class="modal-actions">
-                    <button type="button" class="btn btn-ghost" data-close-modal="owner-login-modal">Cancel</button>
-                    <button type="submit" class="btn btn-primary">Unlock Studio</button>
+                    <button type="button" class="btn btn-ghost" data-close-modal="owner-login-modal">Batal</button>
+                    <button type="submit" class="btn btn-primary">Masuk</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- Owner Studio CMS Modal -->
+    <!-- Modal Studio Owner CMS -->
     <div id="owner-studio-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="studio-heading">
         <div class="modal-backdrop" data-close-modal="owner-studio-modal"></div>
         <div class="modal-dialog modal-xl tech-card">
             <div class="modal-header">
                 <div>
-                    <span class="eyebrow mono">OWNER CMS · AMAR</span>
-                    <h3 id="studio-heading">Portfolio &amp; Coursework Studio</h3>
+                    <span class="eyebrow mono">STUDIO OWNER · AMAR</span>
+                    <h3 id="studio-heading">Kelola Portofolio &amp; Tugas</h3>
                 </div>
                 <div class="studio-header-right">
-                    <button type="button" id="btn-owner-logout" class="btn btn-ghost btn-sm">Lock / Log out</button>
-                    <button type="button" class="modal-close" data-close-modal="owner-studio-modal" aria-label="Close">&times;</button>
+                    <button type="button" id="btn-owner-logout" class="btn btn-ghost btn-sm">Kunci / Keluar</button>
+                    <button type="button" class="modal-close" data-close-modal="owner-studio-modal" aria-label="Tutup">&times;</button>
                 </div>
             </div>
 
             <div class="studio-tabs" role="tablist">
-                <button type="button" class="studio-tab active" data-studio-tab="projects" role="tab">Projects</button>
-                <button type="button" class="studio-tab" data-studio-tab="coursework" role="tab">Coursework &amp; Files</button>
-                <button type="button" class="studio-tab" data-studio-tab="profile" role="tab">Profile &amp; Marbook URL</button>
+                <button type="button" class="studio-tab active" data-studio-tab="projects" role="tab">Project</button>
+                <button type="button" class="studio-tab" data-studio-tab="coursework" role="tab">Tugas &amp; File</button>
+                <button type="button" class="studio-tab" data-studio-tab="profile" role="tab">Profil &amp; Marbook</button>
                 <button type="button" class="studio-tab" data-studio-tab="publish" role="tab">Publish &amp; Export</button>
             </div>
 
-            <!-- Tab 1: Projects Manager -->
+            <!-- Tab 1: Kelola Project -->
             <div id="studio-panel-projects" class="studio-panel">
                 <form id="studio-project-form" class="modal-form">
                     <input type="hidden" id="proj-edit-id">
                     <div class="form-grid-2">
                         <div class="field-group">
-                            <label for="proj-title">Project Title</label>
-                            <input type="text" id="proj-title" placeholder="e.g., Smart Course Scheduler" required>
+                            <label for="proj-title">Nama Project</label>
+                            <input type="text" id="proj-title" placeholder="Contoh: Penjadwal Kuliah Pintar" required>
                         </div>
                         <div class="field-group">
-                            <label for="proj-category">Category</label>
-                            <input type="text" id="proj-category" placeholder="e.g., Full-Stack Web" required>
+                            <label for="proj-category">Kategori</label>
+                            <input type="text" id="proj-category" placeholder="Contoh: Full-Stack Web" required>
                         </div>
                         <div class="field-group">
-                            <label for="proj-year">Year</label>
+                            <label for="proj-year">Tahun</label>
                             <input type="text" id="proj-year" value="2026" required>
                         </div>
                         <div class="field-group">
                             <label for="proj-status">Status</label>
                             <select id="proj-status">
-                                <option value="Completed">Completed</option>
-                                <option value="In Progress">In Progress</option>
-                                <option value="Prototype">Prototype</option>
+                                <option value="Selesai">Selesai</option>
+                                <option value="Berjalan">Berjalan</option>
+                                <option value="Prototipe">Prototipe</option>
                             </select>
                         </div>
                         <div class="field-group">
-                            <label for="proj-repo">GitHub Repository URL (optional)</label>
+                            <label for="proj-repo">URL GitHub (opsional)</label>
                             <input type="text" id="proj-repo" placeholder="https://github.com/amar/project">
                         </div>
                         <div class="field-group">
-                            <label for="proj-demo">Live Demo / Link (optional)</label>
-                            <input type="text" id="proj-demo" placeholder="https://... or ../file.html">
+                            <label for="proj-demo">URL Demo / Link (opsional)</label>
+                            <input type="text" id="proj-demo" placeholder="https://... atau ../file.html">
                         </div>
                     </div>
                     <div class="field-group">
-                        <label for="proj-tech">Tech Stack (comma separated)</label>
+                        <label for="proj-tech">Teknologi (pisahkan koma)</label>
                         <input type="text" id="proj-tech" placeholder="HTML5, CSS3, JavaScript, Node.js">
                     </div>
                     <div class="field-group">
-                        <label for="proj-summary">Summary</label>
-                        <textarea id="proj-summary" rows="2" placeholder="Concise overview of what this project does..." required></textarea>
+                        <label for="proj-summary">Ringkasan Singkat</label>
+                        <textarea id="proj-summary" rows="2" placeholder="Jelaskan singkat fungsi utama project..." required></textarea>
                     </div>
                     <div class="field-group">
-                        <label for="proj-highlights">Key Highlights (one per line, optional)</label>
-                        <textarea id="proj-highlights" rows="2" placeholder="Built role-based auth&#10;Stored assets cleanly on Drive D"></textarea>
+                        <label for="proj-highlights">Poin Utama (satu per baris, opsional)</label>
+                        <textarea id="proj-highlights" rows="2" placeholder="Autentikasi role Owner&#10;Penyimpanan lokal Drive D"></textarea>
                     </div>
                     <label class="checkbox-row">
                         <input type="checkbox" id="proj-featured">
-                        <span>Feature this project at the top</span>
+                        <span>Utamakan di urutan teratas</span>
                     </label>
                     <div class="modal-actions">
-                        <button type="button" id="btn-reset-proj-form" class="btn btn-ghost btn-sm">Clear Form</button>
-                        <button type="submit" class="btn btn-primary btn-sm">Save Project</button>
+                        <button type="button" id="btn-reset-proj-form" class="btn btn-ghost btn-sm">Bersihkan</button>
+                        <button type="submit" class="btn btn-primary btn-sm">Simpan Project</button>
                     </div>
                 </form>
                 <div class="studio-list-wrap">
-                    <h4>Saved Projects</h4>
+                    <h4>Daftar Project</h4>
                     <div id="studio-projects-list" class="studio-items-list"></div>
                 </div>
             </div>
 
-            <!-- Tab 2: Coursework & Files Manager -->
+            <!-- Tab 2: Kelola Tugas & File -->
             <div id="studio-panel-coursework" class="studio-panel hidden">
                 <form id="studio-cw-form" class="modal-form">
                     <input type="hidden" id="cw-edit-id">
                     <div class="form-grid-2">
                         <div class="field-group">
-                            <label for="cw-title">Assignment / Material Title</label>
-                            <input type="text" id="cw-title" placeholder="e.g., Database Normalization Report" required>
+                            <label for="cw-title">Judul Tugas / Materi</label>
+                            <input type="text" id="cw-title" placeholder="Contoh: Laporan Normalisasi Basis Data" required>
                         </div>
                         <div class="field-group">
-                            <label for="cw-course">Course Name</label>
-                            <input type="text" id="cw-course" placeholder="e.g., Database Systems" required>
+                            <label for="cw-course">Mata Kuliah</label>
+                            <input type="text" id="cw-course" placeholder="Contoh: Basis Data" required>
                         </div>
                         <div class="field-group">
                             <label for="cw-semester">Semester</label>
-                            <input type="text" id="cw-semester" placeholder="e.g., Semester 3" required>
+                            <input type="text" id="cw-semester" placeholder="Contoh: Semester 3" required>
                         </div>
                         <div class="field-group">
-                            <label for="cw-type">Type</label>
+                            <label for="cw-type">Tipe</label>
                             <select id="cw-type">
-                                <option value="Assignment">Assignment</option>
-                                <option value="Lab Project">Lab Project</option>
-                                <option value="Report">Report</option>
-                                <option value="Study Notes">Study Notes</option>
-                                <option value="Presentation">Presentation</option>
+                                <option value="Tugas">Tugas</option>
+                                <option value="Praktikum">Praktikum</option>
+                                <option value="Laporan">Laporan</option>
+                                <option value="Catatan">Catatan</option>
+                                <option value="Presentasi">Presentasi</option>
                             </select>
                         </div>
                         <div class="field-group">
                             <label for="cw-status">Status</label>
                             <select id="cw-status">
-                                <option value="Completed">Completed</option>
-                                <option value="In Progress">In Progress</option>
-                                <option value="To Do">To Do</option>
+                                <option value="Selesai">Selesai</option>
+                                <option value="Berjalan">Berjalan</option>
+                                <option value="Belum">Belum</option>
                             </select>
                         </div>
                         <div class="field-group">
-                            <label for="cw-date">Date</label>
+                            <label for="cw-date">Tanggal</label>
                             <input type="date" id="cw-date">
                         </div>
                     </div>
                     <div class="form-grid-2">
                         <div class="field-group">
-                            <label for="cw-url">External Link (GitHub / Google Drive, optional)</label>
+                            <label for="cw-url">Tautan Luar (opsional)</label>
                             <input type="text" id="cw-url" placeholder="https://github.com/...">
                         </div>
                         <div class="field-group">
-                            <label for="cw-file-input">Attach File (PDF, ZIP, Code, Image)</label>
+                            <label for="cw-file-input">Lampirkan File (PDF, ZIP, Kode, Gambar)</label>
                             <input type="file" id="cw-file-input">
                         </div>
                     </div>
                     <div class="field-group">
-                        <label for="cw-notes">Notes / Description</label>
-                        <textarea id="cw-notes" rows="2" placeholder="Summary, deliverables, or submission details..."></textarea>
+                        <label for="cw-notes">Catatan Singkat</label>
+                        <textarea id="cw-notes" rows="2" placeholder="Ringkasan atau instruksi tugas..."></textarea>
                     </div>
                     <div class="modal-actions">
-                        <button type="button" id="btn-sync-marbook" class="btn btn-accent btn-sm hidden">Import from Marbook</button>
-                        <button type="button" id="btn-reset-cw-form" class="btn btn-ghost btn-sm">Clear Form</button>
-                        <button type="submit" class="btn btn-primary btn-sm">Save Coursework</button>
+                        <button type="button" id="btn-sync-marbook" class="btn btn-accent btn-sm hidden">Impor dari Marbook</button>
+                        <button type="button" id="btn-reset-cw-form" class="btn btn-ghost btn-sm">Bersihkan</button>
+                        <button type="submit" class="btn btn-primary btn-sm">Simpan Tugas</button>
                     </div>
                 </form>
                 <div class="studio-list-wrap">
-                    <h4>Saved Coursework</h4>
+                    <h4>Daftar Tugas</h4>
                     <div id="studio-cw-list" class="studio-items-list"></div>
                 </div>
             </div>
 
-            <!-- Tab 3: Profile & Marbook URL -->
+            <!-- Tab 3: Profil & URL Marbook -->
             <div id="studio-panel-profile" class="studio-panel hidden">
                 <form id="studio-profile-form" class="modal-form">
                     <div class="form-grid-2">
                         <div class="field-group">
-                            <label for="prof-name">Display Name</label>
+                            <label for="prof-name">Nama Tampilan</label>
                             <input type="text" id="prof-name" required>
                         </div>
                         <div class="field-group">
-                            <label for="prof-brand">Navbar Brand</label>
+                            <label for="prof-brand">Nama Brand</label>
                             <input type="text" id="prof-brand" required>
                         </div>
                         <div class="field-group">
-                            <label for="prof-role">Role / Title</label>
+                            <label for="prof-role">Peran / Profesi</label>
                             <input type="text" id="prof-role" required>
                         </div>
                         <div class="field-group">
-                            <label for="prof-availability">Availability Badge</label>
+                            <label for="prof-availability">Status Ketersediaan</label>
                             <input type="text" id="prof-availability">
                         </div>
                         <div class="field-group">
-                            <label for="prof-university">University</label>
+                            <label for="prof-university">Universitas</label>
                             <input type="text" id="prof-university">
                         </div>
                         <div class="field-group">
-                            <label for="prof-location">Location</label>
+                            <label for="prof-location">Lokasi</label>
                             <input type="text" id="prof-location">
                         </div>
                         <div class="field-group">
-                            <label for="prof-email">Contact Email</label>
+                            <label for="prof-email">Email Kontak</label>
                             <input type="email" id="prof-email">
                         </div>
                         <div class="field-group">
-                            <label for="prof-github">GitHub Profile URL</label>
+                            <label for="prof-github">URL GitHub</label>
                             <input type="text" id="prof-github">
                         </div>
                         <div class="field-group">
-                            <label for="prof-linkedin">LinkedIn URL (optional)</label>
+                            <label for="prof-linkedin">URL LinkedIn (opsional)</label>
                             <input type="text" id="prof-linkedin">
                         </div>
                         <div class="field-group">
-                            <label for="prof-marbook-url">Published Marbook URL (optional)</label>
-                            <input type="text" id="prof-marbook-url" placeholder="https://marbook.yourdomain.com (leave empty for local auto-detect)">
+                            <label for="prof-marbook-url">URL Marbook Publik (opsional)</label>
+                            <input type="text" id="prof-marbook-url" placeholder="Kosongkan untuk deteksi otomatis">
                         </div>
                     </div>
                     <div class="field-group">
-                        <label for="prof-headline">Hero Headline</label>
+                        <label for="prof-headline">Tagline Hero</label>
                         <input type="text" id="prof-headline">
                     </div>
                     <div class="field-group">
-                        <label for="prof-about">About Bio</label>
-                        <textarea id="prof-about" rows="3"></textarea>
+                        <label for="prof-about">Bio Singkat</label>
+                        <textarea id="prof-about" rows="2"></textarea>
                     </div>
                     <div class="field-group">
-                        <label for="prof-skills">Skills (comma separated)</label>
+                        <label for="prof-skills">Keahlian (pisahkan koma)</label>
                         <input type="text" id="prof-skills">
                     </div>
                     <div class="modal-actions">
-                        <button type="submit" class="btn btn-primary btn-sm">Save Profile</button>
+                        <button type="submit" class="btn btn-primary btn-sm">Simpan Profil</button>
                     </div>
                 </form>
             </div>
@@ -612,31 +614,21 @@
             <div id="studio-panel-publish" class="studio-panel hidden">
                 <div class="publish-grid">
                     <div class="publish-box">
-                        <h4>1. Export Data for Static Publish (GitHub Pages / Vercel / Netlify)</h4>
+                        <h4>1. Export Data untuk Publish</h4>
                         <p class="muted-text">
-                            Downloads an updated <code>portfolio.json</code> snapshot containing your profile, projects, coursework, and attached files.
-                            Replace <code>data/portfolio.json</code> inside <code>portofolio and project/</code> before pushing to GitHub.
+                            Unduh <code>portfolio.json</code> lalu timpa file di <code>data/portfolio.json</code> sebelum <code>git push</code> ke GitHub/Vercel.
                         </p>
                         <div class="publish-actions">
-                            <button type="button" id="btn-export-portfolio-json" class="btn btn-primary btn-sm">Download portfolio.json</button>
-                            <label class="btn btn-ghost btn-sm file-btn" for="import-portfolio-json">Import portfolio.json</label>
+                            <button type="button" id="btn-export-portfolio-json" class="btn btn-primary btn-sm">Unduh portfolio.json</button>
+                            <label class="btn btn-ghost btn-sm file-btn" for="import-portfolio-json">Impor portfolio.json</label>
                             <input type="file" id="import-portfolio-json" accept=".json,application/json" class="sr-only">
                         </div>
                     </div>
 
-                    <div class="publish-box">
-                        <h4>2. Publish Checklist</h4>
-                        <ol class="publish-steps muted-text">
-                            <li>Keep all files inside <code>portofolio and project/</code> together when creating your GitHub repository.</li>
-                            <li>Push to GitHub and enable <strong>GitHub Pages</strong> (Branch: <code>main</code>, Folder: <code>/ (root)</code>) or deploy via <strong>Vercel / Netlify</strong>.</li>
-                            <li>To keep Drive-D uploads working online for Marbook, expose <code>server.js</code> via Cloudflare Tunnel or a Node host and paste that URL into <strong>Profile &rarr; Published Marbook URL</strong>.</li>
-                        </ol>
-                    </div>
-
                     <div class="publish-box danger-box">
-                        <h4>3. Reset Local Browser Overrides</h4>
-                        <p class="muted-text">Clears local browser edits and reloads straight from <code>./data/portfolio.json</code> (or Drive-D server).</p>
-                        <button type="button" id="btn-reset-local-portfolio" class="btn btn-danger btn-sm">Reset Local Cache</button>
+                        <h4>2. Reset Cache Browser</h4>
+                        <p class="muted-text">Hapus perubahan lokal browser dan muat ulang dari <code>data/portfolio.json</code>.</p>
+                        <button type="button" id="btn-reset-local-portfolio" class="btn btn-danger btn-sm">Reset Cache Lokal</button>
                     </div>
                 </div>
             </div>

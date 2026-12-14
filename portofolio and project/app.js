@@ -6,104 +6,104 @@
 
     const TOKEN_KEY = 'marbook_token';
     const SESSION_KEY = 'marbook_session';
-    const LOCAL_PORTFOLIO_KEY = 'amar_portfolio_local_v1';
+    const LOCAL_PORTFOLIO_KEY = 'amar_portfolio_local_v2';
     const LOCAL_FILES_DB = 'amar_portfolio_files_db';
 
     const DEFAULT_PORTFOLIO = {
         version: 1,
-        updatedAt: '2026-12-14T10:20:00.000Z',
+        updatedAt: '2026-12-14T12:58:00.000Z',
         profile: {
             name: 'Amar',
             brand: 'Amar.dev',
-            role: 'Informatics Student & Web Developer',
+            role: 'Mahasiswa Informatika & Web Developer',
             university: 'Universitas Diponegoro (UNDIP)',
             location: 'Semarang, Indonesia',
-            headline: 'Building clean web applications, organizing coursework, and shipping practical software projects.',
-            about: 'I am an Informatics undergraduate focused on web engineering, algorithms, and database systems. This space serves as my public portfolio, university coursework archive, and gateway to Marbook — my personal course database.',
+            headline: 'Membangun web modern, mengarsipkan tugas kuliah, dan terhubung ke Marbook.',
+            about: 'Mahasiswa Informatika UNDIP yang fokus pada pengembangan web, basis data, dan struktur data. Halaman ini menjadi etalase project, arsip tugas kuliah, sekaligus pintu masuk ke Marbook.',
             email: 'amar@example.com',
-            githubUrl: 'https://github.com/',
+            githubUrl: 'https://github.com/amarsgroup-p',
             linkedinUrl: '',
             marbookUrl: '',
-            availability: 'Open to Collaboration & Projects',
+            availability: 'Terbuka untuk Project & Kolaborasi',
             skills: [
                 'HTML5 & CSS3',
-                'JavaScript (ES6+)',
+                'JavaScript',
                 'Node.js',
-                'Responsive Design',
-                'SQL & Databases',
-                'Algorithms & Data Structures',
+                'Responsive UI',
+                'SQL & Database',
+                'Algoritma',
                 'Git & GitHub'
             ]
         },
         projects: [
             {
                 id: 'proj-marbook',
-                title: 'Marbook — Course Database & Exercises',
+                title: 'Marbook — Database Kuliah & Tugas',
                 category: 'Full-Stack Web',
                 year: '2026',
-                status: 'Completed',
+                status: 'Selesai',
                 featured: true,
-                summary: 'A Facebook-inspired personal course database and assignment manager featuring role-based access (Owner vs Read-Only Viewer), Drive-D local file storage via Node.js, preview/download support, and private visitor activity logs.',
-                tech: ['HTML5', 'CSS3', 'Vanilla JS', 'Node.js', 'IndexedDB'],
-                repoUrl: '',
+                summary: 'Aplikasi penyimpanan file kuliah dan tugas dengan akses Owner vs Viewer, preview file, dan penyimpanan Drive D.',
+                tech: ['HTML5', 'CSS3', 'JavaScript', 'Node.js', 'IndexedDB'],
+                repoUrl: 'https://github.com/amarsgroup-p/portofolio-and-project',
                 demoUrl: '../facebook_latihan.html',
                 highlights: [
-                    'Role-based access control separating Owner full CRUD from Read-Only Viewer downloads.',
-                    'Dual-mode storage: physical Drive-D storage via Node.js server and browser IndexedDB fallback.',
-                    'In-app preview modal for PDFs, images, and source code plus JSON backup/restore.'
+                    'Kontrol akses Owner (amar) vs Viewer read-only.',
+                    'Penyimpanan Drive D via server Node.js dan fallback IndexedDB.',
+                    'Preview PDF, gambar, dan kode langsung di browser.'
                 ]
             },
             {
                 id: 'proj-amarweb',
-                title: 'AmarWeb — Responsive Layout System',
+                title: 'AmarWeb — Layout Responsif',
                 category: 'Frontend UI',
                 year: '2026',
-                status: 'Completed',
+                status: 'Selesai',
                 featured: false,
-                summary: 'Multi-breakpoint responsive web layout built with Flexbox and CSS media queries, adapting seamlessly across desktop, tablet (<=1024px), and smartphone (<=768px) viewports.',
-                tech: ['HTML5', 'CSS3', 'Flexbox', 'Responsive Design'],
+                summary: 'Desain web responsif menggunakan Flexbox dan media query untuk tampilan desktop, tablet, dan smartphone.',
+                tech: ['HTML5', 'CSS3', 'Flexbox', 'Responsive'],
                 repoUrl: '',
                 demoUrl: '../skodev.html',
                 highlights: [
-                    'Adaptive 6-column to 3-column to 1-column card grid.',
-                    'Accessible header navigation that collapses cleanly on mobile screens.'
+                    'Grid kartu adaptif 6 kolom -> 3 kolom -> 1 kolom.',
+                    'Navigasi otomatis rapi di layar mobile.'
                 ]
             }
         ],
         coursework: [
             {
                 id: 'cw-web-layout',
-                title: 'Responsive Portfolio & Course Hub',
-                course: 'Web Programming',
+                title: 'Web Portofolio & Portal Marbook',
+                course: 'Pemrograman Web',
                 semester: 'Semester 3',
-                type: 'Lab Project',
-                status: 'Completed',
+                type: 'Praktikum',
+                status: 'Selesai',
                 date: '2026-12-14',
-                notes: 'Designed and built a dark-tech personal portfolio integrated with coursework archiving and Marbook portal routing.',
+                notes: 'Portofolio dark-tech responsif dengan arsip tugas dan portal akses Marbook.',
                 externalUrl: '',
                 attachmentId: ''
             },
             {
                 id: 'cw-fb-login',
-                title: 'Facebook-Inspired Auth Layout & Storage Vault',
-                course: 'Web Programming',
+                title: 'Halaman Login Marbook & Vault File',
+                course: 'Pemrograman Web',
                 semester: 'Semester 3',
-                type: 'Assignment',
-                status: 'Completed',
+                type: 'Tugas',
+                status: 'Selesai',
                 date: '2026-11-27',
-                notes: 'Implemented the Marbook login landing page, responsive card layout, and persistent task/file storage.',
+                notes: 'Implementasi UI terinspirasi Facebook dengan manajemen tugas dan file.',
                 externalUrl: '../facebook_latihan.html',
                 attachmentId: ''
             },
             {
                 id: 'cw-algo-sort',
-                title: 'Algorithm Complexity Notes (Quick Sort & Trees)',
-                course: 'Algorithms & Data Structures',
+                title: 'Ringkasan Kompleksitas Quick Sort',
+                course: 'Algoritma & Struktur Data',
                 semester: 'Semester 3',
-                type: 'Study Notes',
-                status: 'In Progress',
+                type: 'Catatan',
+                status: 'Berjalan',
                 date: '2026-11-25',
-                notes: 'Summary notes covering average/worst-case time complexity and auxiliary space trade-offs.',
+                notes: 'Catatan kompleksitas waktu rata-rata, terburuk, dan ruang memori.',
                 externalUrl: '',
                 attachmentId: ''
             }
@@ -118,7 +118,7 @@
         token: null,
         ownerSession: null,
         data: cloneData(DEFAULT_PORTFOLIO),
-        projectCategory: 'All',
+        projectCategory: 'Semua',
         projectSearch: '',
         cwSearch: '',
         cwCourse: 'all',
@@ -131,6 +131,7 @@
 
     let filesDbInstance = null;
     let backendDetectPromise = null;
+    let revealObserver = null;
 
     function cloneData(obj) {
         return JSON.parse(JSON.stringify(obj));
@@ -145,7 +146,7 @@
     }
 
     // =====================================================
-    // Security & Utility Helpers
+    // Keamanan & Utilitas
     // =====================================================
 
     function escapeHtml(value) {
@@ -332,7 +333,104 @@
     }
 
     // =====================================================
-    // Backend Detection & Storage (Server Drive D vs Static/Local)
+    // Animasi Scroll, Progress Bar & Smooth Navigation
+    // =====================================================
+
+    function setupMotionAndScroll() {
+        const progressEl = document.getElementById('scroll-progress');
+        const backTopBtn = document.getElementById('btn-back-to-top');
+        const navLinks = Array.from(document.querySelectorAll('.nav-link[data-section]'));
+        const sections = navLinks
+            .map((link) => document.getElementById(link.dataset.section))
+            .filter(Boolean);
+
+        let ticking = false;
+        const onScroll = () => {
+            if (ticking) return;
+            ticking = true;
+            window.requestAnimationFrame(() => {
+                const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const progress = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
+                if (progressEl) {
+                    progressEl.style.transform = `scaleX(${progress.toFixed(4)})`;
+                }
+                if (backTopBtn) {
+                    backTopBtn.classList.toggle('hidden', scrollTop < 320);
+                }
+
+                // Sorot menu navigasi sesuai posisi scroll
+                const triggerY = scrollTop + 140;
+                let activeId = sections[0] ? sections[0].id : 'overview';
+                for (const sec of sections) {
+                    if (sec.offsetTop <= triggerY) {
+                        activeId = sec.id;
+                    }
+                }
+                navLinks.forEach((link) => {
+                    link.classList.toggle('active', link.dataset.section === activeId);
+                });
+
+                ticking = false;
+            });
+        };
+
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+
+        if (backTopBtn) {
+            backTopBtn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        }
+
+        // Smooth scroll untuk semua link #section
+        document.addEventListener('click', (e) => {
+            const anchor = e.target.closest('a[href^="#"]');
+            if (!anchor) return;
+            const targetId = anchor.getAttribute('href').slice(1);
+            if (!targetId) return;
+            const targetEl = document.getElementById(targetId);
+            if (!targetEl) return;
+            e.preventDefault();
+            targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+
+        // IntersectionObserver untuk animasi muncul saat di-scroll
+        if ('IntersectionObserver' in window) {
+            revealObserver = new IntersectionObserver(
+                (entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            revealObserver.unobserve(entry.target);
+                        }
+                    });
+                },
+                { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+            );
+        }
+        observeReveals();
+    }
+
+    function observeReveals() {
+        const nodes = document.querySelectorAll('.reveal:not(.is-visible)');
+        if (!revealObserver) {
+            nodes.forEach((el) => el.classList.add('is-visible'));
+            return;
+        }
+        nodes.forEach((el) => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight * 0.95) {
+                el.classList.add('is-visible');
+            } else {
+                revealObserver.observe(el);
+            }
+        });
+    }
+
+    // =====================================================
+    // Deteksi Backend & Penyimpanan
     // =====================================================
 
     async function ensureBackendDetected() {
@@ -358,7 +456,7 @@
                     return true;
                 }
             } catch (err) {
-                // Static publish / Live Server
+                // Mode statis / Live Server
             } finally {
                 if (timer) window.clearTimeout(timer);
             }
@@ -379,7 +477,7 @@
         });
         const ct = res.headers.get('content-type') || '';
         const data = ct.includes('application/json') ? await res.json() : null;
-        if (!res.ok) throw new Error((data && data.error) || `Request failed (${res.status})`);
+        if (!res.ok) throw new Error((data && data.error) || `Permintaan gagal (${res.status})`);
         return data;
     }
 
@@ -395,7 +493,7 @@
             body: browserFile
         });
         const data = await res.json();
-        if (!res.ok) throw new Error((data && data.error) || `File upload failed (${res.status})`);
+        if (!res.ok) throw new Error((data && data.error) || `Upload gagal (${res.status})`);
         return data.file;
     }
 
@@ -403,7 +501,7 @@
         if (filesDbInstance) return Promise.resolve(filesDbInstance);
         return new Promise((resolve, reject) => {
             if (!window.indexedDB) {
-                reject(new Error('IndexedDB unavailable'));
+                reject(new Error('IndexedDB tidak didukung browser ini'));
                 return;
             }
             const req = window.indexedDB.open(LOCAL_FILES_DB, 1);
@@ -476,11 +574,10 @@
                     return;
                 }
             } catch (err) {
-                console.error('Failed to load server portfolio:', err);
+                console.error('Gagal memuat data server:', err);
             }
         }
 
-        // Static publish or local override
         let baseData = cloneData(DEFAULT_PORTFOLIO);
         if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
             try {
@@ -492,7 +589,7 @@
                     }
                 }
             } catch (err) {
-                // fallback to embedded DEFAULT_PORTFOLIO
+                // fallback ke DEFAULT_PORTFOLIO
             }
         }
 
@@ -505,7 +602,7 @@
                 }
             }
         } catch (err) {
-            // ignore corrupted localStorage
+            // abaikan
         }
 
         if (!Array.isArray(baseData.projects)) baseData.projects = [];
@@ -516,19 +613,19 @@
 
     async function getPortfolioFileBlob(fileId) {
         const fileRec = (state.data.files || []).find((f) => f.id === fileId);
-        if (!fileRec) throw new Error('File not found.');
+        if (!fileRec) throw new Error('File tidak ditemukan.');
 
         if (state.isServerMode) {
             const res = await fetch(`/api/portfolio/files/${encodeURIComponent(fileId)}/content`, { cache: 'no-store' });
-            if (!res.ok) throw new Error(`Failed to fetch file (${res.status})`);
+            if (!res.ok) throw new Error(`Gagal membuka file (${res.status})`);
             return { fileRec, blob: await res.blob() };
         }
 
         if (fileRec.staticPath) {
             const href = safeHref(fileRec.staticPath);
-            if (!href) throw new Error('Invalid static file path.');
+            if (!href) throw new Error('Path file tidak valid.');
             const res = await fetch(href);
-            if (!res.ok) throw new Error(`Failed to load ${href}`);
+            if (!res.ok) throw new Error(`Gagal memuat ${href}`);
             return { fileRec, blob: await res.blob() };
         }
 
@@ -548,11 +645,11 @@
             };
         }
 
-        throw new Error('Attached file binary is not stored in this static build.');
+        throw new Error('Isi file belum tersedia di versi statis ini.');
     }
 
     // =====================================================
-    // Marbook URL Resolution
+    // Akses Portal Marbook
     // =====================================================
 
     async function launchMarbook() {
@@ -572,7 +669,6 @@
             return;
         }
 
-        // Static HTTP host: test if ../facebook_latihan.html exists alongside (e.g. Live Server from Course/)
         try {
             const probe = await fetch('../facebook_latihan.html', { method: 'HEAD', cache: 'no-store' });
             if (probe.ok) {
@@ -580,7 +676,7 @@
                 return;
             }
         } catch (err) {
-            // Standalone published site without parent Course folder
+            // tidak tersedia di path parent
         }
 
         document.getElementById('quick-marbook-url').value = configured || '';
@@ -588,7 +684,7 @@
     }
 
     // =====================================================
-    // Rendering
+    // Render Halaman
     // =====================================================
 
     function renderAll() {
@@ -601,11 +697,12 @@
         renderMarbookPortalCard();
         renderContactLinks();
         if (isOwner()) renderStudioLists();
+        observeReveals();
     }
 
     function renderOwnerUi() {
         const owner = isOwner();
-        document.getElementById('owner-btn-label').textContent = owner ? 'Owner: Amar' : 'Owner Studio';
+        document.getElementById('owner-btn-label').textContent = owner ? 'Owner: Amar' : 'Mode Owner';
         document.getElementById('btn-add-project-inline').classList.toggle('hidden', !owner);
         document.getElementById('btn-add-cw-inline').classList.toggle('hidden', !owner);
         document.getElementById('btn-config-marbook-url').classList.toggle('hidden', !owner);
@@ -616,12 +713,12 @@
     function renderProfileSection() {
         const p = state.data.profile || DEFAULT_PORTFOLIO.profile;
         const brand = p.brand || 'Amar.dev';
-        document.title = `${brand} — Portfolio, Coursework & Marbook Portal`;
+        document.title = `${brand} — Portofolio, Tugas Kuliah & Portal Marbook`;
         document.getElementById('nav-brand-text').textContent = brand;
         document.getElementById('footer-brand').textContent = brand;
-        document.getElementById('hero-availability').textContent = p.availability || 'Open to Collaboration';
+        document.getElementById('hero-availability').textContent = p.availability || 'Terbuka untuk Project';
         document.getElementById('hero-name').textContent = p.name || 'Amar';
-        document.getElementById('hero-role').textContent = p.role || 'Informatics Student & Web Developer';
+        document.getElementById('hero-role').textContent = p.role || 'Mahasiswa Informatika & Web Developer';
         document.getElementById('hero-headline').textContent = p.headline || '';
         document.getElementById('about-bio').textContent = p.about || '';
         document.getElementById('about-university').textContent = p.university || '-';
@@ -638,8 +735,8 @@
         const modeLabel = state.isServerMode
             ? `Drive ${(state.diskInfo && state.diskInfo.drive) || 'D:'}`
             : window.location.protocol === 'file:'
-                ? 'Local'
-                : 'Static';
+                ? 'Lokal'
+                : 'Statis';
         document.getElementById('stat-mode-label').textContent = modeLabel;
 
         const skills = Array.isArray(p.skills) ? p.skills : [];
@@ -652,24 +749,24 @@
             .join('');
 
         const terminalJson = {
-            name: p.name || 'Amar',
-            university: p.university || 'UNDIP',
-            projects: projectsCount,
-            coursework: cwCount,
-            marbook_portal: state.isServerMode ? 'drive-d-server' : (p.marbookUrl ? 'linked' : 'ready')
+            nama: p.name || 'Amar',
+            kampus: p.university || 'UNDIP',
+            project: projectsCount,
+            tugas: cwCount,
+            marbook: state.isServerMode ? 'server-drive-d' : (p.marbookUrl ? 'terhubung' : 'siap')
         };
         document.getElementById('terminal-profile-json').textContent = JSON.stringify(terminalJson, null, 2);
     }
 
     function renderProjectFilters() {
-        const categories = ['All'];
+        const categories = ['Semua'];
         (state.data.projects || []).forEach((p) => {
             if (p.category && !categories.includes(p.category)) {
                 categories.push(p.category);
             }
         });
         if (!categories.includes(state.projectCategory)) {
-            state.projectCategory = 'All';
+            state.projectCategory = 'Semua';
         }
         document.getElementById('project-filters').innerHTML = categories
             .map(
@@ -686,7 +783,7 @@
         const q = state.projectSearch.toLowerCase();
         const items = (state.data.projects || [])
             .filter((p) => {
-                if (state.projectCategory !== 'All' && p.category !== state.projectCategory) return false;
+                if (state.projectCategory !== 'Semua' && p.category !== state.projectCategory) return false;
                 if (!q) return true;
                 const haystack = [p.title, p.category, p.summary, (p.tech || []).join(' ')].join(' ').toLowerCase();
                 return haystack.includes(q);
@@ -695,32 +792,34 @@
 
         const grid = document.getElementById('projects-grid');
         if (!items.length) {
-            grid.innerHTML = '<div class="tech-card empty-box"><h3>No matching projects</h3><p class="muted-text">Try clearing the filter or add a new project from Owner Studio.</p></div>';
+            grid.innerHTML = '<div class="tech-card empty-box"><h3>Belum ada project yang cocok</h3><p class="muted-text">Ubah filter atau tambah lewat Mode Owner.</p></div>';
             return;
         }
 
         grid.innerHTML = items
-            .map((p) => {
-                const statusCls = p.status === 'Completed' ? 'badge-done' : p.status === 'In Progress' ? 'badge-progress' : 'badge-neutral';
+            .map((p, idx) => {
+                const isDone = p.status === 'Selesai' || p.status === 'Completed';
+                const isProgress = p.status === 'Berjalan' || p.status === 'In Progress';
+                const statusCls = isDone ? 'badge-done' : isProgress ? 'badge-progress' : 'badge-neutral';
                 const repoHref = safeHref(p.repoUrl);
                 const demoHref = safeHref(p.demoUrl);
-                const techHtml = (p.tech || []).slice(0, 5).map((t) => `<span class="tech-tag mono">${escapeHtml(t)}</span>`).join('');
+                const techHtml = (p.tech || []).slice(0, 4).map((t) => `<span class="tech-tag mono">${escapeHtml(t)}</span>`).join('');
                 return `
-                    <article class="tech-card project-card">
+                    <article class="tech-card project-card reveal" style="--stagger: ${Math.min(idx * 65, 260)}ms">
                         <div>
                             <div class="project-top">
                                 <span class="project-cat mono">${escapeHtml(p.category || 'Project')} · ${escapeHtml(p.year || '2026')}</span>
-                                <span class="badge ${statusCls}">${escapeHtml(p.status || 'Completed')}</span>
+                                <span class="badge ${statusCls}">${escapeHtml(p.status || 'Selesai')}</span>
                             </div>
                             <h3 class="project-title">${escapeHtml(p.title)}</h3>
                             <p class="project-summary">${escapeHtml(p.summary)}</p>
                             <div class="tech-tags">${techHtml}</div>
                         </div>
                         <div class="project-footer">
-                            <button type="button" class="btn btn-ghost btn-sm" data-view-project="${escapeHtml(p.id)}">Details</button>
+                            <button type="button" class="btn btn-ghost btn-sm" data-view-project="${escapeHtml(p.id)}">Detail</button>
                             <div class="project-links">
                                 ${repoHref ? `<a href="${escapeHtml(repoHref)}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">GitHub</a>` : ''}
-                                ${demoHref ? `<a href="${escapeHtml(demoHref)}" class="btn btn-accent btn-sm">Open</a>` : ''}
+                                ${demoHref ? `<a href="${escapeHtml(demoHref)}" class="btn btn-accent btn-sm">Buka</a>` : ''}
                             </div>
                         </div>
                     </article>
@@ -744,9 +843,9 @@
             return el.value;
         };
 
-        state.cwCourse = fillSelect('cw-course-filter', 'All Courses', courses, state.cwCourse);
-        state.cwSemester = fillSelect('cw-semester-filter', 'All Semesters', semesters, state.cwSemester);
-        state.cwType = fillSelect('cw-type-filter', 'All Types', types, state.cwType);
+        state.cwCourse = fillSelect('cw-course-filter', 'Semua Matkul', courses, state.cwCourse);
+        state.cwSemester = fillSelect('cw-semester-filter', 'Semua Semester', semesters, state.cwSemester);
+        state.cwType = fillSelect('cw-type-filter', 'Semua Tipe', types, state.cwType);
     }
 
     function renderCourseworkList() {
@@ -761,13 +860,15 @@
 
         const container = document.getElementById('coursework-list');
         if (!items.length) {
-            container.innerHTML = '<div class="tech-card empty-box"><h3>No coursework found</h3><p class="muted-text">Adjust filters or add assignments in Owner Studio.</p></div>';
+            container.innerHTML = '<div class="tech-card empty-box"><h3>Belum ada tugas yang cocok</h3><p class="muted-text">Ubah filter atau tambah tugas lewat Mode Owner.</p></div>';
             return;
         }
 
         container.innerHTML = items
-            .map((item) => {
-                const statusCls = item.status === 'Completed' ? 'badge-done' : item.status === 'In Progress' ? 'badge-progress' : 'badge-neutral';
+            .map((item, idx) => {
+                const isDone = item.status === 'Selesai' || item.status === 'Completed';
+                const isProgress = item.status === 'Berjalan' || item.status === 'In Progress';
+                const statusCls = isDone ? 'badge-done' : isProgress ? 'badge-progress' : 'badge-neutral';
                 const fileRec = item.attachmentId ? (state.data.files || []).find((f) => f.id === item.attachmentId) : null;
                 const extHref = safeHref(item.externalUrl);
 
@@ -776,21 +877,21 @@
                         <div class="cw-attachment">
                             <span class="cw-att-name" title="${escapeHtml(fileRec.name)}">${escapeHtml(fileRec.name)} (${formatBytes(fileRec.size)})</span>
                             <div class="cw-actions">
-                                <button type="button" class="btn btn-ghost btn-sm" data-preview-cw-file="${escapeHtml(fileRec.id)}">Preview</button>
-                                <button type="button" class="btn btn-accent btn-sm" data-download-cw-file="${escapeHtml(fileRec.id)}">Download</button>
+                                <button type="button" class="btn btn-ghost btn-sm" data-preview-cw-file="${escapeHtml(fileRec.id)}">Lihat</button>
+                                <button type="button" class="btn btn-accent btn-sm" data-download-cw-file="${escapeHtml(fileRec.id)}">Unduh</button>
                             </div>
                         </div>
                     `
                     : '';
 
                 return `
-                    <article class="tech-card cw-card">
+                    <article class="tech-card cw-card reveal" style="--stagger: ${Math.min(idx * 65, 260)}ms">
                         <div>
                             <div class="cw-meta-row">
-                                <span class="badge badge-neutral">${escapeHtml(item.course || 'Course')}</span>
+                                <span class="badge badge-neutral">${escapeHtml(item.course || 'Matkul')}</span>
                                 ${item.semester ? `<span class="badge badge-neutral">${escapeHtml(item.semester)}</span>` : ''}
                                 ${item.type ? `<span class="badge badge-neutral">${escapeHtml(item.type)}</span>` : ''}
-                                <span class="badge ${statusCls}">${escapeHtml(item.status || 'Completed')}</span>
+                                <span class="badge ${statusCls}">${escapeHtml(item.status || 'Selesai')}</span>
                             </div>
                             <h3 class="cw-title">${escapeHtml(item.title)}</h3>
                             ${item.notes ? `<p class="cw-notes">${escapeHtml(item.notes)}</p>` : ''}
@@ -799,7 +900,7 @@
                         <div class="cw-footer">
                             <span class="muted-xs mono">${escapeHtml(item.date || '')}</span>
                             <div class="cw-actions">
-                                ${extHref ? `<a href="${escapeHtml(extHref)}" class="btn btn-ghost btn-sm" target="_blank" rel="noopener">Open Link</a>` : ''}
+                                ${extHref ? `<a href="${escapeHtml(extHref)}" class="btn btn-ghost btn-sm" target="_blank" rel="noopener">Buka Link</a>` : ''}
                             </div>
                         </div>
                     </article>
@@ -812,13 +913,13 @@
         const statusEl = document.getElementById('marbook-portal-status');
         const configured = safeHref(state.data.profile && state.data.profile.marbookUrl);
         if (state.isServerMode && state.marbookStats) {
-            statusEl.textContent = `Drive D Server Online · ${state.marbookStats.courses} Courses · ${state.marbookStats.assignments} Assignments · ${state.marbookStats.files} Files`;
+            statusEl.textContent = `Server Drive D Aktif · ${state.marbookStats.courses} Matkul · ${state.marbookStats.assignments} Tugas · ${state.marbookStats.files} File`;
         } else if (configured) {
-            statusEl.textContent = `Linked Marbook URL: ${configured}`;
+            statusEl.textContent = `Terhubung ke: ${configured}`;
         } else if (window.location.protocol === 'file:') {
-            statusEl.textContent = 'Local Workspace Mode · Opens ../facebook_latihan.html';
+            statusEl.textContent = 'Mode Lokal · Mengarah ke ../facebook_latihan.html';
         } else {
-            statusEl.textContent = 'Static Host Mode · Set a live Marbook URL in Owner Studio or run server.js locally';
+            statusEl.textContent = 'Siap diakses langsung dari portofolio';
         }
     }
 
@@ -826,7 +927,7 @@
         const p = state.data.profile || {};
         const links = [];
         if (p.email) {
-            links.push(`<a href="mailto:${escapeHtml(p.email)}" class="btn btn-primary btn-sm">Email: ${escapeHtml(p.email)}</a>`);
+            links.push(`<a href="mailto:${escapeHtml(p.email)}" class="btn btn-primary btn-sm">Email</a>`);
         }
         const gh = safeHref(p.githubUrl);
         if (gh) {
@@ -843,11 +944,11 @@
         const proj = (state.data.projects || []).find((p) => p.id === projectId);
         if (!proj) return;
 
-        document.getElementById('detail-modal-category').textContent = `${proj.category || 'Project'} · ${proj.year || '2026'} · ${proj.status || 'Completed'}`;
+        document.getElementById('detail-modal-category').textContent = `${proj.category || 'Project'} · ${proj.year || '2026'} · ${proj.status || 'Selesai'}`;
         document.getElementById('detail-modal-title').textContent = proj.title;
 
         const highlights = Array.isArray(proj.highlights) && proj.highlights.length
-            ? `<div><h4 style="margin-bottom:8px;">Key Highlights</h4><ul class="highlights-list">${proj.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join('')}</ul></div>`
+            ? `<div><h4 style="margin-bottom:8px;">Poin Utama</h4><ul class="highlights-list">${proj.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join('')}</ul></div>`
             : '';
 
         const techHtml = (proj.tech || []).length
@@ -863,9 +964,9 @@
         const repoHref = safeHref(proj.repoUrl);
         const demoHref = safeHref(proj.demoUrl);
         document.getElementById('detail-modal-actions').innerHTML = `
-            <button type="button" class="btn btn-ghost btn-sm" data-close-modal="project-detail-modal">Close</button>
-            ${repoHref ? `<a href="${escapeHtml(repoHref)}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">GitHub Repo</a>` : ''}
-            ${demoHref ? `<a href="${escapeHtml(demoHref)}" class="btn btn-primary btn-sm">Open Project</a>` : ''}
+            <button type="button" class="btn btn-ghost btn-sm" data-close-modal="project-detail-modal">Tutup</button>
+            ${repoHref ? `<a href="${escapeHtml(repoHref)}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">GitHub</a>` : ''}
+            ${demoHref ? `<a href="${escapeHtml(demoHref)}" class="btn btn-primary btn-sm">Buka Project</a>` : ''}
         `;
         openModal('project-detail-modal');
     }
@@ -878,13 +979,13 @@
         state.activePreviewFileId = fileId;
 
         const previewBody = document.getElementById('preview-body');
-        previewBody.innerHTML = '<p class="muted-text">Loading preview...</p>';
+        previewBody.innerHTML = '<p class="muted-text">Memuat pratinjau...</p>';
         openModal('preview-modal');
 
         try {
             const { fileRec, blob } = await getPortfolioFileBlob(fileId);
             document.getElementById('preview-modal-title').textContent = fileRec.name;
-            document.getElementById('preview-modal-meta').textContent = `${formatBytes(fileRec.size)} · ${fileRec.type || 'Unknown type'}`;
+            document.getElementById('preview-modal-meta').textContent = `${formatBytes(fileRec.size)} · ${fileRec.type || 'Format tidak dikenal'}`;
             previewBody.innerHTML = '';
 
             const cat = getFileCategory(fileRec);
@@ -909,7 +1010,7 @@
                 pre.textContent = text.slice(0, 250000);
                 previewBody.appendChild(pre);
             } else {
-                previewBody.innerHTML = `<div class="preview-fallback"><p><strong>${escapeHtml(fileRec.name)}</strong></p><p class="muted-text">Preview unavailable for this format. Click Download File below.</p></div>`;
+                previewBody.innerHTML = `<div class="preview-fallback"><p><strong>${escapeHtml(fileRec.name)}</strong></p><p class="muted-text">Pratinjau tidak tersedia untuk format ini. Klik Unduh File.</p></div>`;
             }
         } catch (err) {
             previewBody.innerHTML = `<div class="preview-fallback"><p class="muted-text">${escapeHtml(err.message)}</p></div>`;
@@ -922,7 +1023,7 @@
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = fileRec.name || 'coursework-file';
+            a.download = fileRec.name || 'file-tugas';
             document.body.appendChild(a);
             a.click();
             a.remove();
@@ -933,7 +1034,7 @@
     }
 
     // =====================================================
-    // Owner Studio CMS
+    // Studio Owner CMS
     // =====================================================
 
     function openOwnerStudio(tabName) {
@@ -987,12 +1088,12 @@
                     </div>
                     <div class="studio-item-actions">
                         <button type="button" class="btn btn-ghost btn-sm" data-studio-edit-proj="${escapeHtml(p.id)}">Edit</button>
-                        <button type="button" class="btn btn-danger btn-sm" data-studio-del-proj="${escapeHtml(p.id)}">Delete</button>
+                        <button type="button" class="btn btn-danger btn-sm" data-studio-del-proj="${escapeHtml(p.id)}">Hapus</button>
                     </div>
                 </div>
             `
             )
-            .join('') || '<p class="muted-text">No projects yet.</p>';
+            .join('') || '<p class="muted-text">Belum ada project.</p>';
 
         document.getElementById('studio-cw-list').innerHTML = (state.data.coursework || [])
             .map((c) => {
@@ -1005,17 +1106,17 @@
                         </div>
                         <div class="studio-item-actions">
                             <button type="button" class="btn btn-ghost btn-sm" data-studio-edit-cw="${escapeHtml(c.id)}">Edit</button>
-                            <button type="button" class="btn btn-danger btn-sm" data-studio-del-cw="${escapeHtml(c.id)}">Delete</button>
+                            <button type="button" class="btn btn-danger btn-sm" data-studio-del-cw="${escapeHtml(c.id)}">Hapus</button>
                         </div>
                     </div>
                 `;
             })
-            .join('') || '<p class="muted-text">No coursework saved yet.</p>';
+            .join('') || '<p class="muted-text">Belum ada tugas tersimpan.</p>';
     }
 
     function requireOwner() {
         if (isOwner()) return true;
-        showToast('Owner access required.', 'error');
+        showToast('Khusus Owner (amar).', 'error');
         return false;
     }
 
@@ -1064,7 +1165,7 @@
             document.getElementById('proj-edit-id').value = '';
             document.getElementById('proj-year').value = '2026';
             renderAll();
-            showToast('Project saved!', 'success');
+            showToast('Project tersimpan!', 'success');
         } catch (err) {
             showToast(err.message, 'error');
         }
@@ -1072,7 +1173,7 @@
 
     async function deleteProject(projectId) {
         if (!requireOwner()) return;
-        if (!window.confirm('Delete this project?')) return;
+        if (!window.confirm('Hapus project ini?')) return;
         try {
             if (state.isServerMode) {
                 await apiRequest(`/api/portfolio/projects/${encodeURIComponent(projectId)}`, { method: 'DELETE' });
@@ -1083,7 +1184,7 @@
                 saveLocalPortfolioState();
             }
             renderAll();
-            showToast('Project deleted', 'success');
+            showToast('Project dihapus', 'success');
         } catch (err) {
             showToast(err.message, 'error');
         }
@@ -1159,7 +1260,7 @@
             event.target.reset();
             document.getElementById('cw-edit-id').value = '';
             renderAll();
-            showToast('Coursework saved!', 'success');
+            showToast('Tugas tersimpan!', 'success');
         } catch (err) {
             showToast(err.message, 'error');
         }
@@ -1168,7 +1269,7 @@
     async function deleteCoursework(cwId) {
         if (!requireOwner()) return;
         const item = state.data.coursework.find((c) => c.id === cwId);
-        if (!item || !window.confirm(`Delete "${item.title}"?`)) return;
+        if (!item || !window.confirm(`Hapus "${item.title}"?`)) return;
 
         try {
             if (state.isServerMode) {
@@ -1187,7 +1288,7 @@
             state.data.coursework = state.data.coursework.filter((c) => c.id !== cwId);
             if (!state.isServerMode) saveLocalPortfolioState();
             renderAll();
-            showToast('Coursework deleted', 'success');
+            showToast('Tugas dihapus', 'success');
         } catch (err) {
             showToast(err.message, 'error');
         }
@@ -1223,7 +1324,7 @@
                 saveLocalPortfolioState();
             }
             renderAll();
-            showToast('Profile updated!', 'success');
+            showToast('Profil diperbarui!', 'success');
         } catch (err) {
             showToast(err.message, 'error');
         }
@@ -1264,9 +1365,9 @@
             a.click();
             a.remove();
             window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-            showToast('Exported portfolio.json ready for publishing!', 'success');
+            showToast('portfolio.json siap untuk publish!', 'success');
         } catch (err) {
-            showToast('Export failed: ' + err.message, 'error');
+            showToast('Gagal export: ' + err.message, 'error');
         }
     }
 
@@ -1275,7 +1376,7 @@
         try {
             const parsed = JSON.parse(await file.text());
             if (!parsed || !parsed.profile || !Array.isArray(parsed.projects) || !Array.isArray(parsed.coursework)) {
-                throw new Error('Invalid portfolio.json structure.');
+                throw new Error('Struktur portfolio.json tidak valid.');
             }
             if (state.isServerMode) {
                 const res = await apiRequest('/api/portfolio/import', { method: 'POST', json: { portfolio: parsed } });
@@ -1297,9 +1398,9 @@
             }
             renderAll();
             populateStudioProfileForm();
-            showToast('Imported portfolio.json!', 'success');
+            showToast('portfolio.json berhasil diimpor!', 'success');
         } catch (err) {
-            showToast('Import failed: ' + err.message, 'error');
+            showToast('Gagal impor: ' + err.message, 'error');
         }
     }
 
@@ -1309,18 +1410,17 @@
             const res = await apiRequest('/api/portfolio/sync-from-marbook', { method: 'POST' });
             await loadPortfolioData();
             renderAll();
-            showToast(`Synced ${res.addedCount || 0} item(s) from Marbook!`, 'success');
+            showToast(`Berhasil sinkron ${res.addedCount || 0} item dari Marbook!`, 'success');
         } catch (err) {
             showToast(err.message, 'error');
         }
     }
 
     // =====================================================
-    // Event Wiring
+    // Event Listener
     // =====================================================
 
     function wireEvents() {
-        // Mobile menu
         const menuBtn = document.getElementById('btn-mobile-menu');
         const siteNav = document.getElementById('site-nav');
         menuBtn.addEventListener('click', () => {
@@ -1334,7 +1434,6 @@
             }
         });
 
-        // Marbook launch buttons
         ['btn-open-marbook-nav', 'btn-open-marbook-hero', 'btn-launch-marbook-portal'].forEach((id) => {
             document.getElementById(id).addEventListener('click', (e) => {
                 e.preventDefault();
@@ -1347,20 +1446,18 @@
         document.getElementById('btn-open-quick-marbook').addEventListener('click', () => {
             const val = safeHref(document.getElementById('quick-marbook-url').value);
             if (!val) {
-                showToast('Please enter a valid http:// or https:// URL.', 'error');
+                showToast('Masukkan URL http:// atau https:// yang valid.', 'error');
                 return;
             }
             window.open(val, '_blank', 'noopener');
         });
 
-        // Owner Studio triggers
         document.getElementById('btn-owner-studio').addEventListener('click', () => openOwnerStudio('projects'));
         document.getElementById('btn-footer-studio').addEventListener('click', () => openOwnerStudio('projects'));
         document.getElementById('btn-footer-publish').addEventListener('click', () => openOwnerStudio('publish'));
         document.getElementById('btn-add-project-inline').addEventListener('click', () => openOwnerStudio('projects'));
         document.getElementById('btn-add-cw-inline').addEventListener('click', () => openOwnerStudio('coursework'));
 
-        // Owner Login Form
         document.getElementById('owner-login-form').addEventListener('submit', async (e) => {
             e.preventDefault();
             const username = document.getElementById('owner-username').value.trim();
@@ -1372,7 +1469,7 @@
                 await ensureBackendDetected();
 
                 if (username.toLowerCase() !== OWNER_USERNAME) {
-                    throw new Error('Only owner account "amar" can unlock Owner Studio.');
+                    throw new Error('Hanya akun owner "amar" yang bisa membuka Mode Owner.');
                 }
 
                 if (state.isServerMode) {
@@ -1387,7 +1484,7 @@
                 } else {
                     const hash = await sha256Hex(password);
                     if (hash !== OWNER_PASS_SHA256) {
-                        throw new Error('Incorrect owner password.');
+                        throw new Error('Password owner salah.');
                     }
                     state.ownerSession = { username: OWNER_USERNAME, displayName: 'Amar', role: 'owner' };
                     localStorage.setItem(SESSION_KEY, JSON.stringify(state.ownerSession));
@@ -1398,7 +1495,7 @@
                 closeModal('owner-login-modal');
                 renderAll();
                 openOwnerStudio('projects');
-                showToast('Owner Studio unlocked!', 'success');
+                showToast('Mode Owner terbuka!', 'success');
             } catch (err) {
                 errEl.textContent = err.message;
                 errEl.classList.remove('hidden');
@@ -1415,21 +1512,22 @@
             localStorage.removeItem(SESSION_KEY);
             closeModal('owner-studio-modal');
             renderAll();
-            showToast('Owner Studio locked.', 'success');
+            showToast('Mode Owner dikunci.', 'success');
         });
 
-        // Project Filters & Search
         document.getElementById('project-filters').addEventListener('click', (e) => {
             const btn = e.target.closest('[data-proj-cat]');
             if (!btn) return;
             state.projectCategory = btn.dataset.projCat;
             renderProjectFilters();
             renderProjectsGrid();
+            observeReveals();
         });
 
         document.getElementById('project-search').addEventListener('input', (e) => {
             state.projectSearch = e.target.value.trim();
             renderProjectsGrid();
+            observeReveals();
         });
 
         document.getElementById('projects-grid').addEventListener('click', (e) => {
@@ -1437,22 +1535,25 @@
             if (btn) renderProjectDetailModal(btn.dataset.viewProject);
         });
 
-        // Coursework Filters & Actions
         document.getElementById('cw-search').addEventListener('input', (e) => {
             state.cwSearch = e.target.value.trim();
             renderCourseworkList();
+            observeReveals();
         });
         document.getElementById('cw-course-filter').addEventListener('change', (e) => {
             state.cwCourse = e.target.value;
             renderCourseworkList();
+            observeReveals();
         });
         document.getElementById('cw-semester-filter').addEventListener('change', (e) => {
             state.cwSemester = e.target.value;
             renderCourseworkList();
+            observeReveals();
         });
         document.getElementById('cw-type-filter').addEventListener('change', (e) => {
             state.cwType = e.target.value;
             renderCourseworkList();
+            observeReveals();
         });
 
         document.getElementById('coursework-list').addEventListener('click', (e) => {
@@ -1466,7 +1567,6 @@
             if (state.activePreviewFileId) downloadCourseworkFile(state.activePreviewFileId);
         });
 
-        // Studio Tabs & Forms
         document.querySelectorAll('.studio-tab').forEach((tab) => {
             tab.addEventListener('click', () => switchStudioTab(tab.dataset.studioTab));
         });
@@ -1488,7 +1588,7 @@
                 document.getElementById('proj-title').value = p.title || '';
                 document.getElementById('proj-category').value = p.category || '';
                 document.getElementById('proj-year').value = p.year || '2026';
-                document.getElementById('proj-status').value = p.status || 'Completed';
+                document.getElementById('proj-status').value = p.status || 'Selesai';
                 document.getElementById('proj-repo').value = p.repoUrl || '';
                 document.getElementById('proj-demo').value = p.demoUrl || '';
                 document.getElementById('proj-tech').value = (p.tech || []).join(', ');
@@ -1516,8 +1616,8 @@
                 document.getElementById('cw-title').value = c.title || '';
                 document.getElementById('cw-course').value = c.course || '';
                 document.getElementById('cw-semester').value = c.semester || '';
-                document.getElementById('cw-type').value = c.type || 'Assignment';
-                document.getElementById('cw-status').value = c.status || 'Completed';
+                document.getElementById('cw-type').value = c.type || 'Tugas';
+                document.getElementById('cw-status').value = c.status || 'Selesai';
                 document.getElementById('cw-date').value = c.date || '';
                 document.getElementById('cw-url').value = c.externalUrl || '';
                 document.getElementById('cw-notes').value = c.notes || '';
@@ -1537,16 +1637,15 @@
 
         document.getElementById('btn-reset-local-portfolio').addEventListener('click', async () => {
             if (!requireOwner()) return;
-            if (!window.confirm('Clear local browser portfolio overrides and reload defaults?')) return;
+            if (!window.confirm('Hapus cache lokal dan muat ulang data awal?')) return;
             localStorage.removeItem(LOCAL_PORTFOLIO_KEY);
             await idbClearFiles().catch(() => {});
             await loadPortfolioData();
             renderAll();
             populateStudioProfileForm();
-            showToast('Local overrides cleared.', 'success');
+            showToast('Cache lokal direset.', 'success');
         });
 
-        // Modals Close & Escape
         document.addEventListener('click', (e) => {
             const target = e.target.closest('[data-close-modal]');
             if (target) closeModal(target.dataset.closeModal);
@@ -1559,10 +1658,11 @@
     }
 
     // =====================================================
-    // Bootstrap
+    // Inisialisasi
     // =====================================================
 
     async function init() {
+        setupMotionAndScroll();
         wireEvents();
         await ensureBackendDetected();
 
@@ -1576,7 +1676,7 @@
                         state.ownerSession = me.user;
                     }
                 } catch (err) {
-                    // ignore invalid token
+                    // abaikan token tidak valid
                 }
             }
         } else {
@@ -1589,7 +1689,7 @@
                     }
                 }
             } catch (err) {
-                // ignore
+                // abaikan
             }
         }
 

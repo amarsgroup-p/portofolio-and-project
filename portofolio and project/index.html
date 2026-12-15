@@ -1,15 +1,25 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Amar.dev — Portofolio, Tugas Kuliah &amp; Portal Marbook</title>
-    <meta name="description" content="Portofolio pribadi, arsip tugas kuliah, showcase project, dan akses Marbook milik Amar (Informatika UNDIP).">
-    <meta property="og:title" content="Amar.dev — Portofolio &amp; Arsip Tugas Kuliah">
-    <meta property="og:description" content="Lihat project, tugas kuliah, dan akses ke Marbook milik Amar.">
+    <title>Amar.dev — Portofolio, Target S2 Hungaria &amp; Marbook</title>
+    <meta name="description" content="Portofolio, arsip tugas kuliah, roadmap S2 Hungaria (Stipendium Hungaricum), catatan teman, dan portal Marbook milik Amar.">
+    <meta property="og:title" content="Amar.dev — Portofolio &amp; Target S2 Hungaria">
+    <meta property="og:description" content="Database tugas, project, target S2 Hungaria, dan catatan teman milik Amar.">
     <meta property="og:type" content="website">
     <meta name="theme-color" content="#070b14">
     <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('amar_portfolio_theme');
+                if (saved === 'light' || saved === 'dark') {
+                    document.documentElement.setAttribute('data-theme', saved);
+                }
+            } catch (e) {}
+        })();
+    </script>
     <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
@@ -28,14 +38,31 @@
 
             <nav id="site-nav" class="site-nav" aria-label="Navigasi Utama">
                 <a href="#overview" class="nav-link active" data-section="overview">Beranda</a>
-                <a href="#about" class="nav-link" data-section="about">Tentang</a>
+                <a href="#target-s2" class="nav-link" data-section="target-s2">Target S2</a>
                 <a href="#projects" class="nav-link" data-section="projects">Project</a>
                 <a href="#coursework" class="nav-link" data-section="coursework">Tugas</a>
+                <a href="#notes" class="nav-link" data-section="notes">Catatan</a>
                 <a href="#marbook" class="nav-link" data-section="marbook">Marbook</a>
-                <a href="#contact" class="nav-link" data-section="contact">Kontak</a>
             </nav>
 
             <div class="nav-actions">
+                <button type="button" id="btn-theme-toggle" class="btn btn-ghost btn-sm theme-toggle-btn" aria-label="Ganti tema terang/gelap" title="Ganti Light / Dark mode">
+                    <svg id="icon-sun" class="icon-sm hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                    <svg id="icon-moon" class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <span id="theme-label" class="hide-xs">Light</span>
+                </button>
                 <button type="button" id="btn-owner-studio" class="btn btn-ghost btn-sm">
                     <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                         <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
@@ -69,7 +96,7 @@
                 <div class="hero-copy">
                     <div class="status-pill hero-anim" style="--delay: 0ms">
                         <span class="pulse-dot" aria-hidden="true"></span>
-                        <span id="hero-availability">Terbuka untuk Project &amp; Kolaborasi</span>
+                        <span id="hero-availability">Target S2 Hungaria 2028</span>
                     </div>
 
                     <h1 class="hero-title hero-anim" style="--delay: 80ms">
@@ -82,7 +109,7 @@
                     </p>
 
                     <div class="hero-cta hero-anim" style="--delay: 220ms">
-                        <a href="#projects" class="btn btn-primary">Lihat Project</a>
+                        <a href="#target-s2" class="btn btn-primary">Roadmap S2 Hungaria</a>
                         <button type="button" id="btn-open-marbook-hero" class="btn btn-accent">
                             <span>Masuk Marbook</span>
                             <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -90,7 +117,7 @@
                                 <polyline points="12 5 19 12 12 19"></polyline>
                             </svg>
                         </button>
-                        <a href="#coursework" class="btn btn-ghost">Tugas Kuliah</a>
+                        <a href="#notes" class="btn btn-ghost">Tulis Catatan</a>
                     </div>
 
                     <div class="hero-stats hero-anim" style="--delay: 300ms">
@@ -103,12 +130,12 @@
                             <span class="stat-lbl">Tugas</span>
                         </div>
                         <div class="stat-tile">
-                            <span id="stat-files-count" class="stat-num mono">0</span>
-                            <span class="stat-lbl">Lampiran</span>
+                            <span id="stat-notes-count" class="stat-num mono">0</span>
+                            <span class="stat-lbl">Catatan</span>
                         </div>
                         <div class="stat-tile">
                             <span id="stat-mode-label" class="stat-num stat-mode mono">Statis</span>
-                            <span class="stat-lbl">Penyimpanan</span>
+                            <span class="stat-lbl">Mode</span>
                         </div>
                     </div>
                 </div>
@@ -128,8 +155,8 @@
                         <div class="term-line"><span class="prompt">$</span> cat profil.json</div>
                         <pre class="term-json" id="terminal-profile-json">{
   "nama": "Amar",
-  "kampus": "UNDIP",
-  "marbook": "terhubung"
+  "target_s2": "Hungaria 2028",
+  "bahasa": "B2 (IELTS 6.0+)"
 }</pre>
                         <div class="term-line"><span class="prompt">$</span> ls ./keahlian <span class="term-cursor" aria-hidden="true"></span></div>
                         <div id="terminal-skills-list" class="term-chips"></div>
@@ -138,12 +165,112 @@
             </div>
         </section>
 
-        <!-- Tentang & Keahlian -->
+        <!-- Target S2 Hungaria, Weekly Planner & Sumber Belajar -->
+        <section id="target-s2" class="section">
+            <div class="container">
+                <div class="section-head reveal">
+                    <div>
+                        <span class="eyebrow mono">// 01. PETA MIMPI S2 LUAR NEGERI</span>
+                        <h2>Target S2 Hungaria &amp; Jadwal Belajar</h2>
+                    </div>
+                    <button type="button" id="btn-edit-s2-inline" class="btn btn-primary btn-sm hidden">Kelola Target S2</button>
+                </div>
+
+                <!-- Grid Target Utama + Minggu Ini (Terinspirasi Peta Mimpi) -->
+                <div class="s2-top-grid">
+                    <div class="tech-card s2-goal-card reveal">
+                        <div class="s2-card-badge mono">TARGET BEASISWA · HUNGARIA</div>
+                        <h3 id="s2-goal-title" class="s2-goal-heading">Targetkan Stipendium Hungaricum Siklus 2028</h3>
+                        <p id="s2-goal-subtitle" class="muted-text"></p>
+
+                        <div class="s2-metrics-grid">
+                            <div class="s2-metric-box">
+                                <span id="s2-weeks-left" class="s2-metric-val mono">-</span>
+                                <span class="s2-metric-lbl">minggu ke deadline</span>
+                            </div>
+                            <div class="s2-metric-box">
+                                <span id="s2-prep-weeks" class="s2-metric-val mono">35</span>
+                                <span id="s2-prep-breakdown" class="s2-metric-lbl">minggu persiapan</span>
+                            </div>
+                            <div class="s2-metric-box">
+                                <span id="s2-target-level" class="s2-metric-val mono">B2</span>
+                                <span class="s2-metric-lbl">target IELTS 6.0+</span>
+                            </div>
+                            <div class="s2-metric-box">
+                                <span id="s2-deadline-label" class="s2-metric-val mono">15 Jan 2028</span>
+                                <span class="s2-metric-lbl">deadline (perkiraan)</span>
+                            </div>
+                        </div>
+
+                        <div class="s2-goal-footer">
+                            <a id="s2-official-link" href="https://stipendiumhungaricum.hu/" target="_blank" rel="noopener" class="btn btn-accent btn-sm">
+                                Situs Resmi Stipendium Hungaricum &nearr;
+                            </a>
+                            <a href="#notes" class="btn btn-ghost btn-sm">Tulis Dukungan &rarr;</a>
+                        </div>
+                    </div>
+
+                    <div class="tech-card s2-weekly-card reveal">
+                        <div class="s2-weekly-head">
+                            <h3>Minggu Ini</h3>
+                            <span id="s2-weekly-progress" class="badge badge-done mono">0 / 0 selesai</span>
+                        </div>
+                        <div id="s2-weekly-target" class="s2-target-bar mono">Target: 6 jam belajar / minggu</div>
+                        <div id="s2-weekly-tasks-list" class="s2-checklist"></div>
+
+                        <div class="s2-planner-head">
+                            <span class="mono muted-xs">WEEKLY PLANNER</span>
+                        </div>
+                        <div id="s2-weekly-schedule" class="weekly-strip"></div>
+                    </div>
+                </div>
+
+                <!-- Rencana Lengkap (Accordion Ringkas) -->
+                <div class="s2-accordions reveal">
+                    <details class="tech-card accordion-item" open>
+                        <summary class="accordion-trigger">
+                            <span>Apa Saja yang Perlu Dipelajari (Bahasa Inggris &amp; Akademik)</span>
+                            <span class="accordion-plus mono">+</span>
+                        </summary>
+                        <ul id="s2-learn-list" class="roadmap-list"></ul>
+                    </details>
+
+                    <details class="tech-card accordion-item">
+                        <summary class="accordion-trigger">
+                            <span>Dokumen &amp; Aplikasi Beasiswa Hungaria</span>
+                            <span class="accordion-plus mono">+</span>
+                        </summary>
+                        <ul id="s2-docs-list" class="roadmap-list"></ul>
+                    </details>
+
+                    <details class="tech-card accordion-item">
+                        <summary class="accordion-trigger">
+                            <span>Estimasi Biaya Persiapan S2 Hungaria</span>
+                            <span class="accordion-plus mono">+</span>
+                        </summary>
+                        <div id="s2-budget-list" class="budget-list"></div>
+                    </details>
+                </div>
+
+                <!-- 5. Sumber Belajar Bahasa Inggris & IELTS -->
+                <div class="resources-block reveal">
+                    <div class="resources-head">
+                        <div>
+                            <span class="eyebrow mono">// 5. SUMBER BELAJAR YANG DIGUNAKAN</span>
+                            <h3>Referensi Resmi IELTS &amp; Penguatan Bahasa Inggris</h3>
+                        </div>
+                    </div>
+                    <div id="s2-resources-grid" class="resources-grid"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tentang & Keahlian (Ringkas) -->
         <section id="about" class="section">
             <div class="container">
                 <div class="section-head reveal">
                     <div>
-                        <span class="eyebrow mono">// 01. TENTANG</span>
+                        <span class="eyebrow mono">// 02. TENTANG</span>
                         <h2>Profil &amp; Keahlian</h2>
                     </div>
                 </div>
@@ -176,7 +303,7 @@
             <div class="container">
                 <div class="section-head reveal">
                     <div>
-                        <span class="eyebrow mono">// 02. PROJECT</span>
+                        <span class="eyebrow mono">// 03. PROJECT</span>
                         <h2>Karya &amp; Project</h2>
                     </div>
                     <button type="button" id="btn-add-project-inline" class="btn btn-primary btn-sm hidden">+ Tambah Project</button>
@@ -202,7 +329,7 @@
             <div class="container">
                 <div class="section-head reveal">
                     <div>
-                        <span class="eyebrow mono">// 03. TUGAS KULIAH</span>
+                        <span class="eyebrow mono">// 04. TUGAS KULIAH</span>
                         <h2>Arsip Tugas &amp; Catatan</h2>
                     </div>
                     <button type="button" id="btn-add-cw-inline" class="btn btn-primary btn-sm hidden">+ Tambah Tugas</button>
@@ -233,12 +360,57 @@
             </div>
         </section>
 
+        <!-- Catatan Teman / Guestbook Notes -->
+        <section id="notes" class="section">
+            <div class="container">
+                <div class="section-head reveal">
+                    <div>
+                        <span class="eyebrow mono">// 05. CIRCLE OF SUPPORT</span>
+                        <h2>Catatan dari Teman-Teman</h2>
+                    </div>
+                    <span id="notes-sync-hint" class="muted-xs mono">Terbuka untuk pengunjung</span>
+                </div>
+
+                <div class="notes-layout">
+                    <form id="guest-note-form" class="tech-card note-composer reveal">
+                        <h3>Tulis Catatan</h3>
+                        <p class="muted-text">Teman atau pengunjung bisa meninggalkan pesan, tips belajar, atau semangat S2.</p>
+                        <div class="form-grid-2">
+                            <div class="field-group">
+                                <label for="note-author">Nama Kamu</label>
+                                <input type="text" id="note-author" maxlength="40" placeholder="Contoh: Budi" required>
+                            </div>
+                            <div class="field-group">
+                                <label for="note-tag">Kategori</label>
+                                <select id="note-tag">
+                                    <option value="Semangat S2">Semangat S2</option>
+                                    <option value="Tips Belajar">Tips Belajar</option>
+                                    <option value="Saran Project">Saran Project</option>
+                                    <option value="Catatan Kuliah">Catatan Kuliah</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="field-group">
+                            <label for="note-message">Pesan / Catatan</label>
+                            <textarea id="note-message" rows="3" maxlength="300" placeholder="Tulis pesan singkat (maks. 300 karakter)..." required></textarea>
+                        </div>
+                        <div class="note-form-footer">
+                            <span id="note-char-count" class="muted-xs mono">0 / 300</span>
+                            <button type="submit" class="btn btn-primary btn-sm">Kirim Catatan</button>
+                        </div>
+                    </form>
+
+                    <div id="notes-grid" class="notes-grid"></div>
+                </div>
+            </div>
+        </section>
+
         <!-- Portal Akses Marbook -->
         <section id="marbook" class="section">
             <div class="container">
                 <div class="tech-card portal-card reveal">
                     <div class="portal-content">
-                        <span class="eyebrow mono">// 04. MARBOOK</span>
+                        <span class="eyebrow mono">// 06. MARBOOK</span>
                         <h2>Akses Brankas Marbook</h2>
                         <p class="muted-text">
                             Buka <strong>Marbook</strong> untuk melihat database tugas dan file kuliah lengkap.
@@ -276,7 +448,7 @@
             <div class="container">
                 <div class="tech-card contact-card reveal">
                     <div>
-                        <span class="eyebrow mono">// 05. KONTAK</span>
+                        <span class="eyebrow mono">// 07. KONTAK</span>
                         <h2>Terhubung Dengan Saya</h2>
                     </div>
                     <div id="contact-links" class="contact-links"></div>
@@ -380,7 +552,7 @@
                 <button type="button" class="modal-close" data-close-modal="owner-login-modal" aria-label="Tutup">&times;</button>
             </div>
             <form id="owner-login-form" class="modal-form">
-                <p class="muted-text">Masuk sebagai <code>amar</code> untuk kelola project, tugas kuliah, dan export publish.</p>
+                <p class="muted-text">Masuk sebagai <code>amar</code> untuk kelola project, tugas kuliah, target S2, dan export publish.</p>
                 <div class="field-group">
                     <label for="owner-username">Username</label>
                     <input type="text" id="owner-username" value="amar" autocomplete="username" required>
@@ -405,7 +577,7 @@
             <div class="modal-header">
                 <div>
                     <span class="eyebrow mono">STUDIO OWNER · AMAR</span>
-                    <h3 id="studio-heading">Kelola Portofolio &amp; Tugas</h3>
+                    <h3 id="studio-heading">Kelola Portofolio, Target S2 &amp; Tugas</h3>
                 </div>
                 <div class="studio-header-right">
                     <button type="button" id="btn-owner-logout" class="btn btn-ghost btn-sm">Kunci / Keluar</button>
@@ -416,6 +588,7 @@
             <div class="studio-tabs" role="tablist">
                 <button type="button" class="studio-tab active" data-studio-tab="projects" role="tab">Project</button>
                 <button type="button" class="studio-tab" data-studio-tab="coursework" role="tab">Tugas &amp; File</button>
+                <button type="button" class="studio-tab" data-studio-tab="study" role="tab">Target S2</button>
                 <button type="button" class="studio-tab" data-studio-tab="profile" role="tab">Profil &amp; Marbook</button>
                 <button type="button" class="studio-tab" data-studio-tab="publish" role="tab">Publish &amp; Export</button>
             </div>
@@ -547,7 +720,55 @@
                 </div>
             </div>
 
-            <!-- Tab 3: Profil & URL Marbook -->
+            <!-- Tab 3: Kelola Target S2 & Tugas Mingguan -->
+            <div id="studio-panel-study" class="studio-panel hidden">
+                <form id="studio-s2-goal-form" class="modal-form">
+                    <div class="form-grid-2">
+                        <div class="field-group">
+                            <label for="s2-input-title">Judul Target S2</label>
+                            <input type="text" id="s2-input-title" required>
+                        </div>
+                        <div class="field-group">
+                            <label for="s2-input-deadline">Tanggal Perkiraan Deadline</label>
+                            <input type="date" id="s2-input-deadline" required>
+                        </div>
+                        <div class="field-group">
+                            <label for="s2-input-level">Target Level Bahasa</label>
+                            <input type="text" id="s2-input-level" placeholder="B2 (IELTS 6.0+)">
+                        </div>
+                        <div class="field-group">
+                            <label for="s2-input-weekly">Target Jam Mingguan</label>
+                            <input type="text" id="s2-input-weekly" placeholder="Target: 6 jam belajar / minggu">
+                        </div>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="submit" class="btn btn-primary btn-sm">Simpan Pengaturan S2</button>
+                    </div>
+                </form>
+
+                <form id="studio-s2-task-form" class="modal-form" style="margin-top:16px;padding-top:16px;border-top:1px solid var(--border);">
+                    <div class="form-grid-2">
+                        <div class="field-group">
+                            <label for="s2-task-title">Tambah Target Minggu Ini</label>
+                            <input type="text" id="s2-task-title" placeholder="Contoh: Kerjakan 1 tes Reading IELTS" required>
+                        </div>
+                        <div class="field-group">
+                            <label for="s2-task-duration">Durasi / Sumber (opsional)</label>
+                            <input type="text" id="s2-task-duration" placeholder="±30 menit · Cambridge">
+                        </div>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="submit" class="btn btn-accent btn-sm">+ Tambah Target Mingguan</button>
+                    </div>
+                </form>
+
+                <div class="studio-list-wrap">
+                    <h4>Daftar Tugas Minggu Ini</h4>
+                    <div id="studio-s2-tasks-list" class="studio-items-list"></div>
+                </div>
+            </div>
+
+            <!-- Tab 4: Profil & URL Marbook -->
             <div id="studio-panel-profile" class="studio-panel hidden">
                 <form id="studio-profile-form" class="modal-form">
                     <div class="form-grid-2">
@@ -610,7 +831,7 @@
                 </form>
             </div>
 
-            <!-- Tab 4: Publish & Export -->
+            <!-- Tab 5: Publish & Export -->
             <div id="studio-panel-publish" class="studio-panel hidden">
                 <div class="publish-grid">
                     <div class="publish-box">
@@ -637,6 +858,8 @@
 
     <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="./supabase-config.js"></script>
     <script src="./app.js"></script>
 </body>
 </html>

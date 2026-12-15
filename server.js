@@ -127,21 +127,36 @@ if (!Array.isArray(activityLogs)) activityLogs = [];
 
 function initPortfolio() {
     ensureStorageDirs();
+    const seed = readJsonSafe(PORTFOLIO_SEED_FILE, {
+        version: 2,
+        updatedAt: new Date().toISOString(),
+        profile: { name: 'Amar', brand: 'Amar.dev', skills: [] },
+        projects: [],
+        coursework: [],
+        studyPlan: null,
+        notes: [],
+        files: []
+    });
     let p = readJsonSafe(PORTFOLIO_DB_FILE, null);
+    let dirty = false;
     if (!p || typeof p !== 'object') {
-        p = readJsonSafe(PORTFOLIO_SEED_FILE, {
-            version: 1,
-            updatedAt: new Date().toISOString(),
-            profile: { name: 'Amar', brand: 'Amar.dev', skills: [] },
-            projects: [],
-            coursework: [],
-            files: []
-        });
+        p = seed;
+        dirty = true;
+    }
+    if (!Array.isArray(p.projects)) { p.projects = []; dirty = true; }
+    if (!Array.isArray(p.coursework)) { p.coursework = []; dirty = true; }
+    if (!Array.isArray(p.files)) { p.files = []; dirty = true; }
+    if ((!p.studyPlan || typeof p.studyPlan !== 'object') && seed && seed.studyPlan) {
+        p.studyPlan = seed.studyPlan;
+        dirty = true;
+    }
+    if (!Array.isArray(p.notes)) {
+        p.notes = Array.isArray(seed && seed.notes) ? seed.notes : [];
+        dirty = true;
+    }
+    if (dirty) {
         writeJsonAtomic(PORTFOLIO_DB_FILE, p);
     }
-    if (!Array.isArray(p.projects)) p.projects = [];
-    if (!Array.isArray(p.coursework)) p.coursework = [];
-    if (!Array.isArray(p.files)) p.files = [];
     return p;
 }
 
@@ -1282,6 +1297,57 @@ async function handleApi(req, res, urlObj) {
 
         if (addedCount > 0) savePortfolio();
         return sendJson(res, 200, { addedCount });
+    }
+
+    if (method === 'PUT' && pathname === '/api/portfolio/study') {
+        const session = requireOwner(req, res, urlObj);
+        if (!session) return;
+        const body = await readJsonBody(req);
+        if (!body || typeof body !== 'object') {
+            return sendJson(res, 400, { error: 'Study plan payload is required.' });
+        }
+        portfolioState.studyPlan = body;
+        savePortfolio();
+        return sendJson(res, 200, { studyPlan: portfolioState.studyPlan });
+    }
+
+    if (method === 'POST' && pathname === '/api/portfolio/notes') {
+        const body = await readJsonBody(req);
+        const author = String((body && body.author) || '').trim().slice(0, 40);
+        const tag = String((body && body.tag) || 'Semangat').trim().slice(0, 30) || 'Semangat';
+        const message = String((body && body.message) || '').trim().slice(0, 280);
+        if (!author || !message) {
+            return sendJson(res, 400, { error: 'Nama dan pesan wajib diisi.' });
+        }
+        if (!Array.isArray(portfolioState.notes)) portfolioState.notes = [];
+        const note = {
+            id: generateId('note'),
+            author,
+            tag,
+            message,
+            created_at: new Date().toISOString()
+        };
+        portfolioState.notes.unshift(note);
+        if (portfolioState.notes.length > 200) {
+            portfolioState.notes = portfolioState.notes.slice(0, 200);
+        }
+        savePortfolio();
+        return sendJson(res, 201, { note });
+    }
+
+    const pfNoteDelMatch = pathname.match(/^\/api\/portfolio\/notes\/([^/]+)$/);
+    if (method === 'DELETE' && pfNoteDelMatch) {
+        const session = requireOwner(req, res, urlObj);
+        if (!session) return;
+        const noteId = decodeURIComponent(pfNoteDelMatch[1]);
+        const notesArr = Array.isArray(portfolioState.notes) ? portfolioState.notes : [];
+        const filtered = notesArr.filter((n) => String(n.id) !== noteId);
+        if (filtered.length === notesArr.length) {
+            return sendJson(res, 404, { error: 'Catatan tidak ditemukan.' });
+        }
+        portfolioState.notes = filtered;
+        savePortfolio();
+        return sendJson(res, 200, { deletedId: noteId });
     }
 
     return sendJson(res, 404, { error: 'API route not found.' });

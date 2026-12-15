@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "updatedAt": "2026-12-14T12:58:00.000Z",
+  "version": 2,
+  "updatedAt": "2026-12-15T10:57:00.000Z",
   "profile": {
     "name": "Amar",
     "brand": "Amar.dev",
@@ -8,20 +8,120 @@
     "university": "Universitas Diponegoro (UNDIP)",
     "location": "Semarang, Indonesia",
     "headline": "Database tugas dan project Amar.",
-    "about": "Mahasiswa Informatika UNDIP yang fokus pada pengembangan web, basis data, dan struktur data. Halaman ini menjadi etalase project, arsip tugas kuliah, sekaligus pintu masuk ke Marbook.",
+    "about": "Mahasiswa Informatika UNDIP yang fokus pada pengembangan web, basis data, dan struktur data. Sedang mempersiapkan studi lanjut S2 ke Hungaria (Stipendium Hungaricum) sambil mengarsipkan project dan tugas kuliah.",
     "email": "amar@example.com",
     "githubUrl": "https://github.com/amarsgroup-p",
     "linkedinUrl": "",
     "marbookUrl": "",
-    "availability": "Terbuka untuk Project & Kolaborasi",
+    "availability": "Target S2 Hungaria 2028",
     "skills": [
       "HTML5 & CSS3",
       "JavaScript",
       "Node.js",
-      "Responsive UI",
+      "Supabase",
       "SQL & Database",
       "Algoritma",
       "Git & GitHub"
+    ]
+  },
+  "studyPlan": {
+    "goalTitle": "Targetkan Stipendium Hungaricum Siklus 2028",
+    "goalSubtitle": "Persiapan S2 Computer Science / Informatics di Hungaria — fokus Bahasa Inggris B2 (IELTS 6.0+), dokumen beasiswa, dan portofolio project.",
+    "deadlineDate": "2028-01-15",
+    "prepWeeks": 35,
+    "prepBreakdown": "Bahasa 27 minggu + Dokumen 8 minggu",
+    "targetLevel": "B2 (IELTS 6.0+)",
+    "weeklyTargetLabel": "Target: 6 jam belajar / minggu",
+    "officialScholarshipUrl": "https://stipendiumhungaricum.hu/",
+    "weeklyTasks": [
+      {
+        "id": "wt-1",
+        "title": "Latihan 20 Vocabulary Akademik & Listening",
+        "duration": "±20 menit · BBC Learning English",
+        "done": false
+      },
+      {
+        "id": "wt-2",
+        "title": "Selesaikan 2 Set Grammar (12 Tenses & Conditionals)",
+        "duration": "±30 menit · British Council",
+        "done": false
+      },
+      {
+        "id": "wt-3",
+        "title": "Simulasi 1 Bagian Cambridge IELTS Academic",
+        "duration": "±45 menit · Listening / Reading",
+        "done": false
+      },
+      {
+        "id": "wt-4",
+        "title": "Update Project & Tugas Kuliah di Marbook",
+        "duration": "±30 menit · Portofolio Track Record",
+        "done": true
+      }
+    ],
+    "weeklySchedule": [
+      { "day": "Sen", "focus": "Grammar & Tenses", "time": "19:30" },
+      { "day": "Sel", "focus": "Kuliah & Praktikum", "time": "16:00" },
+      { "day": "Rab", "focus": "Vocab & Reading", "time": "19:30" },
+      { "day": "Kam", "focus": "Project Coding", "time": "20:00" },
+      { "day": "Jum", "focus": "IELTS Listening", "time": "19:30" },
+      { "day": "Sab", "focus": "Simulasi & Review", "time": "10:00" },
+      { "day": "Min", "focus": "Arsip & Istirahat", "time": "Fleksibel" }
+    ],
+    "learnTopics": [
+      "Bahasa Inggris menuju B2: 12 Tenses, Conditionals, Passive Voice, Academic Vocabulary",
+      "Format Tes IELTS Academic: Listening, Reading, Writing (Task 1 & 2), Speaking",
+      "Akademik Informatika: Struktur Data, Basis Data, Web Engineering & Proyek Nyata",
+      "Persiapan Riset Mini / Ide Topik Tesis S2 untuk Motivation Letter"
+    ],
+    "documentsChecklist": [
+      "Motivation Letter (terstruktur untuk universitas di Hungaria)",
+      "Transkrip Nilai & Ijazah (terjemahan tersumpah Bahasa Inggris)",
+      "Sertifikat Bahasa Inggris (IELTS Academic min. 6.0 / setara B2)",
+      "Surat Rekomendasi Dosen & Medical Check-up + SKCK",
+      "Paspor Elektronik & Nominasi Mitra Indonesia (Kemendikbudristek)"
+    ],
+    "budgetItems": [
+      { "name": "Tes IELTS Academic", "cost": "± Rp 3.600.000" },
+      { "name": "Paspor Elektronik (5 tahun)", "cost": "Rp 650.000" },
+      { "name": "Terjemahan Tersumpah & Legalisir", "cost": "± Rp 1.000.000" },
+      { "name": "Medical Check-up & SKCK", "cost": "± Rp 1.050.000" },
+      { "name": "Visa & Izin Tinggal", "cost": "± Rp 2.350.000" },
+      { "name": "Tiket & Bekal Bulan Pertama", "cost": "± Rp 27.000.000" }
+    ],
+    "learningSources": [
+      {
+        "id": "src-bc",
+        "code": "BC",
+        "name": "British Council LearnEnglish",
+        "description": "Grammar, vocabulary, listening, dan reading dari dasar sampai lanjutan.",
+        "url": "https://learnenglish.britishcouncil.org/",
+        "buttonLabel": "Buka Website"
+      },
+      {
+        "id": "src-ielts",
+        "code": "IELTS",
+        "name": "IELTS.org",
+        "description": "Memahami format tes, sistem penilaian, dan contoh materi.",
+        "url": "https://ielts.org/",
+        "buttonLabel": "Buka Website"
+      },
+      {
+        "id": "src-bbc",
+        "code": "BBC",
+        "name": "BBC Learning English",
+        "description": "Meningkatkan listening, pronunciation, dan vocabulary.",
+        "url": "https://www.bbc.co.uk/learningenglish",
+        "buttonLabel": "Buka Website"
+      },
+      {
+        "id": "src-cambridge",
+        "code": "CAM",
+        "name": "Cambridge IELTS Practice Tests",
+        "description": "Buku latihan simulasi IELTS Academic dengan soal-soal latihan dan audio.",
+        "url": "https://www.cambridge.org/",
+        "buttonLabel": "Buka Cambridge"
+      }
     ]
   },
   "projects": [
@@ -32,13 +132,13 @@
       "year": "2026",
       "status": "Selesai",
       "featured": true,
-      "summary": "Aplikasi penyimpanan file kuliah dan tugas dengan akses Owner vs Viewer, preview file, dan penyimpanan Drive D.",
-      "tech": ["HTML5", "CSS3", "JavaScript", "Node.js", "IndexedDB"],
+      "summary": "Aplikasi penyimpanan file kuliah dan tugas dengan akses Owner vs Viewer, preview file, dan integrasi Supabase.",
+      "tech": ["HTML5", "CSS3", "JavaScript", "Supabase", "Node.js"],
       "repoUrl": "https://github.com/amarsgroup-p/portofolio-and-project",
       "demoUrl": "../facebook_latihan.html",
       "highlights": [
         "Kontrol akses Owner (amar) vs Viewer read-only.",
-        "Penyimpanan Drive D via server Node.js dan fallback IndexedDB.",
+        "Penyimpanan Supabase Cloud + Drive D via server Node.js.",
         "Preview PDF, gambar, dan kode langsung di browser."
       ]
     },
@@ -68,7 +168,7 @@
       "type": "Praktikum",
       "status": "Selesai",
       "date": "2026-12-14",
-      "notes": "Portofolio dark-tech responsif dengan arsip tugas dan portal akses Marbook.",
+      "notes": "Portofolio dark-tech & light mode responsif dengan arsip tugas dan target S2 Hungaria.",
       "externalUrl": "",
       "attachmentId": ""
     },
@@ -95,6 +195,15 @@
       "notes": "Catatan kompleksitas waktu rata-rata, terburuk, dan ruang memori.",
       "externalUrl": "",
       "attachmentId": ""
+    }
+  ],
+  "notes": [
+    {
+      "id": "note-welcome",
+      "author": "Amar",
+      "tag": "Target S2",
+      "message": "Silakan tulis catatan, tips IELTS, atau semangat untuk perjalanan menuju S2 Hungaria di sini!",
+      "createdAt": "2026-12-15T10:57:00.000Z"
     }
   ],
   "files": []

@@ -6,11 +6,13 @@
 
     const TOKEN_KEY = 'marbook_token';
     const SESSION_KEY = 'marbook_session';
-    const LOCAL_PORTFOLIO_KEY = 'amar_portfolio_local_v2';
+    const THEME_KEY = 'amar_portfolio_theme';
+    const VISITOR_TASKS_KEY = 'amar_s2_visitor_checks_v1';
+    const LOCAL_PORTFOLIO_KEY = 'amar_portfolio_local_v3';
     const LOCAL_FILES_DB = 'amar_portfolio_files_db';
 
     const DEFAULT_PORTFOLIO = {
-        version: 1,
+        version: 2,
         updatedAt: '2026-12-14T12:58:00.000Z',
         profile: {
             name: 'Amar',
@@ -108,6 +110,96 @@
                 attachmentId: ''
             }
         ],
+        studyPlan: {
+            goalTitle: 'Targetkan Stipendium Hungaricum siklus 2028.',
+            goalSubtitle: 'Persiapan bahasa Inggris, riset kampus S2 Informatika di Hungaria, dan kelengkapan berkas beasiswa siklus 2028.',
+            deadlineDate: '2028-01-15',
+            deadlineLabel: '15 Jan 2028',
+            prepWeeks: 35,
+            prepBreakdown: '±27 minggu persiapan bahasa + ±8 minggu dokumen & aplikasi',
+            targetLevel: 'B2 (IELTS 6.0+)',
+            weeklyTargetHours: 6,
+            officialUrl: 'https://stipendiumhungaricum.hu/',
+            weeklyTasks: [
+                { id: 'wt-1', title: 'Ikut Vocab Challenge & rangkum 20 kosakata akademik', duration: '25 menit', category: 'Vocab', done: false },
+                { id: 'wt-2', title: 'Latihan IELTS Reading 1 passage + evaluasi jawaban', duration: '45 menit', category: 'Reading', done: false },
+                { id: 'wt-3', title: 'Listening BBC Learning English + shadowing pronunciation', duration: '30 menit', category: 'Listening', done: false },
+                { id: 'wt-4', title: 'Riset program S2 Hungaria (ELTE / BME / Debrecen)', duration: '35 menit', category: 'Riset', done: false }
+            ],
+            weeklySchedule: [
+                { day: 'Sen', focus: 'Grammar & Tenses' },
+                { day: 'Sel', focus: 'Vocab 20 Kata' },
+                { day: 'Rab', focus: 'BBC Listening' },
+                { day: 'Kam', focus: 'IELTS Reading' },
+                { day: 'Jum', focus: 'Writing Practice' },
+                { day: 'Sab', focus: 'Mini Simulation' },
+                { day: 'Min', focus: 'Riset & Review' }
+            ],
+            learnTopics: [
+                'Grammar fundamental menuju B2: 12 Tenses, Passive Voice, Complex Sentences, dan Conditionals',
+                'Academic Vocabulary & Collocations untuk IELTS Writing & Reading',
+                'Format tes IELTS Academic (Listening, Reading, Writing Task 1-2, Speaking)',
+                'Riset kurikulum S2 Computer Science / AI di kampus Hungaria (ELTE, BME, Szeged, Debrecen)',
+                'Bangun portofolio riset & project coding konsisten di GitHub'
+            ],
+            documentsChecklist: [
+                'Motivation Letter spesifik untuk universitas tujuan di Hungaria',
+                'Transkrip nilai akademik & ijazah (terjemahan tersumpah Bahasa Inggris)',
+                'Sertifikat IELTS Academic (target minimal 6.0 - 6.5 sesuai syarat prodi)',
+                '2 Surat Rekomendasi dosen pembimbing atau mentor project',
+                'Medical Certificate resmi sesuai ketentuan Tempus Public Foundation',
+                'Paspor aktif & registrasi online portal DreamApply + mitra Indonesia'
+            ],
+            budgetItems: [
+                { label: 'Tes Resmi IELTS Academic (IDP / British Council)', cost: 'Rp 3.100.000 - Rp 3.500.000' },
+                { label: 'Terjemahan Tersumpah Ijazah & Transkrip', cost: 'Rp 500.000 - Rp 1.000.000' },
+                { label: 'Medical Check-Up & Surat Kesehatan Resmi', cost: 'Rp 400.000 - Rp 800.000' },
+                { label: 'Biaya Aplikasi Stipendium Hungaricum & Visa', cost: 'Gratis (ditanggung beasiswa)' }
+            ],
+            learningSources: [
+                {
+                    id: 'src-bc',
+                    badge: 'BC',
+                    name: 'British Council LearnEnglish',
+                    url: 'https://learnenglish.britishcouncil.org/',
+                    description: 'Grammar, vocabulary, listening, dan reading dari dasar sampai lanjutan.',
+                    focus: 'Grammar & Vocab'
+                },
+                {
+                    id: 'src-ielts',
+                    badge: 'IELTS',
+                    name: 'IELTS.org',
+                    url: 'https://ielts.org/',
+                    description: 'Memahami format tes, sistem penilaian, dan contoh materi.',
+                    focus: 'Format & Kriteria Tes'
+                },
+                {
+                    id: 'src-bbc',
+                    badge: 'BBC',
+                    name: 'BBC Learning English',
+                    url: 'https://www.bbc.co.uk/learningenglish',
+                    description: 'Meningkatkan listening, pronunciation, dan vocabulary.',
+                    focus: 'Listening & Pronunciation'
+                },
+                {
+                    id: 'src-cam',
+                    badge: 'CAM',
+                    name: 'Cambridge IELTS Practice Tests',
+                    url: 'https://www.cambridge.org/',
+                    description: 'Buku latihan simulasi IELTS Academic dengan soal-soal latihan dan audio.',
+                    focus: 'Simulasi Soal & Audio'
+                }
+            ]
+        },
+        notes: [
+            {
+                id: 'note-welcome-amar',
+                author: 'Amar',
+                tag: 'Target 2028',
+                message: 'Selamat datang di web portofolioku! Teman-teman yang mampir bebas ninggalin catatan, tips IELTS, atau semangat menuju S2 Hungaria di sini.',
+                created_at: '2026-12-15T10:00:00.000Z'
+            }
+        ],
         files: []
     };
 
@@ -117,6 +209,8 @@
         marbookStats: null,
         token: null,
         ownerSession: null,
+        supabaseNotesReady: false,
+        visitorChecks: {},
         data: cloneData(DEFAULT_PORTFOLIO),
         projectCategory: 'Semua',
         projectSearch: '',
@@ -569,6 +663,12 @@
                 const res = await apiRequest('/api/portfolio');
                 if (res && res.portfolio) {
                     state.data = res.portfolio;
+                    if (!state.data.studyPlan || typeof state.data.studyPlan !== 'object') {
+                        state.data.studyPlan = cloneData(DEFAULT_PORTFOLIO.studyPlan);
+                    }
+                    if (!Array.isArray(state.data.notes)) {
+                        state.data.notes = cloneData(DEFAULT_PORTFOLIO.notes);
+                    }
                     state.marbookStats = res.marbookStats || null;
                     state.diskInfo = res.disk || state.diskInfo;
                     return;
@@ -608,7 +708,14 @@
         if (!Array.isArray(baseData.projects)) baseData.projects = [];
         if (!Array.isArray(baseData.coursework)) baseData.coursework = [];
         if (!Array.isArray(baseData.files)) baseData.files = [];
+        if (!baseData.studyPlan || typeof baseData.studyPlan !== 'object') {
+            baseData.studyPlan = cloneData(DEFAULT_PORTFOLIO.studyPlan);
+        }
+        if (!Array.isArray(baseData.notes)) {
+            baseData.notes = cloneData(DEFAULT_PORTFOLIO.notes);
+        }
         state.data = baseData;
+        await syncNotesFromSupabaseIfAvailable();
     }
 
     async function getPortfolioFileBlob(fileId) {
@@ -687,13 +794,54 @@
     // Render Halaman
     // =====================================================
 
+    function applyTheme(theme) {
+        const normalized = theme === 'light' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', normalized);
+        try {
+            localStorage.setItem(THEME_KEY, normalized);
+        } catch (err) {
+            // abaikan
+        }
+        const btn = document.getElementById('btn-theme-toggle');
+        const sunIcon = document.getElementById('icon-sun');
+        const moonIcon = document.getElementById('icon-moon');
+        const label = document.getElementById('theme-label');
+        if (sunIcon) sunIcon.classList.toggle('hidden', normalized === 'light');
+        if (moonIcon) moonIcon.classList.toggle('hidden', normalized === 'dark');
+        if (label) label.textContent = normalized === 'dark' ? 'Light' : 'Dark';
+        if (btn) {
+            btn.setAttribute('aria-pressed', normalized === 'light' ? 'true' : 'false');
+            btn.title = normalized === 'dark' ? 'Ubah ke tampilan Light' : 'Ubah ke tampilan Dark';
+        }
+    }
+
+    function setupThemeToggle() {
+        let initial = document.documentElement.getAttribute('data-theme') || 'dark';
+        try {
+            const saved = localStorage.getItem(THEME_KEY);
+            if (saved === 'light' || saved === 'dark') initial = saved;
+        } catch (err) {
+            // abaikan
+        }
+        applyTheme(initial);
+        const btn = document.getElementById('btn-theme-toggle');
+        if (btn) {
+            btn.addEventListener('click', () => {
+                const current = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+                applyTheme(current === 'dark' ? 'light' : 'dark');
+            });
+        }
+    }
+
     function renderAll() {
         renderOwnerUi();
         renderProfileSection();
+        renderStudyPlanSection();
         renderProjectFilters();
         renderProjectsGrid();
         renderCourseworkFilters();
         renderCourseworkList();
+        renderNotesSection();
         renderMarbookPortalCard();
         renderContactLinks();
         if (isOwner()) renderStudioLists();
@@ -705,6 +853,8 @@
         document.getElementById('owner-btn-label').textContent = owner ? 'Owner: Amar' : 'Mode Owner';
         document.getElementById('btn-add-project-inline').classList.toggle('hidden', !owner);
         document.getElementById('btn-add-cw-inline').classList.toggle('hidden', !owner);
+        const editS2Btn = document.getElementById('btn-edit-s2-inline');
+        if (editS2Btn) editS2Btn.classList.toggle('hidden', !owner);
         document.getElementById('btn-config-marbook-url').classList.toggle('hidden', !owner);
         document.getElementById('btn-footer-publish').classList.toggle('hidden', !owner);
         document.getElementById('btn-sync-marbook').classList.toggle('hidden', !owner || !state.isServerMode);
@@ -726,11 +876,12 @@
 
         const projectsCount = (state.data.projects || []).length;
         const cwCount = (state.data.coursework || []).length;
-        const filesCount = (state.data.files || []).length;
+        const notesCount = (state.data.notes || []).length;
 
         document.getElementById('stat-projects-count').textContent = String(projectsCount);
         document.getElementById('stat-coursework-count').textContent = String(cwCount);
-        document.getElementById('stat-files-count').textContent = String(filesCount);
+        const notesStatEl = document.getElementById('stat-notes-count');
+        if (notesStatEl) notesStatEl.textContent = String(notesCount);
 
         const modeLabel = state.isServerMode
             ? `Drive ${(state.diskInfo && state.diskInfo.drive) || 'D:'}`
@@ -751,11 +902,326 @@
         const terminalJson = {
             nama: p.name || 'Amar',
             kampus: p.university || 'UNDIP',
+            target_s2: 'Hungaria 2028',
             project: projectsCount,
             tugas: cwCount,
+            catatan: notesCount,
             marbook: state.isServerMode ? 'server-drive-d' : (p.marbookUrl ? 'terhubung' : 'siap')
         };
         document.getElementById('terminal-profile-json').textContent = JSON.stringify(terminalJson, null, 2);
+    }
+
+    function formatDeadlineLabel(dateStr, fallbackLabel) {
+        if (fallbackLabel) return fallbackLabel;
+        if (!dateStr) return '15 Jan 2028';
+        const d = new Date(dateStr + 'T00:00:00Z');
+        if (Number.isNaN(d.getTime())) return dateStr;
+        return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+    }
+
+    function getStudyPlan() {
+        const sp = state.data.studyPlan && typeof state.data.studyPlan === 'object'
+            ? state.data.studyPlan
+            : cloneData(DEFAULT_PORTFOLIO.studyPlan);
+        const def = DEFAULT_PORTFOLIO.studyPlan;
+        return {
+            ...def,
+            ...sp,
+            weeklyTasks: Array.isArray(sp.weeklyTasks) ? sp.weeklyTasks : def.weeklyTasks,
+            weeklySchedule: Array.isArray(sp.weeklySchedule) && sp.weeklySchedule.length ? sp.weeklySchedule : def.weeklySchedule,
+            learnTopics: Array.isArray(sp.learnTopics) && sp.learnTopics.length ? sp.learnTopics : def.learnTopics,
+            documentsChecklist: Array.isArray(sp.documentsChecklist) && sp.documentsChecklist.length ? sp.documentsChecklist : def.documentsChecklist,
+            budgetItems: Array.isArray(sp.budgetItems) && sp.budgetItems.length ? sp.budgetItems : def.budgetItems,
+            learningSources: Array.isArray(sp.learningSources) && sp.learningSources.length ? sp.learningSources : def.learningSources
+        };
+    }
+
+    function isTaskChecked(task) {
+        if (!isOwner() && Object.prototype.hasOwnProperty.call(state.visitorChecks, task.id)) {
+            return Boolean(state.visitorChecks[task.id]);
+        }
+        return Boolean(task.done || task.completed);
+    }
+
+    function renderStudyPlanSection() {
+        const sp = getStudyPlan();
+        state.data.studyPlan = sp;
+
+        const deadlineMs = new Date((sp.deadlineDate || '2028-01-15') + 'T23:59:59Z').getTime();
+        const weeksLeft = Number.isFinite(deadlineMs)
+            ? Math.max(0, Math.ceil((deadlineMs - Date.now()) / (7 * 24 * 60 * 60 * 1000)))
+            : 56;
+
+        const setEl = (id, text) => {
+            const el = document.getElementById(id);
+            if (el) el.textContent = text;
+        };
+
+        setEl('s2-goal-title', sp.goalTitle || 'Targetkan Stipendium Hungaricum siklus 2028.');
+        setEl('s2-goal-subtitle', sp.goalSubtitle || '');
+        setEl('s2-weeks-left', String(weeksLeft));
+        setEl('s2-prep-weeks', String(sp.prepWeeks || 35));
+        setEl('s2-prep-breakdown', sp.prepBreakdown || '');
+        setEl('s2-target-level', sp.targetLevel || 'B2 (IELTS 6.0+)');
+        setEl('s2-deadline-label', formatDeadlineLabel(sp.deadlineDate, sp.deadlineLabel));
+        setEl('s2-weekly-target', `Target: ${sp.weeklyTargetHours || 6} jam belajar`);
+
+        const officialLink = document.getElementById('s2-official-link');
+        if (officialLink) {
+            officialLink.href = safeHref(sp.officialUrl) || 'https://stipendiumhungaricum.hu/';
+        }
+
+        const tasks = sp.weeklyTasks || [];
+        const doneCount = tasks.filter((t) => isTaskChecked(t)).length;
+        setEl('s2-weekly-progress', `${doneCount} dari ${tasks.length} target selesai`);
+
+        const tasksListEl = document.getElementById('s2-weekly-tasks-list');
+        if (tasksListEl) {
+            tasksListEl.innerHTML = tasks.length
+                ? tasks.map((t) => {
+                    const checked = isTaskChecked(t);
+                    const labelText = t.title || t.text || t.name || 'Target belajar';
+                    const durationText = t.duration || t.estimate || '';
+                    return `
+                        <label class="s2-task-item ${checked ? 'is-done' : ''}">
+                            <input type="checkbox" class="s2-task-check" data-study-task-id="${escapeHtml(t.id)}" ${checked ? 'checked' : ''} />
+                            <div>
+                                <div class="s2-task-title">${escapeHtml(labelText)}</div>
+                                ${durationText ? `<div class="s2-task-meta">${escapeHtml(durationText)}</div>` : ''}
+                            </div>
+                        </label>
+                    `;
+                }).join('')
+                : '<p class="muted-text">Belum ada target mingguan.</p>';
+        }
+
+        const scheduleEl = document.getElementById('s2-weekly-schedule');
+        if (scheduleEl) {
+            scheduleEl.innerHTML = (sp.weeklySchedule || []).map((slot) => `
+                <div class="week-day-box">
+                    <div class="week-day-name">${escapeHtml(slot.day || '')}</div>
+                    <div class="week-day-focus">${escapeHtml(slot.focus || slot.topic || '')}</div>
+                    ${slot.time ? `<div class="week-day-time">${escapeHtml(slot.time)}</div>` : ''}
+                </div>
+            `).join('');
+        }
+
+        const learnEl = document.getElementById('s2-learn-list');
+        if (learnEl) {
+            learnEl.innerHTML = (sp.learnTopics || []).map((item) => {
+                const txt = typeof item === 'string' ? item : (item.title || item.label || '');
+                return `<li>${escapeHtml(txt)}</li>`;
+            }).join('');
+        }
+
+        const docsEl = document.getElementById('s2-docs-list');
+        if (docsEl) {
+            docsEl.innerHTML = (sp.documentsChecklist || []).map((item) => {
+                const txt = typeof item === 'string' ? item : (item.title || item.label || '');
+                return `<li>${escapeHtml(txt)}</li>`;
+            }).join('');
+        }
+
+        const budgetEl = document.getElementById('s2-budget-list');
+        if (budgetEl) {
+            budgetEl.innerHTML = (sp.budgetItems || []).map((item) => {
+                if (typeof item === 'string') return `<div class="budget-row"><span>${escapeHtml(item)}</span></div>`;
+                return `<div class="budget-row"><span>${escapeHtml(item.label || item.name || '')}</span>${item.cost ? `<span class="budget-cost">${escapeHtml(item.cost)}</span>` : ''}</div>`;
+            }).join('');
+        }
+
+        const resourcesEl = document.getElementById('s2-resources-grid');
+        if (resourcesEl) {
+            resourcesEl.innerHTML = (sp.learningSources || []).map((src, idx) => {
+                const href = safeHref(src.url) || '#';
+                return `
+                    <a href="${escapeHtml(href)}" target="_blank" rel="noopener" class="tech-card resource-card reveal" style="--stagger: ${Math.min(idx * 70, 280)}ms">
+                        <div class="resource-top">
+                            <span class="resource-badge">${escapeHtml(src.badge || 'WEB')}</span>
+                            ${src.focus ? `<span class="badge badge-neutral">${escapeHtml(src.focus)}</span>` : ''}
+                        </div>
+                        <h4 class="resource-title">${escapeHtml(src.name || '')}</h4>
+                        <p class="muted-text">${escapeHtml(src.description || '')}</p>
+                        <span class="muted-xs mono">Buka website -></span>
+                    </a>
+                `;
+            }).join('');
+        }
+    }
+
+    function getPortfolioSupabaseConfig() {
+        return {
+            ownerEmail: 'naufalamar36@gmail.com',
+            ownerUid: '66d2dc80-0930-4770-90e6-2a74f8188a4e',
+            notesTable: 'guest_notes',
+            ...(window.PORTFOLIO_SUPABASE_CONFIG || {})
+        };
+    }
+
+    async function syncNotesFromSupabaseIfAvailable() {
+        const sb = window.portfolioSupabase;
+        if (!sb || state.isServerMode) return;
+        const cfg = getPortfolioSupabaseConfig();
+        try {
+            const { data, error } = await sb
+                .from(cfg.notesTable)
+                .select('id, author, tag, message, created_at')
+                .order('created_at', { ascending: false })
+                .limit(60);
+            if (error) {
+                state.supabaseNotesReady = false;
+                return;
+            }
+            state.supabaseNotesReady = true;
+            if (Array.isArray(data) && data.length > 0) {
+                state.data.notes = data;
+            }
+        } catch (err) {
+            state.supabaseNotesReady = false;
+        }
+    }
+
+    function formatNoteDate(isoStr) {
+        if (!isoStr) return 'Baru saja';
+        const d = new Date(isoStr);
+        if (Number.isNaN(d.getTime())) return String(isoStr);
+        return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+    }
+
+    function renderNotesSection() {
+        const notes = Array.isArray(state.data.notes) ? state.data.notes : [];
+        const statEl = document.getElementById('stat-notes-count');
+        if (statEl) statEl.textContent = String(notes.length);
+
+        const hintEl = document.getElementById('notes-sync-hint');
+        if (hintEl) {
+            if (state.isServerMode) {
+                hintEl.textContent = 'Terhubung ke server lokal — catatan tersimpan permanen.';
+            } else if (state.supabaseNotesReady) {
+                hintEl.textContent = 'Terhubung ke Supabase — catatan teman-teman tampil untuk semua pengunjung.';
+            } else {
+                hintEl.textContent = 'Catatan disimpan di browser lokal (aktifkan tabel guest_notes di Supabase agar tampil publik).';
+            }
+        }
+
+        const gridEl = document.getElementById('notes-grid');
+        if (!gridEl) return;
+        if (!notes.length) {
+            gridEl.innerHTML = '<div class="tech-card empty-box"><h3>Belum ada catatan</h3><p class="muted-text">Jadilah teman pertama yang menitipkan pesan atau semangat belajar.</p></div>';
+            return;
+        }
+
+        const owner = isOwner();
+        gridEl.innerHTML = notes.map((note, idx) => {
+            const author = note.author || 'Anonim';
+            const initial = String(author).trim().charAt(0).toUpperCase() || 'T';
+            const tag = note.tag || 'Semangat';
+            const message = note.message || '';
+            const created = formatNoteDate(note.created_at || note.createdAt);
+            return `
+                <article class="tech-card note-card reveal" style="--stagger: ${Math.min(idx * 55, 240)}ms">
+                    <div class="note-card-head">
+                        <div class="note-author-wrap">
+                            <span class="note-avatar">${escapeHtml(initial)}</span>
+                            <span class="note-author-name">${escapeHtml(author)}</span>
+                        </div>
+                        <span class="badge badge-neutral">${escapeHtml(tag)}</span>
+                    </div>
+                    <p class="note-message">${escapeHtml(message)}</p>
+                    <div class="note-card-foot">
+                        <span class="muted-xs mono">${escapeHtml(created)}</span>
+                        ${owner ? `<button type="button" class="btn btn-danger btn-sm" data-del-note="${escapeHtml(String(note.id))}">Hapus</button>` : ''}
+                    </div>
+                </article>
+            `;
+        }).join('');
+    }
+
+    async function handleGuestNoteSubmit(event) {
+        event.preventDefault();
+        const authorInput = document.getElementById('note-author');
+        const tagInput = document.getElementById('note-tag');
+        const msgInput = document.getElementById('note-message');
+        const author = (authorInput.value || '').trim().slice(0, 40);
+        const tag = (tagInput.value || 'Semangat').trim().slice(0, 30);
+        const message = (msgInput.value || '').trim().slice(0, 280);
+
+        if (!author || !message) {
+            showToast('Isi nama dan pesan kamu dulu ya.', 'error');
+            return;
+        }
+
+        const submitBtn = event.target.querySelector('button[type="submit"]');
+        if (submitBtn) submitBtn.disabled = true;
+
+        try {
+            if (state.isServerMode) {
+                const res = await apiRequest('/api/portfolio/notes', {
+                    method: 'POST',
+                    json: { author, tag, message }
+                });
+                state.data.notes.unshift(res.note);
+            } else if (window.portfolioSupabase && state.supabaseNotesReady) {
+                const cfg = getPortfolioSupabaseConfig();
+                const { data, error } = await window.portfolioSupabase
+                    .from(cfg.notesTable)
+                    .insert([{ author, tag, message }])
+                    .select('id, author, tag, message, created_at')
+                    .single();
+                if (error) throw new Error(error.message);
+                state.data.notes.unshift(data);
+            } else {
+                state.data.notes.unshift({
+                    id: generateId('note'),
+                    author,
+                    tag,
+                    message,
+                    created_at: new Date().toISOString()
+                });
+                state.data.updatedAt = new Date().toISOString();
+                saveLocalPortfolioState();
+            }
+
+            msgInput.value = '';
+            const countEl = document.getElementById('note-char-count');
+            if (countEl) countEl.textContent = '0/280';
+            renderNotesSection();
+            observeReveals();
+            showToast('Catatan berhasil ditempel!', 'success');
+        } catch (err) {
+            showToast('Gagal menyimpan catatan: ' + err.message, 'error');
+        } finally {
+            if (submitBtn) submitBtn.disabled = false;
+        }
+    }
+
+    async function deleteGuestNote(noteId) {
+        if (!requireOwner()) return;
+        const idx = (state.data.notes || []).findIndex((n) => String(n.id) === String(noteId));
+        if (idx < 0) return;
+        if (!window.confirm('Hapus catatan ini?')) return;
+
+        try {
+            if (state.isServerMode) {
+                await apiRequest(`/api/portfolio/notes/${encodeURIComponent(noteId)}`, { method: 'DELETE' });
+            } else if (window.portfolioSupabase && state.supabaseNotesReady) {
+                const cfg = getPortfolioSupabaseConfig();
+                const { error } = await window.portfolioSupabase
+                    .from(cfg.notesTable)
+                    .delete()
+                    .eq('id', noteId);
+                if (error) throw new Error(error.message);
+            }
+            state.data.notes = state.data.notes.filter((n) => String(n.id) !== String(noteId));
+            if (!state.isServerMode && !state.supabaseNotesReady) {
+                state.data.updatedAt = new Date().toISOString();
+                saveLocalPortfolioState();
+            }
+            renderNotesSection();
+            showToast('Catatan dihapus.', 'success');
+        } catch (err) {
+            showToast(err.message, 'error');
+        }
     }
 
     function renderProjectFilters() {
@@ -1046,6 +1512,7 @@
         }
         switchStudioTab(tabName || state.activeStudioTab || 'projects');
         populateStudioProfileForm();
+        populateStudioStudyForm();
         renderStudioLists();
         openModal('owner-studio-modal');
     }
@@ -1055,9 +1522,22 @@
         document.querySelectorAll('.studio-tab').forEach((btn) => {
             btn.classList.toggle('active', btn.dataset.studioTab === tabName);
         });
-        ['projects', 'coursework', 'profile', 'publish'].forEach((panel) => {
-            document.getElementById('studio-panel-' + panel).classList.toggle('hidden', panel !== tabName);
+        ['projects', 'coursework', 'study', 'profile', 'publish'].forEach((panel) => {
+            const el = document.getElementById('studio-panel-' + panel);
+            if (el) el.classList.toggle('hidden', panel !== tabName);
         });
+    }
+
+    function populateStudioStudyForm() {
+        const sp = getStudyPlan();
+        const setVal = (id, val) => {
+            const el = document.getElementById(id);
+            if (el) el.value = val;
+        };
+        setVal('s2-input-title', sp.goalTitle || '');
+        setVal('s2-input-deadline', sp.deadlineDate || '2028-01-15');
+        setVal('s2-input-level', sp.targetLevel || 'B2 (IELTS 6.0+)');
+        setVal('s2-input-weekly', String(sp.weeklyTargetHours || 6));
     }
 
     function populateStudioProfileForm() {
@@ -1102,7 +1582,7 @@
                     <div class="studio-item-row">
                         <div class="studio-item-info">
                             <div class="studio-item-title">${escapeHtml(c.title)}</div>
-                            <div class="muted-xs mono">${escapeHtml(c.course || '')} · ${escapeHtml(c.semester || '')}${fileRec ? ' · File: ' + escapeHtml(fileRec.name) : ''}</div>
+                            <div class="muted-xs mono">${escapeHtml(c.course || '')}${c.semester ? ' · ' + escapeHtml(c.semester) : ''}${fileRec ? ' · File: ' + escapeHtml(fileRec.name) : ''}</div>
                         </div>
                         <div class="studio-item-actions">
                             <button type="button" class="btn btn-ghost btn-sm" data-studio-edit-cw="${escapeHtml(c.id)}">Edit</button>
@@ -1112,6 +1592,24 @@
                 `;
             })
             .join('') || '<p class="muted-text">Belum ada tugas tersimpan.</p>';
+
+        const s2TasksEl = document.getElementById('studio-s2-tasks-list');
+        if (s2TasksEl) {
+            const sp = getStudyPlan();
+            s2TasksEl.innerHTML = (sp.weeklyTasks || [])
+                .map((t) => `
+                    <div class="studio-item-row">
+                        <div class="studio-item-info">
+                            <div class="studio-item-title">${escapeHtml(t.title || t.text || '')}</div>
+                            <div class="muted-xs mono">${escapeHtml(t.duration || 'Mingguan')} · ${t.done ? 'Selesai' : 'Aktif'}</div>
+                        </div>
+                        <div class="studio-item-actions">
+                            <button type="button" class="btn btn-danger btn-sm" data-studio-del-s2-task="${escapeHtml(t.id)}">Hapus</button>
+                        </div>
+                    </div>
+                `)
+                .join('') || '<p class="muted-text">Belum ada target mingguan.</p>';
+        }
     }
 
     function requireOwner() {
@@ -1294,6 +1792,66 @@
         }
     }
 
+    async function persistStudyPlan(nextStudyPlan) {
+        if (state.isServerMode) {
+            const res = await apiRequest('/api/portfolio/study', { method: 'PUT', json: nextStudyPlan });
+            state.data.studyPlan = res.studyPlan;
+        } else {
+            state.data.studyPlan = nextStudyPlan;
+            state.data.updatedAt = new Date().toISOString();
+            saveLocalPortfolioState();
+        }
+    }
+
+    async function saveStudyGoalFromStudio(event) {
+        event.preventDefault();
+        if (!requireOwner()) return;
+        const sp = cloneData(getStudyPlan());
+        sp.goalTitle = document.getElementById('s2-input-title').value.trim() || sp.goalTitle;
+        sp.deadlineDate = document.getElementById('s2-input-deadline').value.trim() || sp.deadlineDate;
+        sp.deadlineLabel = formatDeadlineLabel(sp.deadlineDate, '');
+        sp.targetLevel = document.getElementById('s2-input-level').value.trim() || sp.targetLevel;
+        sp.weeklyTargetHours = Math.max(1, Number(document.getElementById('s2-input-weekly').value) || 6);
+        try {
+            await persistStudyPlan(sp);
+            renderAll();
+            showToast('Target S2 diperbarui!', 'success');
+        } catch (err) {
+            showToast(err.message, 'error');
+        }
+    }
+
+    async function addStudyTaskFromStudio(event) {
+        event.preventDefault();
+        if (!requireOwner()) return;
+        const title = document.getElementById('s2-task-title').value.trim();
+        const duration = document.getElementById('s2-task-duration').value.trim() || '25 menit';
+        if (!title) return;
+        const sp = cloneData(getStudyPlan());
+        sp.weeklyTasks.push({ id: generateId('wt'), title, duration, category: 'Mingguan', done: false });
+        try {
+            await persistStudyPlan(sp);
+            event.target.reset();
+            renderAll();
+            showToast('Target mingguan ditambahkan!', 'success');
+        } catch (err) {
+            showToast(err.message, 'error');
+        }
+    }
+
+    async function deleteStudyTaskFromStudio(taskId) {
+        if (!requireOwner()) return;
+        const sp = cloneData(getStudyPlan());
+        sp.weeklyTasks = (sp.weeklyTasks || []).filter((t) => t.id !== taskId);
+        try {
+            await persistStudyPlan(sp);
+            renderAll();
+            showToast('Target mingguan dihapus.', 'success');
+        } catch (err) {
+            showToast(err.message, 'error');
+        }
+    }
+
     async function saveProfileFromStudio(event) {
         event.preventDefault();
         if (!requireOwner()) return;
@@ -1457,6 +2015,71 @@
         document.getElementById('btn-footer-publish').addEventListener('click', () => openOwnerStudio('publish'));
         document.getElementById('btn-add-project-inline').addEventListener('click', () => openOwnerStudio('projects'));
         document.getElementById('btn-add-cw-inline').addEventListener('click', () => openOwnerStudio('coursework'));
+        const editS2Inline = document.getElementById('btn-edit-s2-inline');
+        if (editS2Inline) editS2Inline.addEventListener('click', () => openOwnerStudio('study'));
+
+        const tasksContainer = document.getElementById('s2-weekly-tasks-list');
+        if (tasksContainer) {
+            tasksContainer.addEventListener('change', async (e) => {
+                const cb = e.target.closest('[data-study-task-id]');
+                if (!cb) return;
+                const taskId = cb.dataset.studyTaskId;
+                const checked = Boolean(cb.checked);
+                if (isOwner()) {
+                    const sp = cloneData(getStudyPlan());
+                    const target = sp.weeklyTasks.find((t) => t.id === taskId);
+                    if (target) target.done = checked;
+                    await persistStudyPlan(sp).catch(() => {});
+                } else {
+                    state.visitorChecks[taskId] = checked;
+                    try {
+                        localStorage.setItem(VISITOR_TASKS_KEY, JSON.stringify(state.visitorChecks));
+                    } catch (err) {
+                        // abaikan
+                    }
+                }
+                renderStudyPlanSection();
+                observeReveals();
+            });
+        }
+
+        document.querySelectorAll('.accordion-item').forEach((item) => {
+            if (item.tagName === 'DETAILS') return;
+            const trigger = item.querySelector('button, .accordion-trigger, .accordion-header');
+            if (!trigger) return;
+            const targetId = trigger.getAttribute('aria-controls');
+            const body = targetId ? document.getElementById(targetId) : item.querySelector('.accordion-body, .accordion-content');
+            const usesHiddenAttr = body ? body.hasAttribute('hidden') : false;
+            const usesHiddenCls = body ? body.classList.contains('hidden') : false;
+            trigger.addEventListener('click', () => {
+                const nextOpen = !item.classList.contains('open');
+                item.classList.toggle('open', nextOpen);
+                trigger.setAttribute('aria-expanded', String(nextOpen));
+                if (body) {
+                    if (usesHiddenAttr) body.hidden = !nextOpen;
+                    if (usesHiddenCls) body.classList.toggle('hidden', !nextOpen);
+                }
+            });
+        });
+
+        const noteMsgEl = document.getElementById('note-message');
+        const noteCountEl = document.getElementById('note-char-count');
+        if (noteMsgEl && noteCountEl) {
+            noteMsgEl.addEventListener('input', () => {
+                noteCountEl.textContent = `${noteMsgEl.value.length}/280`;
+            });
+        }
+        const guestNoteForm = document.getElementById('guest-note-form');
+        if (guestNoteForm) {
+            guestNoteForm.addEventListener('submit', handleGuestNoteSubmit);
+        }
+        const notesGridEl = document.getElementById('notes-grid');
+        if (notesGridEl) {
+            notesGridEl.addEventListener('click', (e) => {
+                const delBtn = e.target.closest('[data-del-note]');
+                if (delBtn) deleteGuestNote(delBtn.dataset.delNote);
+            });
+        }
 
         document.getElementById('owner-login-form').addEventListener('submit', async (e) => {
             e.preventDefault();
@@ -1481,6 +2104,44 @@
                     state.ownerSession = res.user;
                     localStorage.setItem(TOKEN_KEY, res.token);
                     localStorage.setItem(SESSION_KEY, JSON.stringify(res.user));
+                } else if (window.portfolioSupabase && window.portfolioSupabase.auth) {
+                    const cfg = getPortfolioSupabaseConfig();
+                    let authenticated = false;
+                    try {
+                        const { data, error } = await window.portfolioSupabase.auth.signInWithPassword({
+                            email: cfg.ownerEmail,
+                            password
+                        });
+                        if (!error && data && data.user) {
+                            if (cfg.ownerUid && data.user.id !== cfg.ownerUid) {
+                                throw new Error('Akun bukan owner terdaftar.');
+                            }
+                            authenticated = true;
+                            state.ownerSession = {
+                                username: OWNER_USERNAME,
+                                displayName: 'Amar',
+                                role: 'owner',
+                                via: 'supabase',
+                                uid: data.user.id
+                            };
+                        } else if (error) {
+                            const msg = String(error.message || '').toLowerCase();
+                            if (!msg.includes('fetch') && !msg.includes('network')) {
+                                throw new Error('Password owner salah.');
+                            }
+                        }
+                    } catch (authErr) {
+                        if (authErr && authErr.message === 'Password owner salah.') throw authErr;
+                        if (authErr && authErr.message === 'Akun bukan owner terdaftar.') throw authErr;
+                    }
+                    if (!authenticated) {
+                        const hash = await sha256Hex(password);
+                        if (hash !== OWNER_PASS_SHA256) {
+                            throw new Error('Password owner salah.');
+                        }
+                        state.ownerSession = { username: OWNER_USERNAME, displayName: 'Amar', role: 'owner' };
+                    }
+                    localStorage.setItem(SESSION_KEY, JSON.stringify(state.ownerSession));
                 } else {
                     const hash = await sha256Hex(password);
                     if (hash !== OWNER_PASS_SHA256) {
@@ -1505,6 +2166,9 @@
         document.getElementById('btn-owner-logout').addEventListener('click', async () => {
             if (state.isServerMode && state.token) {
                 await apiRequest('/api/auth/logout', { method: 'POST' }).catch(() => {});
+            }
+            if (window.portfolioSupabase && window.portfolioSupabase.auth) {
+                await window.portfolioSupabase.auth.signOut().catch(() => {});
             }
             state.token = null;
             state.ownerSession = null;
@@ -1627,6 +2291,17 @@
         });
 
         document.getElementById('studio-profile-form').addEventListener('submit', saveProfileFromStudio);
+        const s2GoalForm = document.getElementById('studio-s2-goal-form');
+        if (s2GoalForm) s2GoalForm.addEventListener('submit', saveStudyGoalFromStudio);
+        const s2TaskForm = document.getElementById('studio-s2-task-form');
+        if (s2TaskForm) s2TaskForm.addEventListener('submit', addStudyTaskFromStudio);
+        const s2StudioList = document.getElementById('studio-s2-tasks-list');
+        if (s2StudioList) {
+            s2StudioList.addEventListener('click', (e) => {
+                const delBtn = e.target.closest('[data-studio-del-s2-task]');
+                if (delBtn) deleteStudyTaskFromStudio(delBtn.dataset.studioDelS2Task);
+            });
+        }
         document.getElementById('btn-export-portfolio-json').addEventListener('click', exportPublishJson);
         document.getElementById('import-portfolio-json').addEventListener('change', (e) => {
             const f = e.target.files && e.target.files[0];
@@ -1662,9 +2337,35 @@
     // =====================================================
 
     async function init() {
+        setupThemeToggle();
         setupMotionAndScroll();
+        try {
+            const rawChecks = localStorage.getItem(VISITOR_TASKS_KEY);
+            if (rawChecks) state.visitorChecks = JSON.parse(rawChecks) || {};
+        } catch (err) {
+            state.visitorChecks = {};
+        }
         wireEvents();
         await ensureBackendDetected();
+
+        if (!state.isServerMode && window.portfolioSupabase && window.portfolioSupabase.auth) {
+            try {
+                const cfg = getPortfolioSupabaseConfig();
+                const { data } = await window.portfolioSupabase.auth.getSession();
+                const user = data && data.session && data.session.user;
+                if (user && (!cfg.ownerUid || user.id === cfg.ownerUid)) {
+                    state.ownerSession = {
+                        username: OWNER_USERNAME,
+                        displayName: 'Amar',
+                        role: 'owner',
+                        via: 'supabase',
+                        uid: user.id
+                    };
+                }
+            } catch (err) {
+                // abaikan
+            }
+        }
 
         if (state.isServerMode) {
             const savedToken = localStorage.getItem(TOKEN_KEY);

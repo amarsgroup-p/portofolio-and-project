@@ -149,10 +149,29 @@ function initPortfolio() {
     if ((!p.studyPlan || typeof p.studyPlan !== 'object') && seed && seed.studyPlan) {
         p.studyPlan = seed.studyPlan;
         dirty = true;
+    } else if (p.studyPlan && seed && seed.studyPlan) {
+        if (!p.studyPlan.journeyTitle && seed.studyPlan.journeyTitle) {
+            p.studyPlan.journeyTitle = seed.studyPlan.journeyTitle;
+            dirty = true;
+        }
+        if (!Array.isArray(p.studyPlan.milestones) && Array.isArray(seed.studyPlan.milestones)) {
+            p.studyPlan.milestones = seed.studyPlan.milestones;
+            dirty = true;
+        }
     }
     if (!Array.isArray(p.notes)) {
         p.notes = Array.isArray(seed && seed.notes) ? seed.notes : [];
         dirty = true;
+    } else if (Array.isArray(seed && seed.notes) && seed.notes.length > 1) {
+        const existingIds = new Set(p.notes.map((n) => n && n.id));
+        if (p.notes.length <= 1 && existingIds.has('note-welcome')) {
+            for (const sn of seed.notes) {
+                if (sn && !existingIds.has(sn.id)) {
+                    p.notes.push(sn);
+                    dirty = true;
+                }
+            }
+        }
     }
     if (dirty) {
         writeJsonAtomic(PORTFOLIO_DB_FILE, p);
@@ -1315,7 +1334,7 @@ async function handleApi(req, res, urlObj) {
         const body = await readJsonBody(req);
         const author = String((body && body.author) || '').trim().slice(0, 40);
         const tag = String((body && body.tag) || 'Semangat').trim().slice(0, 30) || 'Semangat';
-        const message = String((body && body.message) || '').trim().slice(0, 280);
+        const message = String((body && body.message) || '').trim().slice(0, 300);
         if (!author || !message) {
             return sendJson(res, 400, { error: 'Nama dan pesan wajib diisi.' });
         }

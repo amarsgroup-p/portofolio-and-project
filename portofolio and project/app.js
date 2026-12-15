@@ -8,7 +8,7 @@
     const SESSION_KEY = 'marbook_session';
     const THEME_KEY = 'amar_portfolio_theme';
     const VISITOR_TASKS_KEY = 'amar_s2_visitor_checks_v1';
-    const LOCAL_PORTFOLIO_KEY = 'amar_portfolio_local_v3';
+    const LOCAL_PORTFOLIO_KEY = 'amar_portfolio_local_v4';
     const LOCAL_FILES_DB = 'amar_portfolio_files_db';
 
     const DEFAULT_PORTFOLIO = {
@@ -111,6 +111,7 @@
             }
         ],
         studyPlan: {
+            journeyTitle: 'Kuliah S2 di Hungaria lewat Stipendium Hungaricum',
             goalTitle: 'Targetkan Stipendium Hungaricum siklus 2028.',
             goalSubtitle: 'Persiapan bahasa Inggris, riset kampus S2 Informatika di Hungaria, dan kelengkapan berkas beasiswa siklus 2028.',
             deadlineDate: '2028-01-15',
@@ -119,7 +120,15 @@
             prepBreakdown: '±27 minggu persiapan bahasa + ±8 minggu dokumen & aplikasi',
             targetLevel: 'B2 (IELTS 6.0+)',
             weeklyTargetHours: 6,
+            weeklyTargetLabel: 'Target: 6 jam belajar / minggu',
             officialUrl: 'https://stipendiumhungaricum.hu/',
+            milestones: [
+                { id: 'ms-1', label: 'Naik ke B2', dates: '15 Des – 21 Jun 27', status: 'current', nowText: 'kamu di sini' },
+                { id: 'ms-2', label: 'Tes resmi (IELTS 6.0)', dates: '21 Jun – 5 Jul 27', status: 'upcoming' },
+                { id: 'ms-3', label: 'Esai & dokumen', dates: '5 Jul – 16 Agu 27', status: 'upcoming' },
+            { id: 'ms-4', label: 'Kirim & wawancara', dates: '16 Agu – 15 Jan 28', status: 'upcoming' },
+                { id: 'ms-5', label: 'Lolos!', dates: 'Jan 2028', status: 'goal' }
+            ],
             weeklyTasks: [
                 { id: 'wt-1', title: 'Ikut Vocab Challenge & rangkum 20 kosakata akademik', duration: '25 menit', category: 'Vocab', done: false },
                 { id: 'wt-2', title: 'Latihan IELTS Reading 1 passage + evaluasi jawaban', duration: '45 menit', category: 'Reading', done: false },
@@ -193,11 +202,32 @@
         },
         notes: [
             {
-                id: 'note-welcome-amar',
+                id: 'note-welcome',
                 author: 'Amar',
-                tag: 'Target 2028',
-                message: 'Selamat datang di web portofolioku! Teman-teman yang mampir bebas ninggalin catatan, tips IELTS, atau semangat menuju S2 Hungaria di sini.',
-                created_at: '2026-12-15T10:00:00.000Z'
+                tag: 'Keep Going',
+                message: 'Selamat datang di Circle of Hope — Keep Going! Silakan tulis catatan, tips IELTS, atau semangat untuk perjalanan menuju S2 Hungaria di sini.',
+                created_at: '2026-12-15T10:57:00.000Z'
+            },
+            {
+                id: 'note-ex-1',
+                author: 'Raka · Informatika',
+                tag: 'Semangat S2',
+                message: 'Gas terus Mar! Konsisten 20 vocabulary per hari + reading BBC udah cukup banget bikin skor naik bertahap menuju IELTS 6.5.',
+                created_at: '2026-12-15T11:20:00.000Z'
+            },
+            {
+                id: 'note-ex-2',
+                author: 'Nadia · Pejuang Beasiswa',
+                tag: 'Tips Belajar',
+                message: 'Tips Stipendium Hungaricum: mulai riset prodi S2 di ELTE atau BME Budapest lalu kaitkan dengan project coding Marbook di Motivation Letter!',
+                created_at: '2026-12-15T11:45:00.000Z'
+            },
+            {
+                id: 'note-ex-3',
+                author: 'Dimas',
+                tag: 'Keep Going',
+                message: 'Keep going Amar! Semoga 2028 lolos beasiswa full-funded ke Hungaria. Jangan lupa jaga ritme kuliah dan istirahat juga.',
+                created_at: '2026-12-15T12:10:00.000Z'
             }
         ],
         files: []
@@ -715,7 +745,6 @@
             baseData.notes = cloneData(DEFAULT_PORTFOLIO.notes);
         }
         state.data = baseData;
-        await syncNotesFromSupabaseIfAvailable();
     }
 
     async function getPortfolioFileBlob(fileId) {
@@ -932,6 +961,7 @@
             learnTopics: Array.isArray(sp.learnTopics) && sp.learnTopics.length ? sp.learnTopics : def.learnTopics,
             documentsChecklist: Array.isArray(sp.documentsChecklist) && sp.documentsChecklist.length ? sp.documentsChecklist : def.documentsChecklist,
             budgetItems: Array.isArray(sp.budgetItems) && sp.budgetItems.length ? sp.budgetItems : def.budgetItems,
+            milestones: Array.isArray(sp.milestones) && sp.milestones.length ? sp.milestones : def.milestones,
             learningSources: Array.isArray(sp.learningSources) && sp.learningSources.length ? sp.learningSources : def.learningSources
         };
     }
@@ -963,17 +993,62 @@
         setEl('s2-prep-weeks', String(sp.prepWeeks || 35));
         setEl('s2-prep-breakdown', sp.prepBreakdown || '');
         setEl('s2-target-level', sp.targetLevel || 'B2 (IELTS 6.0+)');
-        setEl('s2-deadline-label', formatDeadlineLabel(sp.deadlineDate, sp.deadlineLabel));
-        setEl('s2-weekly-target', `Target: ${sp.weeklyTargetHours || 6} jam belajar`);
+        const deadlineText = formatDeadlineLabel(sp.deadlineDate, sp.deadlineLabel);
+        setEl('s2-deadline-label', deadlineText);
+        setEl('s2-weekly-target', sp.weeklyTargetLabel || `Target: ${sp.weeklyTargetHours || 6} jam belajar / minggu`);
+
+        setEl('coh-journey-title', sp.journeyTitle || sp.goalTitle || 'Kuliah S2 di Hungaria lewat Stipendium Hungaricum');
+        setEl('coh-pill-level', `Target ${sp.targetLevel || 'B2 IELTS 6.0+'}`);
+        setEl('coh-pill-deadline', `Deadline ${deadlineText}`);
+        setEl('coh-pill-weeks', `± ${weeksLeft} minggu lagi`);
 
         const officialLink = document.getElementById('s2-official-link');
         if (officialLink) {
-            officialLink.href = safeHref(sp.officialUrl) || 'https://stipendiumhungaricum.hu/';
+            officialLink.href = safeHref(sp.officialScholarshipUrl || sp.officialUrl) || 'https://stipendiumhungaricum.hu/';
         }
 
         const tasks = sp.weeklyTasks || [];
         const doneCount = tasks.filter((t) => isTaskChecked(t)).length;
         setEl('s2-weekly-progress', `${doneCount} dari ${tasks.length} target selesai`);
+
+        // Render Circle of Hope Milestone Stepper & Bento Summary
+        const milestones = Array.isArray(sp.milestones) && sp.milestones.length ? sp.milestones : DEFAULT_PORTFOLIO.studyPlan.milestones;
+        const timelineEl = document.getElementById('coh-timeline');
+        if (timelineEl) {
+            timelineEl.innerHTML = milestones.map((ms, idx) => {
+                const isCurrent = ms.status === 'current';
+                const isGoal = ms.status === 'goal';
+                const nodeSymbol = isGoal ? '★' : String(idx + 1);
+                return `
+                    <div class="coh-stage ${isCurrent ? 'is-current' : ''} ${isGoal ? 'is-goal' : ''}">
+                        <span class="coh-node mono" aria-hidden="true">${nodeSymbol}</span>
+                        <div>
+                            <div class="coh-stage-label">${escapeHtml(ms.label || '')}</div>
+                            ${ms.dates ? `<div class="coh-stage-dates mono">${escapeHtml(ms.dates)}</div>` : ''}
+                            ${isCurrent ? `<span class="coh-now-tag">${escapeHtml(ms.nowText || 'kamu di sini')}</span>` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        const phasesOnly = milestones.filter((m) => m.status !== 'goal');
+        const activePhase = phasesOnly.find((m) => m.status === 'current') || phasesOnly[0];
+        const monthUpper = new Date().toLocaleDateString('id-ID', { month: 'long' }).toUpperCase();
+        setEl('coh-year-flow', phasesOnly.map((m) => m.label).join(' → '));
+        setEl('coh-year-sub', `${phasesOnly.length} fase dalam strategimu`);
+        setEl('coh-month-kicker', `BULAN INI · ${monthUpper}`);
+        setEl('coh-month-title', activePhase ? `Fase ${activePhase.label}` : 'Fase Persiapan');
+        setEl('coh-weekly-count', `${doneCount} dari ${tasks.length} target selesai`);
+
+        const nextTask = tasks.find((t) => !isTaskChecked(t));
+        if (nextTask) {
+            setEl('coh-today-title', nextTask.title || nextTask.text || 'Fokus belajar bahasa');
+            setEl('coh-today-meta', nextTask.duration || 'Target minggu ini');
+        } else {
+            setEl('coh-today-title', 'Semua target minggu ini selesai!');
+            setEl('coh-today-meta', 'Keep going — siap lanjut fase berikutnya');
+        }
 
         const tasksListEl = document.getElementById('s2-weekly-tasks-list');
         if (tasksListEl) {
@@ -1037,12 +1112,12 @@
                 return `
                     <a href="${escapeHtml(href)}" target="_blank" rel="noopener" class="tech-card resource-card reveal" style="--stagger: ${Math.min(idx * 70, 280)}ms">
                         <div class="resource-top">
-                            <span class="resource-badge">${escapeHtml(src.badge || 'WEB')}</span>
+                            <span class="resource-badge">${escapeHtml(src.code || src.badge || 'WEB')}</span>
                             ${src.focus ? `<span class="badge badge-neutral">${escapeHtml(src.focus)}</span>` : ''}
                         </div>
                         <h4 class="resource-title">${escapeHtml(src.name || '')}</h4>
                         <p class="muted-text">${escapeHtml(src.description || '')}</p>
-                        <span class="muted-xs mono">Buka website -></span>
+                        <span class="muted-xs mono">${escapeHtml(src.buttonLabel || 'Buka website')} -></span>
                     </a>
                 `;
             }).join('');
@@ -1143,8 +1218,8 @@
         const tagInput = document.getElementById('note-tag');
         const msgInput = document.getElementById('note-message');
         const author = (authorInput.value || '').trim().slice(0, 40);
-        const tag = (tagInput.value || 'Semangat').trim().slice(0, 30);
-        const message = (msgInput.value || '').trim().slice(0, 280);
+        const tag = (tagInput.value || 'Keep Going').trim().slice(0, 30);
+        const message = (msgInput.value || '').trim().slice(0, 300);
 
         if (!author || !message) {
             showToast('Isi nama dan pesan kamu dulu ya.', 'error');
@@ -1184,7 +1259,7 @@
 
             msgInput.value = '';
             const countEl = document.getElementById('note-char-count');
-            if (countEl) countEl.textContent = '0/280';
+            if (countEl) countEl.textContent = '0 / 300';
             renderNotesSection();
             observeReveals();
             showToast('Catatan berhasil ditempel!', 'success');
@@ -1534,10 +1609,10 @@
             const el = document.getElementById(id);
             if (el) el.value = val;
         };
-        setVal('s2-input-title', sp.goalTitle || '');
+        setVal('s2-input-title', sp.journeyTitle || sp.goalTitle || '');
         setVal('s2-input-deadline', sp.deadlineDate || '2028-01-15');
         setVal('s2-input-level', sp.targetLevel || 'B2 (IELTS 6.0+)');
-        setVal('s2-input-weekly', String(sp.weeklyTargetHours || 6));
+        setVal('s2-input-weekly', sp.weeklyTargetLabel || `Target: ${sp.weeklyTargetHours || 6} jam belajar / minggu`);
     }
 
     function populateStudioProfileForm() {
@@ -1807,11 +1882,24 @@
         event.preventDefault();
         if (!requireOwner()) return;
         const sp = cloneData(getStudyPlan());
-        sp.goalTitle = document.getElementById('s2-input-title').value.trim() || sp.goalTitle;
+        const nextTitle = document.getElementById('s2-input-title').value.trim();
+        if (nextTitle) {
+            sp.journeyTitle = nextTitle;
+            sp.goalTitle = nextTitle;
+        }
         sp.deadlineDate = document.getElementById('s2-input-deadline').value.trim() || sp.deadlineDate;
         sp.deadlineLabel = formatDeadlineLabel(sp.deadlineDate, '');
         sp.targetLevel = document.getElementById('s2-input-level').value.trim() || sp.targetLevel;
-        sp.weeklyTargetHours = Math.max(1, Number(document.getElementById('s2-input-weekly').value) || 6);
+        const weeklyRaw = document.getElementById('s2-input-weekly').value.trim();
+        if (weeklyRaw) {
+            const parsedNum = Number(weeklyRaw);
+            if (Number.isFinite(parsedNum) && parsedNum > 0) {
+                sp.weeklyTargetHours = parsedNum;
+                sp.weeklyTargetLabel = `Target: ${parsedNum} jam belajar / minggu`;
+            } else {
+                sp.weeklyTargetLabel = weeklyRaw;
+            }
+        }
         try {
             await persistStudyPlan(sp);
             renderAll();
@@ -2017,6 +2105,8 @@
         document.getElementById('btn-add-cw-inline').addEventListener('click', () => openOwnerStudio('coursework'));
         const editS2Inline = document.getElementById('btn-edit-s2-inline');
         if (editS2Inline) editS2Inline.addEventListener('click', () => openOwnerStudio('study'));
+        const cohEditBtn = document.getElementById('btn-coh-edit-goal');
+        if (cohEditBtn) cohEditBtn.addEventListener('click', () => openOwnerStudio('study'));
 
         const tasksContainer = document.getElementById('s2-weekly-tasks-list');
         if (tasksContainer) {
@@ -2066,7 +2156,23 @@
         const noteCountEl = document.getElementById('note-char-count');
         if (noteMsgEl && noteCountEl) {
             noteMsgEl.addEventListener('input', () => {
-                noteCountEl.textContent = `${noteMsgEl.value.length}/280`;
+                noteCountEl.textContent = `${noteMsgEl.value.length} / 300`;
+            });
+        }
+        const noteSamplesEl = document.getElementById('note-quick-samples');
+        if (noteSamplesEl && noteMsgEl) {
+            noteSamplesEl.addEventListener('click', (e) => {
+                const chip = e.target.closest('[data-note-sample]');
+                if (!chip) return;
+                noteMsgEl.value = chip.dataset.noteSample || '';
+                if (noteCountEl) noteCountEl.textContent = `${noteMsgEl.value.length} / 300`;
+                const tagSelect = document.getElementById('note-tag');
+                if (tagSelect && chip.dataset.noteTag) {
+                    tagSelect.value = chip.dataset.noteTag;
+                }
+                const authorEl = document.getElementById('note-author');
+                if (authorEl && !authorEl.value.trim()) authorEl.focus();
+                else noteMsgEl.focus();
             });
         }
         const guestNoteForm = document.getElementById('guest-note-form');
@@ -2336,21 +2442,12 @@
     // Inisialisasi
     // =====================================================
 
-    async function init() {
-        setupThemeToggle();
-        setupMotionAndScroll();
-        try {
-            const rawChecks = localStorage.getItem(VISITOR_TASKS_KEY);
-            if (rawChecks) state.visitorChecks = JSON.parse(rawChecks) || {};
-        } catch (err) {
-            state.visitorChecks = {};
-        }
-        wireEvents();
-        await ensureBackendDetected();
-
-        if (!state.isServerMode && window.portfolioSupabase && window.portfolioSupabase.auth) {
+    async function hydrateSupabaseInBackground() {
+        if (state.isServerMode || !window.portfolioSupabase) return;
+        const cfg = getPortfolioSupabaseConfig();
+        let ownerChanged = false;
+        if (!state.ownerSession && window.portfolioSupabase.auth) {
             try {
-                const cfg = getPortfolioSupabaseConfig();
                 const { data } = await window.portfolioSupabase.auth.getSession();
                 const user = data && data.session && data.session.user;
                 if (user && (!cfg.ownerUid || user.id === cfg.ownerUid)) {
@@ -2361,11 +2458,34 @@
                         via: 'supabase',
                         uid: user.id
                     };
+                    ownerChanged = true;
                 }
             } catch (err) {
                 // abaikan
             }
         }
+        await syncNotesFromSupabaseIfAvailable();
+        if (ownerChanged) {
+            renderAll();
+        } else {
+            renderNotesSection();
+            observeReveals();
+        }
+    }
+
+    async function init() {
+        setupThemeToggle();
+        setupMotionAndScroll();
+        try {
+            const rawChecks = localStorage.getItem(VISITOR_TASKS_KEY);
+            if (rawChecks) state.visitorChecks = JSON.parse(rawChecks) || {};
+        } catch (err) {
+            state.visitorChecks = {};
+        }
+        wireEvents();
+        renderAll();
+
+        await ensureBackendDetected();
 
         if (state.isServerMode) {
             const savedToken = localStorage.getItem(TOKEN_KEY);
@@ -2396,6 +2516,13 @@
 
         await loadPortfolioData();
         renderAll();
+
+        if (!state.isServerMode) {
+            hydrateSupabaseInBackground();
+            window.addEventListener('portfolio-supabase-ready', () => {
+                hydrateSupabaseInBackground();
+            });
+        }
     }
 
     if (document.readyState === 'loading') {

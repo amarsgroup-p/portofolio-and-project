@@ -28,6 +28,16 @@
     --glow-1-bg: rgba(26, 119, 241, 0.22);
     --glow-2-bg: rgba(56, 189, 248, 0.14);
     --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.55);
+    --coh-badge-bg: rgba(250, 204, 21, 0.22);
+    --coh-badge-text: #fde68a;
+    --coh-amber-bg: rgba(245, 158, 11, 0.12);
+    --coh-amber-border: rgba(245, 158, 11, 0.34);
+    --coh-rose-bg: rgba(236, 72, 153, 0.11);
+    --coh-rose-border: rgba(236, 72, 153, 0.3);
+    --coh-focus-bg: linear-gradient(145deg, rgba(26, 119, 241, 0.22), rgba(13, 19, 34, 0.96));
+    --coh-focus-text: #f8fafc;
+    --coh-focus-sub: #cbd5e1;
+    --coh-focus-border: rgba(56, 189, 248, 0.45);
     --radius: 14px;
     --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
     --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
@@ -35,7 +45,7 @@
 }
 
 /* Light Mode Theme (Clean Academic + Navy/Blue Accent) */
-[data-theme="light"] {
+html[data-theme="light"] {
     --bg-base: #f4f6fb;
     --bg-elevated: #ffffff;
     --bg-card: rgba(255, 255, 255, 0.96);
@@ -65,6 +75,16 @@
     --glow-1-bg: rgba(26, 119, 241, 0.12);
     --glow-2-bg: rgba(56, 189, 248, 0.12);
     --shadow-lg: 0 14px 36px rgba(15, 23, 42, 0.1);
+    --coh-badge-bg: #fde68a;
+    --coh-badge-text: #0f172a;
+    --coh-amber-bg: #fef3c7;
+    --coh-amber-border: rgba(217, 119, 6, 0.3);
+    --coh-rose-bg: #fdf2f8;
+    --coh-rose-border: rgba(219, 39, 119, 0.24);
+    --coh-focus-bg: #0f172a;
+    --coh-focus-text: #ffffff;
+    --coh-focus-sub: #cbd5e1;
+    --coh-focus-border: #0f172a;
 }
 
 *,
@@ -718,8 +738,245 @@ code {
 }
 
 /* =====================================================
-   Target S2 Hungaria & Weekly Planner
+   Circle of Hope - Keep Going! & Target S2 Hungaria
    ===================================================== */
+
+.coh-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.coh-badge-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--coh-badge-bg);
+    color: var(--coh-badge-text);
+    border: 1px solid var(--coh-amber-border);
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+}
+
+.coh-journey-card {
+    margin-bottom: 18px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.coh-kicker {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    color: var(--accent-cyan);
+    margin-bottom: 6px;
+}
+
+.coh-journey-title {
+    font-size: clamp(22px, 2.8vw, 30px);
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 12px;
+}
+
+.coh-pills-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.coh-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-surface-soft);
+    color: var(--text-primary);
+}
+
+.coh-pill-solid {
+    background: var(--coh-focus-bg);
+    color: var(--coh-focus-text);
+    border-color: var(--coh-focus-border);
+}
+
+.coh-timeline {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+    position: relative;
+    padding: 4px 0;
+}
+
+.coh-timeline::before {
+    content: "";
+    position: absolute;
+    top: 17px;
+    left: 24px;
+    right: 24px;
+    height: 2px;
+    background: var(--border-strong);
+    z-index: 0;
+}
+
+.coh-stage {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+}
+
+.coh-node {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--bg-elevated);
+    border: 2px solid var(--border-strong);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--text-secondary);
+}
+
+.coh-stage.is-current .coh-node {
+    background: var(--coh-badge-bg);
+    color: var(--coh-badge-text);
+    border-color: var(--warning);
+    box-shadow: 0 0 0 4px var(--warning-soft);
+}
+
+.coh-stage.is-goal .coh-node {
+    background: var(--coh-rose-bg);
+    border-color: var(--coh-rose-border);
+    color: var(--accent-cyan);
+}
+
+.coh-stage-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.3;
+}
+
+.coh-stage-dates {
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+.coh-now-tag {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--coh-badge-bg);
+    color: var(--coh-badge-text);
+    border: 1px solid var(--coh-amber-border);
+}
+
+.coh-bento-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.coh-bento-card {
+    background: var(--bg-surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 130px;
+}
+
+.coh-card-amber {
+    background: var(--coh-amber-bg);
+    border-color: var(--coh-amber-border);
+}
+
+.coh-card-rose {
+    background: var(--coh-rose-bg);
+    border-color: var(--coh-rose-border);
+}
+
+.coh-card-focus {
+    background: var(--coh-focus-bg);
+    border-color: var(--coh-focus-border);
+    color: var(--coh-focus-text);
+}
+
+.coh-bento-kicker {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+}
+
+.coh-card-focus .coh-bento-kicker {
+    color: var(--coh-focus-sub);
+}
+
+.coh-bento-main {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--text-primary);
+}
+
+.coh-card-amber .coh-bento-main,
+.coh-card-rose .coh-bento-main {
+    color: var(--text-primary);
+}
+
+.coh-card-focus .coh-bento-main {
+    color: var(--coh-focus-text);
+}
+
+.coh-bento-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.coh-card-focus .coh-bento-sub {
+    color: var(--coh-focus-sub);
+}
+
+.coh-bento-link {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--accent-blue);
+    margin-top: auto;
+}
+
+.coh-card-focus .coh-bento-link {
+    color: var(--accent-cyan);
+}
+
+.coh-bento-link:hover {
+    text-decoration: underline;
+}
+
+.coh-footer-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
 
 .s2-top-grid {
     display: grid;
@@ -1399,6 +1656,31 @@ code {
     gap: 10px;
 }
 
+.note-samples {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.note-sample-chip {
+    background: var(--bg-surface-soft);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.note-sample-chip:hover {
+    border-color: var(--border-strong);
+    color: var(--accent-cyan);
+    background: var(--accent-cyan-soft);
+}
+
 .notes-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
@@ -1949,9 +2231,38 @@ code {
     .weekly-strip {
         grid-template-columns: repeat(4, minmax(0, 1fr));
     }
+
+    .coh-bento-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .coh-timeline {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding-left: 6px;
+    }
+
+    .coh-timeline::before {
+        top: 16px;
+        bottom: 16px;
+        left: 18px;
+        right: auto;
+        width: 2px;
+        height: auto;
+    }
+
+    .coh-stage {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+    }
 }
 
 @media (max-width: 760px) {
+    .coh-bento-grid {
+        grid-template-columns: 1fr;
+    }
     .site-nav {
         display: none;
         position: absolute;

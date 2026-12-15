@@ -38,7 +38,7 @@
 
             <nav id="site-nav" class="site-nav" aria-label="Navigasi Utama">
                 <a href="#overview" class="nav-link active" data-section="overview">Beranda</a>
-                <a href="#target-s2" class="nav-link" data-section="target-s2">Target S2</a>
+                <a href="#target-s2" class="nav-link" data-section="target-s2">Circle of Hope</a>
                 <a href="#projects" class="nav-link" data-section="projects">Project</a>
                 <a href="#coursework" class="nav-link" data-section="coursework">Tugas</a>
                 <a href="#notes" class="nav-link" data-section="notes">Catatan</a>
@@ -109,7 +109,7 @@
                     </p>
 
                     <div class="hero-cta hero-anim" style="--delay: 220ms">
-                        <a href="#target-s2" class="btn btn-primary">Roadmap S2 Hungaria</a>
+                        <a href="#target-s2" class="btn btn-primary">Circle of Hope</a>
                         <button type="button" id="btn-open-marbook-hero" class="btn btn-accent">
                             <span>Masuk Marbook</span>
                             <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -165,18 +165,62 @@
             </div>
         </section>
 
-        <!-- Target S2 Hungaria, Weekly Planner & Sumber Belajar -->
+        <!-- Circle of Hope — Keep Going! (Target S2 Hungaria, Weekly Planner & Sumber Belajar) -->
         <section id="target-s2" class="section">
             <div class="container">
                 <div class="section-head reveal">
                     <div>
-                        <span class="eyebrow mono">// 01. PETA MIMPI S2 LUAR NEGERI</span>
-                        <h2>Target S2 Hungaria &amp; Jadwal Belajar</h2>
+                        <span class="eyebrow coh-eyebrow mono"><span class="coh-badge-pill">COH</span> Circle of Hope — Keep Going!</span>
+                        <h2>Roadmap S2 Hungaria &amp; Jadwal Belajar</h2>
                     </div>
                     <button type="button" id="btn-edit-s2-inline" class="btn btn-primary btn-sm hidden">Kelola Target S2</button>
                 </div>
 
-                <!-- Grid Target Utama + Minggu Ini (Terinspirasi Peta Mimpi) -->
+                <!-- Kartu Utama Circle of Hope (Terinspirasi Peta Mimpi / Circle of Hope) -->
+                <div class="tech-card coh-journey-card reveal">
+                    <div class="coh-header">
+                        <span class="coh-kicker mono">TUJUANMU · CIRCLE OF HOPE — KEEP GOING!</span>
+                        <h3 id="coh-journey-title" class="coh-journey-title">Kuliah S2 di Hungaria lewat Stipendium Hungaricum</h3>
+                        <div class="coh-pills-row">
+                            <span id="coh-pill-level" class="coh-pill mono">Target B2 IELTS 6.0+</span>
+                            <span id="coh-pill-deadline" class="coh-pill mono">Deadline 15 Jan 2028</span>
+                            <span id="coh-pill-weeks" class="coh-pill coh-pill-solid mono">&plusmn; 57 minggu lagi</span>
+                        </div>
+                    </div>
+
+                    <div id="coh-timeline" class="coh-timeline" aria-label="Linimasa Fase Persiapan S2"></div>
+
+                    <div class="coh-bento-grid">
+                        <div class="coh-bento-card">
+                            <span class="coh-bento-kicker mono">SETAHUN KE DEPAN</span>
+                            <p id="coh-year-flow" class="coh-bento-main">Naik ke B2 &rarr; Tes resmi (IELTS 6.0) &rarr; Esai &amp; dokumen &rarr; Kirim &amp; wawancara</p>
+                            <span id="coh-year-sub" class="coh-bento-sub">4 fase dalam strategimu</span>
+                        </div>
+                        <div class="coh-bento-card coh-card-amber">
+                            <span id="coh-month-kicker" class="coh-bento-kicker mono">BULAN INI · DESEMBER</span>
+                            <p id="coh-month-title" class="coh-bento-main">Fase Naik ke B2</p>
+                            <span class="coh-bento-sub">Keep going — konsisten tiap minggu</span>
+                        </div>
+                        <div class="coh-bento-card coh-card-rose">
+                            <span class="coh-bento-kicker mono">MINGGU INI</span>
+                            <p id="coh-weekly-count" class="coh-bento-main">0 dari 4 target selesai</p>
+                            <a href="#s2-weekly-panel" class="coh-bento-link">Lihat target &darr;</a>
+                        </div>
+                        <div class="coh-bento-card coh-card-focus">
+                            <span class="coh-bento-kicker mono">HARI INI</span>
+                            <p id="coh-today-title" class="coh-bento-main">Latihan 20 Vocabulary Akademik</p>
+                            <span id="coh-today-meta" class="coh-bento-sub">&plusmn;20 menit</span>
+                            <a href="#s2-weekly-panel" class="coh-bento-link">Kerjakan sekarang &rarr;</a>
+                        </div>
+                    </div>
+
+                    <div class="coh-footer-actions">
+                        <a href="#s2-strategy-details" class="btn btn-primary btn-sm">Lihat strategi lengkap &rarr;</a>
+                        <button type="button" id="btn-coh-edit-goal" class="btn btn-ghost btn-sm">Ubah tujuan</button>
+                    </div>
+                </div>
+
+                <!-- Grid Target Utama + Minggu Ini (Detail & Weekly Planner) -->
                 <div class="s2-top-grid">
                     <div class="tech-card s2-goal-card reveal">
                         <div class="s2-card-badge mono">TARGET BEASISWA · HUNGARIA</div>
@@ -210,7 +254,7 @@
                         </div>
                     </div>
 
-                    <div class="tech-card s2-weekly-card reveal">
+                    <div id="s2-weekly-panel" class="tech-card s2-weekly-card reveal">
                         <div class="s2-weekly-head">
                             <h3>Minggu Ini</h3>
                             <span id="s2-weekly-progress" class="badge badge-done mono">0 / 0 selesai</span>
@@ -226,7 +270,7 @@
                 </div>
 
                 <!-- Rencana Lengkap (Accordion Ringkas) -->
-                <div class="s2-accordions reveal">
+                <div id="s2-strategy-details" class="s2-accordions reveal">
                     <details class="tech-card accordion-item" open>
                         <summary class="accordion-trigger">
                             <span>Apa Saja yang Perlu Dipelajari (Bahasa Inggris &amp; Akademik)</span>
@@ -360,13 +404,13 @@
             </div>
         </section>
 
-        <!-- Catatan Teman / Guestbook Notes -->
+        <!-- Catatan Teman / Circle of Hope - Keep Going! -->
         <section id="notes" class="section">
             <div class="container">
                 <div class="section-head reveal">
                     <div>
-                        <span class="eyebrow mono">// 05. CIRCLE OF SUPPORT</span>
-                        <h2>Catatan dari Teman-Teman</h2>
+                        <span class="eyebrow coh-eyebrow mono"><span class="coh-badge-pill">COH</span> // 05. CIRCLE OF HOPE — KEEP GOING!</span>
+                        <h2>Circle of Hope — Keep Going!</h2>
                     </div>
                     <span id="notes-sync-hint" class="muted-xs mono">Terbuka untuk pengunjung</span>
                 </div>
@@ -374,16 +418,17 @@
                 <div class="notes-layout">
                     <form id="guest-note-form" class="tech-card note-composer reveal">
                         <h3>Tulis Catatan</h3>
-                        <p class="muted-text">Teman atau pengunjung bisa meninggalkan pesan, tips belajar, atau semangat S2.</p>
+                        <p class="muted-text">Teman atau pengunjung bisa meninggalkan catatan, tips belajar IELTS, atau semangat menuju S2 Hungaria.</p>
                         <div class="form-grid-2">
                             <div class="field-group">
                                 <label for="note-author">Nama Kamu</label>
-                                <input type="text" id="note-author" maxlength="40" placeholder="Contoh: Budi" required>
+                                <input type="text" id="note-author" maxlength="40" placeholder="Contoh: Raka / Nadia" required>
                             </div>
                             <div class="field-group">
                                 <label for="note-tag">Kategori</label>
                                 <select id="note-tag">
                                     <option value="Semangat S2">Semangat S2</option>
+                                    <option value="Keep Going">Keep Going</option>
                                     <option value="Tips Belajar">Tips Belajar</option>
                                     <option value="Saran Project">Saran Project</option>
                                     <option value="Catatan Kuliah">Catatan Kuliah</option>
@@ -392,7 +437,13 @@
                         </div>
                         <div class="field-group">
                             <label for="note-message">Pesan / Catatan</label>
-                            <textarea id="note-message" rows="3" maxlength="300" placeholder="Tulis pesan singkat (maks. 300 karakter)..." required></textarea>
+                            <textarea id="note-message" rows="3" maxlength="300" placeholder="Tulis catatan atau semangat (maks. 300 karakter)..." required></textarea>
+                        </div>
+                        <div id="note-quick-samples" class="note-samples" aria-label="Contoh cepat catatan">
+                            <span class="muted-xs mono">Contoh:</span>
+                            <button type="button" class="note-sample-chip" data-note-sample="Keep going Amar! Semoga 2028 tembus Stipendium Hungaricum &amp; lolos IELTS 6.5+!" data-note-tag="Keep Going">Keep Going S2!</button>
+                            <button type="button" class="note-sample-chip" data-note-sample="Tips: cicil Motivation Letter dan riset kurikulum ELTE/BME Budapest dari sekarang ya." data-note-tag="Tips Belajar">Tips Hungaria</button>
+                            <button type="button" class="note-sample-chip" data-note-sample="Keren web portofolio &amp; arsip Marbook-nya, lanjut terus bikin project seru!" data-note-tag="Saran Project">Apresiasi Project</button>
                         </div>
                         <div class="note-form-footer">
                             <span id="note-char-count" class="muted-xs mono">0 / 300</span>
@@ -858,8 +909,8 @@
 
     <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="./supabase-config.js"></script>
     <script src="./app.js"></script>
+    <script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onload="window.__initPortfolioSupabase && window.__initPortfolioSupabase()"></script>
 </body>
 </html>

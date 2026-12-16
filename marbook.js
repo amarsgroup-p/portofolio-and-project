@@ -2,7 +2,8 @@
     'use strict';
 
     const DB_NAME = 'marbook_db';
-    const DB_VERSION = 1;
+    const DB_VERSION = 2;
+    const STUDY_NOTES_FOLDER = 'study-notes';
     const SESSION_KEY = 'marbook_session';
     const TOKEN_KEY = 'marbook_token';
     const PROFILES_KEY = 'marbook_profiles';
@@ -92,9 +93,10 @@
         courses: [],
         assignments: [],
         files: [],
+        notes: [],
         logs: [],
-        activeTab: 'feed',          // 'feed' | 'assignments' | 'files' | 'courses' | 'logs'
-        composerMode: 'assignment', // 'assignment' | 'file'
+        activeTab: 'feed',          // 'feed' | 'assignments' | 'files' | 'courses' | 'notes' | 'logs'
+        composerMode: 'assignment', // 'assignment' | 'file' | 'note'
         selectedCourseId: 'all',
         selectedStatus: 'all',
         fileTypeFilter: 'all',
@@ -276,6 +278,61 @@
         return sbFileFromRow(data || row);
     }
 
+    async function sbLoadStudyNotes(sb, cfg) {
+        try {
+            const { data: listData, error: listErr } = await sb.storage
+                .from(cfg.bucket)
+                .list(STUDY_NOTES_FOLDER, { limit: 200, sortBy: { column: 'created_at', order: 'desc' } });
+            if (listErr || !Array.isArray(listData)) return [];
+            const jsonFiles = listData.filter((f) => f && f.name && f.name.endsWith('.json') && !f.name.startsWith('.'));
+            if (!jsonFiles.length) return [];
+            const loaded = await Promise.all(
+                jsonFiles.map(async (f) => {
+                    const fullPath = `${STUDY_NOTES_FOLDER}/${f.name}`;
+                    try {
+                        const { data, error } = await sb.storage.from(cfg.bucket).download(fullPath);
+                        if (!error && data) {
+                            return JSON.parse(await data.text());
+                        }
+                        const pub = sb.storage.from(cfg.bucket).getPublicUrl(fullPath);
+                        const pubUrl = pub && pub.data && pub.data.publicUrl;
+                        if (pubUrl) {
+                            const res = await fetch(pubUrl, { cache: 'no-store' });
+                            if (res.ok) return await res.json();
+                        }
+                    } catch (err) {
+                        // skip unreadable note
+                    }
+                    return null;
+                })
+            );
+            return loaded
+                .filter((n) => n && n.id && n.title)
+                .filter((n) => isOwner() || n.visibility !== 'private');
+        } catch (err) {
+            return [];
+        }
+    }
+
+    async function sbSaveStudyNote(noteObj) {
+        const sb = getSupabaseClient();
+        const cfg = getMarbookConfig();
+        const fullPath = `${STUDY_NOTES_FOLDER}/${noteObj.id}.json`;
+        const blob = new Blob([JSON.stringify(noteObj)], { type: 'application/json' });
+        const { error } = await sb.storage
+            .from(cfg.bucket)
+            .upload(fullPath, blob, { contentType: 'application/json', upsert: true });
+        if (error) throw new Error('Storage upload failed: ' + error.message);
+        return noteObj;
+    }
+
+    async function sbDeleteStudyNote(noteId) {
+        const sb = getSupabaseClient();
+        const cfg = getMarbookConfig();
+        const { error } = await sb.storage.from(cfg.bucket).remove([`${STUDY_NOTES_FOLDER}/${noteId}.json`]);
+        if (error) throw new Error('Storage delete failed: ' + error.message);
+    }
+
     // =====================================================
     // IndexedDB Fallback Layer (when opened via file://)
     // =====================================================
@@ -301,6 +358,9 @@
                 }
                 if (!db.objectStoreNames.contains('files')) {
                     db.createObjectStore('files', { keyPath: 'id' });
+                }
+                if (!db.objectStoreNames.contains('notes')) {
+                    db.createObjectStore('notes', { keyPath: 'id' });
                 }
             };
 
@@ -790,6 +850,7 @@
                 state.courses = data.courses || [];
                 state.assignments = data.assignments || [];
                 state.files = data.files || [];
+                state.notes = data.studyNotes || [];
                 state.diskInfo = data.disk || null;
                 if (isOwner()) {
                     await loadLogsFromStore();
@@ -801,10 +862,12 @@
 
             if (IS_SUPABASE_MODE) {
                 const sb = getSupabaseClient();
-                const [coursesRes, tasksRes, filesRes] = await Promise.all([
+                const cfg = getMarbookConfig();
+                const [coursesRes, tasksRes, filesRes, studyNotes] = await Promise.all([
                     sb.from('courses').select('*').order('created_at', { ascending: true }),
                     sb.from('assignments').select('*').order('created_at', { ascending: false }),
-                    sb.from('files').select('*').order('created_at', { ascending: false })
+                    sb.from('files').select('*').order('created_at', { ascending: false }),
+                    sbLoadStudyNotes(sb, cfg)
                 ]);
                 if (coursesRes.error) throw new Error(coursesRes.error.message);
                 if (tasksRes.error) throw new Error(tasksRes.error.message);
@@ -827,6 +890,7 @@
                 state.courses = courses;
                 state.assignments = (tasksRes.data || []).map(sbTaskFromRow);
                 state.files = (filesRes.data || []).map(sbFileFromRow);
+                state.notes = Array.isArray(studyNotes) ? studyNotes : [];
                 if (isOwner()) {
                     await loadLogsFromStore();
                 } else {
@@ -835,10 +899,11 @@
                 return;
             }
 
-            let [courses, assignments, files] = await Promise.all([
+            let [courses, assignments, files, notes] = await Promise.all([
                 dbGetAll('courses'),
                 dbGetAll('assignments'),
-                dbGetAll('files')
+                dbGetAll('files'),
+                dbGetAll('notes').catch(() => [])
             ]);
 
             if (!localStorage.getItem(INIT_KEY) && courses.length === 0) {
@@ -854,6 +919,7 @@
             state.courses = courses;
             state.assignments = assignments;
             state.files = files;
+            state.notes = (notes || []).filter((n) => n && (isOwner() || n.visibility !== 'private'));
             if (isOwner()) {
                 await loadLogsFromStore();
             } else {
@@ -940,6 +1006,8 @@
         document.getElementById('user-display-name').textContent = name;
         document.getElementById('user-avatar').textContent = initial;
         document.getElementById('composer-avatar').textContent = initial;
+        const noteAvatar = document.getElementById('note-composer-avatar');
+        if (noteAvatar) noteAvatar.textContent = initial;
         document.getElementById('sidebar-user-bio').textContent = state.session.bio || (isOwner() ? 'Owner Vault' : 'Viewer (Read-Only)');
     }
 
@@ -966,8 +1034,14 @@
     function renderCourseSelects() {
         populateCourseSelect(document.getElementById('task-course'), undefined, state.courses.length === 0);
         populateCourseSelect(document.getElementById('file-course'), undefined, state.courses.length === 0);
+        populateCourseSelect(document.getElementById('note-course'), undefined, true);
         populateCourseSelect(document.getElementById('edit-task-course'), undefined, true);
         populateCourseSelect(document.getElementById('edit-file-course'), undefined, true);
+        populateCourseSelect(document.getElementById('edit-note-course'), undefined, true);
+    }
+
+    function getVisibleNotes() {
+        return (state.notes || []).filter((n) => n && (isOwner() || n.visibility !== 'private'));
     }
 
     function renderSidebar() {
@@ -988,6 +1062,13 @@
         badgeFiles.textContent = String(state.files.length);
         badgeFiles.classList.toggle('hidden', state.files.length === 0);
 
+        const visibleNotes = getVisibleNotes();
+        const badgeNotes = document.getElementById('badge-notes');
+        if (badgeNotes) {
+            badgeNotes.textContent = String(visibleNotes.length);
+            badgeNotes.classList.toggle('hidden', visibleNotes.length === 0);
+        }
+
         const todoCount = state.assignments.filter((a) => a.status === 'todo').length;
         const progressCount = state.assignments.filter((a) => a.status === 'in-progress').length;
         const overdueCount = state.assignments.filter((a) => isOverdue(a)).length;
@@ -1003,7 +1084,7 @@
         });
 
         const coursesUl = document.getElementById('sidebar-courses');
-        const totalItems = state.assignments.length + state.files.filter((f) => !f.assignmentId).length;
+        const totalItems = state.assignments.length + state.files.filter((f) => !f.assignmentId).length + visibleNotes.length;
         let html = `
             <li>
                 <button type="button" class="filter-btn ${state.selectedCourseId === 'all' ? 'active' : ''}" data-course-filter="all">
@@ -1019,7 +1100,8 @@
         state.courses.forEach((course) => {
             const count =
                 state.assignments.filter((a) => a.courseId === course.id).length +
-                state.files.filter((f) => !f.assignmentId && f.courseId === course.id).length;
+                state.files.filter((f) => !f.assignmentId && f.courseId === course.id).length +
+                visibleNotes.filter((n) => n.courseId === course.id).length;
             const active = state.selectedCourseId === course.id ? 'active' : '';
             html += `
                 <li>
@@ -1047,6 +1129,8 @@
 
         document.getElementById('assignment-composer-form').classList.toggle('hidden', state.composerMode !== 'assignment');
         document.getElementById('file-composer-form').classList.toggle('hidden', state.composerMode !== 'file');
+        const noteForm = document.getElementById('note-composer-form');
+        if (noteForm) noteForm.classList.toggle('hidden', state.composerMode !== 'note');
 
         renderPendingFilesList('task-pending-files', state.pendingTaskFiles, 'task');
         renderPendingFilesList('standalone-pending-files', state.pendingStandaloneFiles, 'standalone');
@@ -1106,6 +1190,14 @@
         });
     }
 
+    function getFilteredNotes() {
+        return getVisibleNotes().filter((n) => {
+            if (state.selectedCourseId !== 'all' && n.courseId !== state.selectedCourseId) return false;
+            const course = getCourseById(n.courseId);
+            return matchesSearch([n.title, n.content, n.category, (n.tags || []).join(' '), course?.name, course?.code]);
+        });
+    }
+
     function sortItems(items) {
         const copy = items.slice();
         if (state.sortBy === 'newest') {
@@ -1137,6 +1229,7 @@
             assignments: 'Assignments & Exercises',
             files: 'Saved Files Vault',
             courses: isOwner() ? 'Manage Courses' : 'Courses',
+            notes: 'Study Notes · Catatan Belajar',
             logs: 'Visitor & Login History'
         };
         document.getElementById('view-heading').textContent = headingMap[state.activeTab] || 'Course Feed';
@@ -1185,6 +1278,24 @@
             return;
         }
 
+        if (state.activeTab === 'notes') {
+            const filtered = getFilteredNotes();
+            const pinned = sortItems(filtered.filter((n) => n.pinned));
+            const regular = sortItems(filtered.filter((n) => !n.pinned));
+            const items = pinned.concat(regular);
+            if (!items.length) {
+                listEl.innerHTML = renderEmptyState(
+                    'No study notes yet',
+                    isOwner()
+                        ? 'Write your study summaries, formulas, coding cheatsheets, or IELTS vocabulary notes above.'
+                        : 'No public study notes have been shared by the owner yet.'
+                );
+                return;
+            }
+            listEl.innerHTML = items.map(renderStudyNoteCard).join('');
+            return;
+        }
+
         if (state.activeTab === 'assignments') {
             const items = sortItems(getFilteredAssignments());
             if (!items.length) {
@@ -1220,21 +1331,74 @@
             state.selectedStatus === 'all'
                 ? getFilteredFiles(true).map((f) => ({ kind: 'file', ...f }))
                 : [];
+        const feedNotes =
+            state.selectedStatus === 'all'
+                ? getFilteredNotes().map((n) => ({ kind: 'note', ...n }))
+                : [];
 
-        const combined = sortItems(assignments.concat(standaloneFiles));
+        const combined = sortItems(assignments.concat(standaloneFiles).concat(feedNotes));
         if (!combined.length) {
             listEl.innerHTML = renderEmptyState(
                 'Your Marbook feed is empty',
                 isOwner()
-                    ? 'Post your first course exercise or upload lecture files above.'
+                    ? 'Post your first course exercise, study note, or upload lecture files above.'
                     : 'No files or assignments have been uploaded by the owner (amar) yet.'
             );
             return;
         }
 
         listEl.innerHTML = combined
-            .map((item) => (item.kind === 'assignment' ? renderAssignmentCard(item) : renderFeedFileCard(item)))
+            .map((item) => {
+                if (item.kind === 'assignment') return renderAssignmentCard(item);
+                if (item.kind === 'note') return renderStudyNoteCard(item);
+                return renderFeedFileCard(item);
+            })
             .join('');
+    }
+
+    function renderStudyNoteCard(n) {
+        const owner = isOwner();
+        const tagsHtml = Array.isArray(n.tags) && n.tags.length
+            ? `<div class="note-tags-row">${n.tags.map((t) => `<span class="note-tag-chip">#${escapeHtml(t)}</span>`).join('')}</div>`
+            : '';
+
+        const headerActionsHtml = owner
+            ? `
+                <div class="post-header-actions">
+                    <button type="button" class="btn-ghost-sm" data-pin-note="${escapeHtml(n.id)}">${n.pinned ? 'Unpin' : 'Pin'}</button>
+                    <button type="button" class="btn-ghost-sm" data-edit-note="${escapeHtml(n.id)}">Edit</button>
+                    <button type="button" class="btn-ghost-sm danger" data-delete-note="${escapeHtml(n.id)}">Delete</button>
+                </div>
+            `
+            : '';
+
+        return `
+            <article class="cards post-card study-note-card ${n.pinned ? 'is-pinned' : ''}">
+                <div class="post-header">
+                    <div class="post-meta-left">
+                        ${renderCourseBadgeHtml(n.courseId)}
+                        <span class="pill pill-category">${escapeHtml(n.category || 'Ringkasan Materi')}</span>
+                        ${n.pinned ? '<span class="pill pill-pinned">Pinned</span>' : ''}
+                        ${n.visibility === 'private' ? '<span class="pill pill-private">Private · Owner Only</span>' : ''}
+                    </div>
+                    ${headerActionsHtml}
+                </div>
+
+                <h3 class="post-title">${escapeHtml(n.title)}</h3>
+                <div class="note-content-body">${escapeHtml(n.content || '')}</div>
+                ${tagsHtml}
+
+                <div class="post-submeta">
+                    <span>Updated ${escapeHtml(formatDateTime(n.updatedAt || n.createdAt))}</span>
+                </div>
+
+                <div class="post-footer">
+                    <div class="post-footer-left">
+                        <button type="button" class="btn-secondary-sm" data-copy-note="${escapeHtml(n.id)}">Copy Note</button>
+                    </div>
+                </div>
+            </article>
+        `;
     }
 
     function renderEmptyState(title, subtitle) {
@@ -1254,6 +1418,7 @@
                 <div class="empty-actions">
                     <button type="button" class="btn-primary" data-quick-focus="assignment">New Assignment</button>
                     <button type="button" class="btn-secondary" data-quick-focus="file">Upload Files</button>
+                    <button type="button" class="btn-secondary" data-quick-focus="note">Write Study Note</button>
                     ${showDemoBtn ? '<button type="button" class="btn-secondary" data-action="load-demo">Load Sample Course &amp; Exercise</button>' : ''}
                 </div>
             </div>
@@ -1792,6 +1957,178 @@
         } catch (err) {
             console.error(err);
             showToast('Failed to upload files: ' + err.message, 'error');
+        }
+    }
+
+    async function handleCreateStudyNote(event) {
+        event.preventDefault();
+        if (!requireOwnerAction()) return;
+
+        const title = document.getElementById('note-title').value.trim();
+        const courseId = document.getElementById('note-course').value;
+        const category = document.getElementById('note-category').value;
+        const visibility = document.getElementById('note-visibility').value === 'private' ? 'private' : 'public';
+        const tags = document.getElementById('note-tags').value.split(',').map((t) => t.trim()).filter(Boolean);
+        const content = document.getElementById('note-content').value.trim();
+        const pinned = document.getElementById('note-pinned').checked;
+
+        if (!title || !content) {
+            showToast('Note title and content are required.', 'error');
+            return;
+        }
+
+        try {
+            const now = new Date().toISOString();
+            const noteId = generateId('snote');
+            let savedNote = {
+                id: noteId,
+                title,
+                courseId: courseId || '',
+                category,
+                visibility,
+                tags,
+                content,
+                pinned,
+                createdAt: now,
+                updatedAt: now
+            };
+
+            if (IS_SERVER_MODE) {
+                const res = await apiRequest('/api/notes', { method: 'POST', json: savedNote });
+                savedNote = res.note;
+            } else if (IS_SUPABASE_MODE) {
+                await sbSaveStudyNote(savedNote);
+            } else {
+                await dbPut('notes', savedNote);
+            }
+
+            state.notes.unshift(savedNote);
+            event.target.reset();
+            renderAll();
+            showToast('Study note saved!', 'success');
+        } catch (err) {
+            showToast('Failed to save note: ' + err.message, 'error');
+        }
+    }
+
+    function openEditStudyNoteModal(noteId) {
+        if (!requireOwnerAction()) return;
+        const note = state.notes.find((n) => n.id === noteId);
+        if (!note) return;
+
+        document.getElementById('edit-note-id').value = note.id;
+        document.getElementById('edit-note-title').value = note.title || '';
+        populateCourseSelect(document.getElementById('edit-note-course'), note.courseId || '', true);
+        document.getElementById('edit-note-category').value = note.category || 'Ringkasan Materi';
+        document.getElementById('edit-note-visibility').value = note.visibility === 'private' ? 'private' : 'public';
+        document.getElementById('edit-note-tags').value = Array.isArray(note.tags) ? note.tags.join(', ') : '';
+        document.getElementById('edit-note-content').value = note.content || '';
+        document.getElementById('edit-note-pinned').checked = Boolean(note.pinned);
+        openModal('edit-note-modal');
+    }
+
+    async function handleSaveEditStudyNote(event) {
+        event.preventDefault();
+        if (!requireOwnerAction()) return;
+
+        const noteId = document.getElementById('edit-note-id').value;
+        const note = state.notes.find((n) => n.id === noteId);
+        if (!note) return;
+
+        const updated = {
+            ...note,
+            title: document.getElementById('edit-note-title').value.trim(),
+            courseId: document.getElementById('edit-note-course').value,
+            category: document.getElementById('edit-note-category').value,
+            visibility: document.getElementById('edit-note-visibility').value === 'private' ? 'private' : 'public',
+            tags: document.getElementById('edit-note-tags').value.split(',').map((t) => t.trim()).filter(Boolean),
+            content: document.getElementById('edit-note-content').value.trim(),
+            pinned: document.getElementById('edit-note-pinned').checked,
+            updatedAt: new Date().toISOString()
+        };
+
+        if (!updated.title || !updated.content) {
+            showToast('Title and content cannot be empty.', 'error');
+            return;
+        }
+
+        try {
+            if (IS_SERVER_MODE) {
+                const res = await apiRequest(`/api/notes/${encodeURIComponent(noteId)}`, { method: 'PUT', json: updated });
+                Object.assign(note, res.note);
+            } else if (IS_SUPABASE_MODE) {
+                await sbSaveStudyNote(updated);
+                Object.assign(note, updated);
+            } else {
+                await dbPut('notes', updated);
+                Object.assign(note, updated);
+            }
+            closeModal('edit-note-modal');
+            renderAll();
+            showToast('Study note updated!', 'success');
+        } catch (err) {
+            showToast('Failed to update note: ' + err.message, 'error');
+        }
+    }
+
+    async function togglePinStudyNote(noteId) {
+        if (!requireOwnerAction()) return;
+        const note = state.notes.find((n) => n.id === noteId);
+        if (!note) return;
+        const nextNote = { ...note, pinned: !note.pinned, updatedAt: new Date().toISOString() };
+        try {
+            if (IS_SERVER_MODE) {
+                const res = await apiRequest(`/api/notes/${encodeURIComponent(noteId)}`, { method: 'PUT', json: { pinned: nextNote.pinned } });
+                Object.assign(note, res.note);
+            } else if (IS_SUPABASE_MODE) {
+                await sbSaveStudyNote(nextNote);
+                Object.assign(note, nextNote);
+            } else {
+                await dbPut('notes', nextNote);
+                Object.assign(note, nextNote);
+            }
+            renderAll();
+            showToast(note.pinned ? 'Note pinned to top' : 'Note unpinned', 'success');
+        } catch (err) {
+            showToast(err.message, 'error');
+        }
+    }
+
+    async function deleteStudyNote(noteId) {
+        if (!requireOwnerAction()) return;
+        const note = state.notes.find((n) => n.id === noteId);
+        if (!note) return;
+        if (!window.confirm(`Delete study note "${note.title}"?`)) return;
+
+        try {
+            if (IS_SERVER_MODE) {
+                await apiRequest(`/api/notes/${encodeURIComponent(noteId)}`, { method: 'DELETE' });
+            } else if (IS_SUPABASE_MODE) {
+                await sbDeleteStudyNote(noteId);
+            } else {
+                await dbDelete('notes', noteId);
+            }
+            state.notes = state.notes.filter((n) => n.id !== noteId);
+            renderAll();
+            showToast('Study note deleted.', 'success');
+        } catch (err) {
+            showToast(err.message, 'error');
+        }
+    }
+
+    async function copyStudyNote(noteId) {
+        const note = getVisibleNotes().find((n) => n.id === noteId);
+        if (!note) return;
+        const text = `${note.title}\n\n${note.content || ''}`;
+        try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                await navigator.clipboard.writeText(text);
+                showToast('Study note copied!', 'success');
+            } else {
+                showToast('Clipboard not supported in this browser.', 'error');
+            }
+        } catch (err) {
+            showToast('Failed to copy note.', 'error');
         }
     }
 
@@ -2467,11 +2804,12 @@
                 }
                 payload = {
                     app: 'Marbook',
-                    version: 1,
+                    version: 2,
                     exportedAt: new Date().toISOString(),
                     courses: state.courses,
                     assignments: state.assignments,
-                    files: serializedFiles
+                    files: serializedFiles,
+                    studyNotes: state.notes
                 };
             } else {
                 const serializedFiles = state.files.map((f) => {
@@ -2494,11 +2832,12 @@
 
                 payload = {
                     app: 'Marbook',
-                    version: 1,
+                    version: 2,
                     exportedAt: new Date().toISOString(),
                     courses: state.courses,
                     assignments: state.assignments,
-                    files: serializedFiles
+                    files: serializedFiles,
+                    studyNotes: state.notes
                 };
             }
 
@@ -2582,13 +2921,17 @@
                         await sb.from('assignments').update({ attachment_ids: a.attachmentIds }).eq('id', a.id);
                     }
                 }
+                for (const n of Array.isArray(payload.studyNotes) ? payload.studyNotes : []) {
+                    if (n && n.id) await sbSaveStudyNote(n);
+                }
                 localStorage.setItem(INIT_KEY, '1');
             } else {
                 if (mode === 'replace') {
-                    await Promise.all([dbClear('courses'), dbClear('assignments'), dbClear('files')]);
+                    await Promise.all([dbClear('courses'), dbClear('assignments'), dbClear('files'), dbClear('notes')]);
                     state.courses = [];
                     state.assignments = [];
                     state.files = [];
+                    state.notes = [];
                 }
 
                 for (const c of payload.courses) {
@@ -2596,6 +2939,9 @@
                 }
                 for (const a of payload.assignments) {
                     if (a && a.id) await dbPut('assignments', a);
+                }
+                for (const n of Array.isArray(payload.studyNotes) ? payload.studyNotes : []) {
+                    if (n && n.id) await dbPut('notes', n);
                 }
                 for (const f of payload.files) {
                     if (!f || !f.id) continue;
@@ -2803,15 +3149,20 @@
                 if (tErr) throw new Error(tErr.message);
                 const { error: cErr } = await sb.from('courses').delete().neq('id', '');
                 if (cErr) throw new Error(cErr.message);
+                const notePaths = (state.notes || []).map((n) => `${STUDY_NOTES_FOLDER}/${n.id}.json`);
+                if (notePaths.length) {
+                    await sb.storage.from(cfg.bucket).remove(notePaths).catch(() => {});
+                }
                 localStorage.setItem(INIT_KEY, '1');
             } else {
-                await Promise.all([dbClear('courses'), dbClear('assignments'), dbClear('files')]);
+                await Promise.all([dbClear('courses'), dbClear('assignments'), dbClear('files'), dbClear('notes')]);
                 localStorage.setItem(INIT_KEY, '1');
             }
 
             state.courses = [];
             state.assignments = [];
             state.files = [];
+            state.notes = [];
             state.selectedCourseId = 'all';
             state.selectedStatus = 'all';
             closeModal('backup-modal');
@@ -3055,6 +3406,8 @@
                     state.composerMode = 'file';
                 } else if (state.activeTab === 'assignments') {
                     state.composerMode = 'assignment';
+                } else if (state.activeTab === 'notes') {
+                    state.composerMode = 'note';
                 } else if (state.activeTab === 'logs') {
                     await loadLogsFromStore();
                     renderRolePermissionsUI();
@@ -3147,6 +3500,8 @@
 
         document.getElementById('assignment-composer-form').addEventListener('submit', handleCreateAssignment);
         document.getElementById('file-composer-form').addEventListener('submit', handleUploadStandaloneFiles);
+        const noteComposerForm = document.getElementById('note-composer-form');
+        if (noteComposerForm) noteComposerForm.addEventListener('submit', handleCreateStudyNote);
 
         // Task pending file attachments
         document.getElementById('task-files-input').addEventListener('change', (e) => {
@@ -3266,6 +3621,14 @@
                 openCourseModal(target.dataset.editCourse);
             } else if (target.dataset.deleteCourse) {
                 deleteCourse(target.dataset.deleteCourse);
+            } else if (target.dataset.editNote) {
+                openEditStudyNoteModal(target.dataset.editNote);
+            } else if (target.dataset.deleteNote) {
+                deleteStudyNote(target.dataset.deleteNote);
+            } else if (target.dataset.pinNote) {
+                togglePinStudyNote(target.dataset.pinNote);
+            } else if (target.dataset.copyNote) {
+                copyStudyNote(target.dataset.copyNote);
             } else if (target.dataset.openCourse) {
                 state.selectedCourseId = target.dataset.openCourse;
                 state.activeTab = 'feed';
@@ -3303,6 +3666,8 @@
                 renderComposerState();
                 if (state.composerMode === 'assignment') {
                     document.getElementById('task-title').focus();
+                } else if (state.composerMode === 'note') {
+                    document.getElementById('note-title').focus();
                 } else {
                     document.getElementById('file-dropzone').focus();
                 }
@@ -3348,6 +3713,8 @@
 
         // Edit file & course forms
         document.getElementById('edit-file-form').addEventListener('submit', handleSaveEditFile);
+        const editNoteForm = document.getElementById('edit-note-form');
+        if (editNoteForm) editNoteForm.addEventListener('submit', handleSaveEditStudyNote);
         document.getElementById('course-form').addEventListener('submit', handleSaveCourse);
 
         // Preview modal download button

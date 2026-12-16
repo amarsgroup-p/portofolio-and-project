@@ -5,6 +5,8 @@
     window.PORTFOLIO_SUPABASE_CONFIG = {
         ownerEmail: 'naufalamar36@gmail.com',
         ownerUid: '66d2dc80-0930-4770-90e6-2a74f8188a4e',
+        bucket: 'marbook-files',
+        hopeFolder: 'circle-of-hope',
         notesTable: 'guest_notes'
     };
 

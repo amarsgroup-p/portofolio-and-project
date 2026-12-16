@@ -8,7 +8,7 @@
     const SESSION_KEY = 'marbook_session';
     const THEME_KEY = 'amar_portfolio_theme';
     const VISITOR_TASKS_KEY = 'amar_s2_visitor_checks_v1';
-    const LOCAL_PORTFOLIO_KEY = 'amar_portfolio_local_v4';
+    const LOCAL_PORTFOLIO_KEY = 'amar_portfolio_local_v5';
     const LOCAL_FILES_DB = 'amar_portfolio_files_db';
 
     const DEFAULT_PORTFOLIO = {
@@ -204,29 +204,29 @@
             {
                 id: 'note-welcome',
                 author: 'Amar',
-                tag: 'Keep Going',
-                message: 'Selamat datang di Circle of Hope — Keep Going! Silakan tulis catatan, tips IELTS, atau semangat untuk perjalanan menuju S2 Hungaria di sini.',
+                tag: 'Fase Naik ke B2',
+                message: 'Kuliah S2 di Hungaria lewat Stipendium Hungaricum (2028) — Keep Going!',
                 created_at: '2026-12-15T10:57:00.000Z'
             },
             {
                 id: 'note-ex-1',
-                author: 'Raka · Informatika',
-                tag: 'Semangat S2',
-                message: 'Gas terus Mar! Konsisten 20 vocabulary per hari + reading BBC udah cukup banget bikin skor naik bertahap menuju IELTS 6.5.',
+                author: 'allina ntonn',
+                tag: 'Fase Naik ke B1',
+                message: 'Kuliah S2 di Korea lewat GKS Korea (S2/S3)',
                 created_at: '2026-12-15T11:20:00.000Z'
             },
             {
                 id: 'note-ex-2',
                 author: 'Nadia · Pejuang Beasiswa',
-                tag: 'Tips Belajar',
-                message: 'Tips Stipendium Hungaricum: mulai riset prodi S2 di ELTE atau BME Budapest lalu kaitkan dengan project coding Marbook di Motivation Letter!',
+                tag: 'Persiapan IELTS',
+                message: 'Lulus IELTS Academic 6.5+ dan riset prodi ELTE / BME Budapest sebelum pembukaan 2028!',
                 created_at: '2026-12-15T11:45:00.000Z'
             },
             {
                 id: 'note-ex-3',
-                author: 'Dimas',
-                tag: 'Keep Going',
-                message: 'Keep going Amar! Semoga 2028 lolos beasiswa full-funded ke Hungaria. Jangan lupa jaga ritme kuliah dan istirahat juga.',
+                author: 'Raka · Informatika',
+                tag: 'Keep Going!',
+                message: 'Konsisten belajar 20 vocab per hari & rapihin portofolio GitHub sampai berangkat kuliah S2!',
                 created_at: '2026-12-15T12:10:00.000Z'
             }
         ],
@@ -240,6 +240,7 @@
         token: null,
         ownerSession: null,
         supabaseNotesReady: false,
+        supabaseNotesMode: 'local',
         visitorChecks: {},
         data: cloneData(DEFAULT_PORTFOLIO),
         projectCategory: 'Semua',
@@ -495,6 +496,7 @@
                     link.classList.toggle('active', link.dataset.section === activeId);
                 });
 
+                observeReveals();
                 ticking = false;
             });
         };
@@ -1128,32 +1130,97 @@
         return {
             ownerEmail: 'naufalamar36@gmail.com',
             ownerUid: '66d2dc80-0930-4770-90e6-2a74f8188a4e',
+            bucket: 'marbook-files',
+            hopeFolder: 'circle-of-hope',
             notesTable: 'guest_notes',
             ...(window.PORTFOLIO_SUPABASE_CONFIG || {})
         };
+    }
+
+    async function readJsonFromSupabaseStorage(sb, bucket, fullPath) {
+        try {
+            const { data, error } = await sb.storage.from(bucket).download(fullPath);
+            if (!error && data) {
+                return JSON.parse(await data.text());
+            }
+        } catch (err) {
+            // fallback public URL
+        }
+        try {
+            const pub = sb.storage.from(bucket).getPublicUrl(fullPath);
+            const url = pub && pub.data && pub.data.publicUrl;
+            if (url) {
+                const res = await fetch(url, { cache: 'no-store' });
+                if (res.ok) return await res.json();
+            }
+        } catch (err) {
+            // abaikan
+        }
+        return null;
     }
 
     async function syncNotesFromSupabaseIfAvailable() {
         const sb = window.portfolioSupabase;
         if (!sb || state.isServerMode) return;
         const cfg = getPortfolioSupabaseConfig();
+
+        // 1. Prioritas utama: Supabase Storage (bucket marbook-files / folder circle-of-hope)
+        try {
+            const { data: listData, error: listErr } = await sb.storage
+                .from(cfg.bucket)
+                .list(cfg.hopeFolder, { limit: 100, sortBy: { column: 'created_at', order: 'desc' } });
+            if (!listErr && Array.isArray(listData)) {
+                state.supabaseNotesReady = true;
+                state.supabaseNotesMode = 'storage';
+                const jsonFiles = listData.filter((f) => f && f.name && f.name.endsWith('.json') && !f.name.startsWith('.'));
+                if (jsonFiles.length > 0) {
+                    const loaded = await Promise.all(
+                        jsonFiles.slice(0, 60).map(async (f) => {
+                            const fullPath = `${cfg.hopeFolder}/${f.name}`;
+                            const parsed = await readJsonFromSupabaseStorage(sb, cfg.bucket, fullPath);
+                            if (parsed && parsed.author && parsed.message) {
+                                return {
+                                    ...parsed,
+                                    id: parsed.id || f.name.replace(/\.json$/, ''),
+                                    storagePath: fullPath,
+                                    created_at: parsed.created_at || parsed.createdAt || f.created_at || new Date().toISOString()
+                                };
+                            }
+                            return null;
+                        })
+                    );
+                    const valid = loaded.filter(Boolean).sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
+                    if (valid.length > 0) {
+                        state.data.notes = valid;
+                    }
+                }
+                return;
+            }
+        } catch (err) {
+            // lanjut cek tabel fallback
+        }
+
+        // 2. Fallback opsional: tabel guest_notes jika tersedia
         try {
             const { data, error } = await sb
                 .from(cfg.notesTable)
                 .select('id, author, tag, message, created_at')
                 .order('created_at', { ascending: false })
                 .limit(60);
-            if (error) {
-                state.supabaseNotesReady = false;
+            if (!error) {
+                state.supabaseNotesReady = true;
+                state.supabaseNotesMode = 'table';
+                if (Array.isArray(data) && data.length > 0) {
+                    state.data.notes = data;
+                }
                 return;
             }
-            state.supabaseNotesReady = true;
-            if (Array.isArray(data) && data.length > 0) {
-                state.data.notes = data;
-            }
         } catch (err) {
-            state.supabaseNotesReady = false;
+            // abaikan
         }
+
+        state.supabaseNotesReady = false;
+        state.supabaseNotesMode = 'local';
     }
 
     function formatNoteDate(isoStr) {
@@ -1171,18 +1238,20 @@
         const hintEl = document.getElementById('notes-sync-hint');
         if (hintEl) {
             if (state.isServerMode) {
-                hintEl.textContent = 'Terhubung ke server lokal — catatan tersimpan permanen.';
+                hintEl.textContent = 'Terhubung ke server lokal — semua harapan tersimpan di Drive D.';
+            } else if (state.supabaseNotesReady && state.supabaseNotesMode === 'storage') {
+                hintEl.textContent = 'Terhubung ke Supabase Storage (circle-of-hope) — semua orang bisa pasang harapan.';
             } else if (state.supabaseNotesReady) {
-                hintEl.textContent = 'Terhubung ke Supabase — catatan teman-teman tampil untuk semua pengunjung.';
+                hintEl.textContent = 'Terhubung ke Supabase — semua harapan tampil untuk semua pengunjung.';
             } else {
-                hintEl.textContent = 'Catatan disimpan di browser lokal (aktifkan tabel guest_notes di Supabase agar tampil publik).';
+                hintEl.textContent = 'Mode lokal (aktifkan policy Supabase Storage circle-of-hope agar harapan tampil ke semua orang).';
             }
         }
 
         const gridEl = document.getElementById('notes-grid');
         if (!gridEl) return;
         if (!notes.length) {
-            gridEl.innerHTML = '<div class="tech-card empty-box"><h3>Belum ada catatan</h3><p class="muted-text">Jadilah teman pertama yang menitipkan pesan atau semangat belajar.</p></div>';
+            gridEl.innerHTML = '<div class="tech-card empty-box"><h3>Belum ada harapan</h3><p class="muted-text">Jadilah orang pertama yang memasang harapan di Circle of Hope — Keep Going!</p></div>';
             return;
         }
 
@@ -1190,23 +1259,28 @@
         gridEl.innerHTML = notes.map((note, idx) => {
             const author = note.author || 'Anonim';
             const initial = String(author).trim().charAt(0).toUpperCase() || 'T';
-            const tag = note.tag || 'Semangat';
+            const tag = note.tag || 'Keep Going!';
             const message = note.message || '';
             const created = formatNoteDate(note.created_at || note.createdAt);
             return `
-                <article class="tech-card note-card reveal" style="--stagger: ${Math.min(idx * 55, 240)}ms">
-                    <div class="note-card-head">
-                        <div class="note-author-wrap">
+                <article class="tech-card note-card" style="--stagger: ${Math.min(idx * 45, 225)}ms">
+                    <div class="hope-card-main">
+                        <div class="hope-badges" aria-hidden="true">
+                            <span class="hope-index mono">${idx + 1}</span>
                             <span class="note-avatar">${escapeHtml(initial)}</span>
-                            <span class="note-author-name">${escapeHtml(author)}</span>
                         </div>
-                        <span class="badge badge-neutral">${escapeHtml(tag)}</span>
+                        <div class="hope-content">
+                            <div class="hope-top-row">
+                                <span class="note-author-name">${escapeHtml(author)}</span>
+                                <span class="muted-xs mono">${escapeHtml(created)}</span>
+                            </div>
+                            <p class="note-message">${escapeHtml(message)}</p>
+                            <div class="hope-meta-row">
+                                <span class="hope-phase-pill">${escapeHtml(tag)}</span>
+                            </div>
+                        </div>
                     </div>
-                    <p class="note-message">${escapeHtml(message)}</p>
-                    <div class="note-card-foot">
-                        <span class="muted-xs mono">${escapeHtml(created)}</span>
-                        ${owner ? `<button type="button" class="btn btn-danger btn-sm" data-del-note="${escapeHtml(String(note.id))}">Hapus</button>` : ''}
-                    </div>
+                    ${owner ? `<div class="hope-actions-right"><button type="button" class="btn btn-danger btn-sm" data-del-note="${escapeHtml(String(note.id))}">Hapus</button></div>` : ''}
                 </article>
             `;
         }).join('');
@@ -1218,11 +1292,11 @@
         const tagInput = document.getElementById('note-tag');
         const msgInput = document.getElementById('note-message');
         const author = (authorInput.value || '').trim().slice(0, 40);
-        const tag = (tagInput.value || 'Keep Going').trim().slice(0, 30);
+        const tag = (tagInput.value || 'Keep Going!').trim().slice(0, 30);
         const message = (msgInput.value || '').trim().slice(0, 300);
 
         if (!author || !message) {
-            showToast('Isi nama dan pesan kamu dulu ya.', 'error');
+            showToast('Isi nama dan harapan kamu dulu ya.', 'error');
             return;
         }
 
@@ -1230,24 +1304,63 @@
         if (submitBtn) submitBtn.disabled = true;
 
         try {
+            let toastMsg = 'Harapan kamu berhasil dipasang!';
             if (state.isServerMode) {
                 const res = await apiRequest('/api/portfolio/notes', {
                     method: 'POST',
                     json: { author, tag, message }
                 });
                 state.data.notes.unshift(res.note);
-            } else if (window.portfolioSupabase && state.supabaseNotesReady) {
+            } else if (window.portfolioSupabase) {
                 const cfg = getPortfolioSupabaseConfig();
-                const { data, error } = await window.portfolioSupabase
-                    .from(cfg.notesTable)
-                    .insert([{ author, tag, message }])
-                    .select('id, author, tag, message, created_at')
-                    .single();
-                if (error) throw new Error(error.message);
-                state.data.notes.unshift(data);
+                const entryId = generateId('hope');
+                const entry = {
+                    id: entryId,
+                    author,
+                    tag,
+                    message,
+                    created_at: new Date().toISOString()
+                };
+                const fullPath = `${cfg.hopeFolder}/${entryId}.json`;
+                const blob = new Blob([JSON.stringify(entry)], { type: 'application/json' });
+                let savedRemote = false;
+
+                try {
+                    const { error: upErr } = await window.portfolioSupabase.storage
+                        .from(cfg.bucket)
+                        .upload(fullPath, blob, { contentType: 'application/json', upsert: false });
+                    if (!upErr) {
+                        state.supabaseNotesReady = true;
+                        state.supabaseNotesMode = 'storage';
+                        state.data.notes.unshift({ ...entry, storagePath: fullPath });
+                        toastMsg = 'Harapan tersimpan di Supabase Storage!';
+                        savedRemote = true;
+                    }
+                } catch (err) {
+                    // lanjut fallback tabel / lokal
+                }
+
+                if (!savedRemote && state.supabaseNotesMode === 'table') {
+                    const { data, error } = await window.portfolioSupabase
+                        .from(cfg.notesTable)
+                        .insert([{ author, tag, message }])
+                        .select('id, author, tag, message, created_at')
+                        .single();
+                    if (!error && data) {
+                        state.data.notes.unshift(data);
+                        savedRemote = true;
+                    }
+                }
+
+                if (!savedRemote) {
+                    state.data.notes.unshift(entry);
+                    state.data.updatedAt = new Date().toISOString();
+                    saveLocalPortfolioState();
+                    toastMsg = 'Harapan disimpan di browser (aktifkan policy upload circle-of-hope di Supabase Storage agar tampil ke semua orang).';
+                }
             } else {
                 state.data.notes.unshift({
-                    id: generateId('note'),
+                    id: generateId('hope'),
                     author,
                     tag,
                     message,
@@ -1261,10 +1374,9 @@
             const countEl = document.getElementById('note-char-count');
             if (countEl) countEl.textContent = '0 / 300';
             renderNotesSection();
-            observeReveals();
-            showToast('Catatan berhasil ditempel!', 'success');
+            showToast(toastMsg, 'success');
         } catch (err) {
-            showToast('Gagal menyimpan catatan: ' + err.message, 'error');
+            showToast('Gagal menyimpan harapan: ' + err.message, 'error');
         } finally {
             if (submitBtn) submitBtn.disabled = false;
         }
@@ -1272,28 +1384,30 @@
 
     async function deleteGuestNote(noteId) {
         if (!requireOwner()) return;
-        const idx = (state.data.notes || []).findIndex((n) => String(n.id) === String(noteId));
-        if (idx < 0) return;
-        if (!window.confirm('Hapus catatan ini?')) return;
+        const targetNote = (state.data.notes || []).find((n) => String(n.id) === String(noteId));
+        if (!targetNote) return;
+        if (!window.confirm('Hapus harapan ini?')) return;
 
         try {
             if (state.isServerMode) {
                 await apiRequest(`/api/portfolio/notes/${encodeURIComponent(noteId)}`, { method: 'DELETE' });
             } else if (window.portfolioSupabase && state.supabaseNotesReady) {
                 const cfg = getPortfolioSupabaseConfig();
-                const { error } = await window.portfolioSupabase
-                    .from(cfg.notesTable)
-                    .delete()
-                    .eq('id', noteId);
-                if (error) throw new Error(error.message);
+                if (state.supabaseNotesMode === 'storage') {
+                    const pathToDel = targetNote.storagePath || `${cfg.hopeFolder}/${targetNote.id}.json`;
+                    await window.portfolioSupabase.storage.from(cfg.bucket).remove([pathToDel]);
+                } else {
+                    const { error } = await window.portfolioSupabase
+                        .from(cfg.notesTable)
+                        .delete()
+                        .eq('id', noteId);
+                    if (error) throw new Error(error.message);
+                }
             }
             state.data.notes = state.data.notes.filter((n) => String(n.id) !== String(noteId));
-            if (!state.isServerMode && !state.supabaseNotesReady) {
-                state.data.updatedAt = new Date().toISOString();
-                saveLocalPortfolioState();
-            }
+            saveLocalPortfolioState();
             renderNotesSection();
-            showToast('Catatan dihapus.', 'success');
+            showToast('Harapan dihapus.', 'success');
         } catch (err) {
             showToast(err.message, 'error');
         }

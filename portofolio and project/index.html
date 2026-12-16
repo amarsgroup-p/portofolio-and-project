@@ -417,37 +417,39 @@
 
                 <div class="notes-layout">
                     <form id="guest-note-form" class="tech-card note-composer reveal">
-                        <h3>Tulis Catatan</h3>
-                        <p class="muted-text">Teman atau pengunjung bisa meninggalkan catatan, tips belajar IELTS, atau semangat menuju S2 Hungaria.</p>
+                        <h3>Pasang Harapanmu</h3>
+                        <p class="muted-text">Semua orang bisa memasang harapan, target kuliah/beasiswa, atau pesan semangat di Circle of Hope — Keep Going!</p>
                         <div class="form-grid-2">
                             <div class="field-group">
                                 <label for="note-author">Nama Kamu</label>
-                                <input type="text" id="note-author" maxlength="40" placeholder="Contoh: Raka / Nadia" required>
+                                <input type="text" id="note-author" maxlength="40" placeholder="Contoh: allina ntonn / Raka" required>
                             </div>
                             <div class="field-group">
-                                <label for="note-tag">Kategori</label>
+                                <label for="note-tag">Fase / Kategori</label>
                                 <select id="note-tag">
+                                    <option value="Fase Naik ke B2">Fase Naik ke B2</option>
+                                    <option value="Fase Naik ke B1">Fase Naik ke B1</option>
+                                    <option value="Persiapan IELTS">Persiapan IELTS</option>
+                                    <option value="Esai &amp; Dokumen">Esai &amp; Dokumen</option>
+                                    <option value="Keep Going!">Keep Going!</option>
                                     <option value="Semangat S2">Semangat S2</option>
-                                    <option value="Keep Going">Keep Going</option>
                                     <option value="Tips Belajar">Tips Belajar</option>
-                                    <option value="Saran Project">Saran Project</option>
-                                    <option value="Catatan Kuliah">Catatan Kuliah</option>
                                 </select>
                             </div>
                         </div>
                         <div class="field-group">
-                            <label for="note-message">Pesan / Catatan</label>
-                            <textarea id="note-message" rows="3" maxlength="300" placeholder="Tulis catatan atau semangat (maks. 300 karakter)..." required></textarea>
+                            <label for="note-message">Harapan / Target Kamu</label>
+                            <textarea id="note-message" rows="3" maxlength="300" placeholder="Contoh: Kuliah S2 di Hungaria / Korea lewat beasiswa..." required></textarea>
                         </div>
-                        <div id="note-quick-samples" class="note-samples" aria-label="Contoh cepat catatan">
+                        <div id="note-quick-samples" class="note-samples" aria-label="Contoh cepat harapan">
                             <span class="muted-xs mono">Contoh:</span>
-                            <button type="button" class="note-sample-chip" data-note-sample="Keep going Amar! Semoga 2028 tembus Stipendium Hungaricum &amp; lolos IELTS 6.5+!" data-note-tag="Keep Going">Keep Going S2!</button>
-                            <button type="button" class="note-sample-chip" data-note-sample="Tips: cicil Motivation Letter dan riset kurikulum ELTE/BME Budapest dari sekarang ya." data-note-tag="Tips Belajar">Tips Hungaria</button>
-                            <button type="button" class="note-sample-chip" data-note-sample="Keren web portofolio &amp; arsip Marbook-nya, lanjut terus bikin project seru!" data-note-tag="Saran Project">Apresiasi Project</button>
+                            <button type="button" class="note-sample-chip" data-note-sample="Kuliah S2 di Hungaria lewat Stipendium Hungaricum — Keep Going!" data-note-tag="Fase Naik ke B2">S2 Hungaria (B2)</button>
+                            <button type="button" class="note-sample-chip" data-note-sample="Kuliah S2 di Korea lewat GKS Korea (S2/S3)" data-note-tag="Fase Naik ke B1">GKS Korea (B1)</button>
+                            <button type="button" class="note-sample-chip" data-note-sample="Keep going! Konsisten latihan tiap hari menuju IELTS 6.5+" data-note-tag="Keep Going!">Keep Going IELTS</button>
                         </div>
                         <div class="note-form-footer">
                             <span id="note-char-count" class="muted-xs mono">0 / 300</span>
-                            <button type="submit" class="btn btn-primary btn-sm">Kirim Catatan</button>
+                            <button type="submit" class="btn btn-primary btn-sm">Pasang Harapan</button>
                         </div>
                     </form>
 

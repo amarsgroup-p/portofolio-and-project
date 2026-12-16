@@ -1687,6 +1687,84 @@ footer {
     background: #b91c1c;
 }
 
+/* Marbook Study Notes */
+.note-composer-textarea {
+    min-height: 112px;
+    font-family: inherit;
+    line-height: 1.5;
+    resize: vertical;
+}
+
+.note-composer-actions {
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.inline-check-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--fb-muted);
+    cursor: pointer;
+}
+
+.inline-check-label input {
+    width: auto;
+    accent-color: var(--fb-blue);
+}
+
+.study-note-card.is-pinned {
+    border-left: 4px solid #f59e0b;
+}
+
+.note-content-body {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #1e293b;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin: 8px 0 10px;
+}
+
+.note-tags-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+.note-tag-chip {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--fb-bg);
+    color: var(--fb-muted);
+    font-size: 11.5px;
+    font-weight: 600;
+}
+
+.pill-category {
+    background: #e0f2fe;
+    color: #0369a1;
+}
+
+.pill-pinned {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.pill-private {
+    background: #f3e8ff;
+    color: #7e22ce;
+}
+
 /* Responsive Dashboard */
 @media only screen and (max-width: 960px) {
     .app-shell {

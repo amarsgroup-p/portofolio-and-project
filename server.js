@@ -99,6 +99,7 @@ function initDatabase() {
             courses: DEFAULT_COURSES.map((c) => ({ ...c, createdAt: now })),
             assignments: [],
             files: [],
+            studyNotes: [],
             ownerProfile: {
                 username: OWNER_USERNAME,
                 displayName: 'Amar',
@@ -110,6 +111,7 @@ function initDatabase() {
     if (!Array.isArray(db.courses)) db.courses = [];
     if (!Array.isArray(db.assignments)) db.assignments = [];
     if (!Array.isArray(db.files)) db.files = [];
+    if (!Array.isArray(db.studyNotes)) db.studyNotes = [];
     if (!db.ownerProfile) {
         db.ownerProfile = {
             username: OWNER_USERNAME,
@@ -521,10 +523,14 @@ async function handleApi(req, res, urlObj) {
     if (method === 'GET' && pathname === '/api/data') {
         const session = requireAuth(req, res, urlObj);
         if (!session) return;
+        const visibleNotes = session.role === 'owner'
+            ? dbState.studyNotes
+            : dbState.studyNotes.filter((n) => n && n.visibility !== 'private');
         return sendJson(res, 200, {
             courses: dbState.courses,
             assignments: dbState.assignments,
             files: dbState.files,
+            studyNotes: visibleNotes,
             disk: getDiskInfo()
         });
     }
@@ -739,6 +745,65 @@ async function handleApi(req, res, urlObj) {
         }
     }
 
+    // Study Notes (Owner creates/edits/deletes; Viewers see public notes only)
+    if (method === 'POST' && pathname === '/api/notes') {
+        const session = requireOwner(req, res, urlObj);
+        if (!session) return;
+        const body = await readJsonBody(req);
+        const title = String(body.title || '').trim();
+        const content = String(body.content || '').trim();
+        if (!title || !content) {
+            return sendJson(res, 400, { error: 'Note title and content are required.' });
+        }
+        const now = new Date().toISOString();
+        const note = {
+            id: generateId('snote'),
+            title,
+            courseId: String(body.courseId || ''),
+            category: String(body.category || 'Ringkasan Materi').trim(),
+            visibility: body.visibility === 'private' ? 'private' : 'public',
+            tags: Array.isArray(body.tags) ? body.tags.map((t) => String(t).trim()).filter(Boolean) : [],
+            content,
+            pinned: Boolean(body.pinned),
+            createdAt: now,
+            updatedAt: now
+        };
+        dbState.studyNotes.unshift(note);
+        saveDb();
+        return sendJson(res, 201, { note });
+    }
+
+    const noteMatch = pathname.match(/^\/api\/notes\/([^/]+)$/);
+    if (noteMatch) {
+        const session = requireOwner(req, res, urlObj);
+        if (!session) return;
+        const noteId = decodeURIComponent(noteMatch[1]);
+        const note = dbState.studyNotes.find((n) => n.id === noteId);
+        if (!note) return sendJson(res, 404, { error: 'Study note not found.' });
+
+        if (method === 'PUT') {
+            const body = await readJsonBody(req);
+            if (body.title !== undefined) note.title = String(body.title || '').trim() || note.title;
+            if (body.courseId !== undefined) note.courseId = String(body.courseId || '');
+            if (body.category !== undefined) note.category = String(body.category || '').trim() || note.category;
+            if (body.visibility !== undefined) note.visibility = body.visibility === 'private' ? 'private' : 'public';
+            if (body.tags !== undefined) {
+                note.tags = Array.isArray(body.tags) ? body.tags.map((t) => String(t).trim()).filter(Boolean) : [];
+            }
+            if (body.content !== undefined) note.content = String(body.content || '').trim() || note.content;
+            if (body.pinned !== undefined) note.pinned = Boolean(body.pinned);
+            note.updatedAt = new Date().toISOString();
+            saveDb();
+            return sendJson(res, 200, { note });
+        }
+
+        if (method === 'DELETE') {
+            dbState.studyNotes = dbState.studyNotes.filter((n) => n.id !== noteId);
+            saveDb();
+            return sendJson(res, 200, { ok: true });
+        }
+    }
+
     // Assignments
     if (method === 'POST' && pathname === '/api/assignments') {
         const session = requireOwner(req, res, urlObj);
@@ -858,11 +923,12 @@ async function handleApi(req, res, urlObj) {
 
         return sendJson(res, 200, {
             app: 'Marbook',
-            version: 1,
+            version: 2,
             exportedAt: new Date().toISOString(),
             courses: dbState.courses,
             assignments: dbState.assignments,
-            files: exportedFiles
+            files: exportedFiles,
+            studyNotes: dbState.studyNotes
         });
     }
 
@@ -883,6 +949,7 @@ async function handleApi(req, res, urlObj) {
             dbState.courses = [];
             dbState.assignments = [];
             dbState.files = [];
+            dbState.studyNotes = [];
         }
 
         const upsertById = (arr, item) => {
@@ -896,6 +963,9 @@ async function handleApi(req, res, urlObj) {
         }
         for (const a of payload.assignments) {
             if (a && a.id) upsertById(dbState.assignments, a);
+        }
+        for (const n of Array.isArray(payload.studyNotes) ? payload.studyNotes : []) {
+            if (n && n.id) upsertById(dbState.studyNotes, n);
         }
         for (const f of payload.files) {
             if (!f || !f.id) continue;
@@ -1005,6 +1075,7 @@ async function handleApi(req, res, urlObj) {
         dbState.courses = [];
         dbState.assignments = [];
         dbState.files = [];
+        dbState.studyNotes = [];
         saveDb();
         return sendJson(res, 200, { ok: true });
     }
